@@ -71,6 +71,7 @@ class Pipeline:
                 settings.whisper_model,
                 settings.device,
                 "int8" if settings.device == "cpu" else "float16",
+                language=settings.whisper_language,
             )
             if settings.whisper_model
             else None

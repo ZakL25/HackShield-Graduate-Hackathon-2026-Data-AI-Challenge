@@ -59,6 +59,8 @@ class Settings:
     yolo11_sha256: str | None = None
     yolo11_image_size: int = 640
     yolo11_confidence: float = 0.25
+    vision_regions: bool = False
+    whisper_language: str | None = None
 
     @classmethod
     def from_env(cls):
@@ -80,6 +82,9 @@ class Settings:
             yolo_weights=os.getenv("CLAIMLENS_YOLO_WEIGHTS"),
             sam_weights=os.getenv("CLAIMLENS_SAM_WEIGHTS"),
             whisper_model=os.getenv("CLAIMLENS_WHISPER_MODEL"),
+            whisper_language="fr"
+            if os.getenv("CLAIMLENS_WHISPER_LANGUAGE", "").lower() == "fr"
+            else None,
             tesseract_dir=os.getenv("CLAIMLENS_TESSDATA"),
             bge_encoder=os.getenv("CLAIMLENS_BGE_ENCODER"),
             bge_reranker=os.getenv("CLAIMLENS_BGE_RERANKER"),
@@ -88,6 +93,8 @@ class Settings:
             yolo11_sha256=os.getenv("CLAIMLENS_YOLO11_SHA256"),
             yolo11_image_size=int(os.getenv("CLAIMLENS_YOLO11_IMAGE_SIZE") or 640),
             yolo11_confidence=float(os.getenv("CLAIMLENS_YOLO11_CONFIDENCE") or 0.25),
+            vision_regions=os.getenv("CLAIMLENS_VISION_REGIONS", "").lower()
+            in {"true", "1"},
         )
 
     def capabilities(self):

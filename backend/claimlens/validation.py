@@ -70,13 +70,25 @@ def validate_citations(
     explanation: VerifiedExplanation | None = None,
 ) -> None:
     entries = {item.evidence_id: item for item in store.evidences}
-    clauses = {
-        item.attributes.get("clause_id"): item.evidence_id
+    clause_items = [
+        item
         for item in store.evidences
-        if item.source_type == "contract"
-        and item.attributes.get("kind") == "clause"
-        and item.attributes.get("clause_text")
+        if item.source_type == "contract" and item.attributes.get("kind") == "clause"
+    ]
+    if any(
+        not isinstance(item.attributes.get("clause_id"), str)
+        or not isinstance(item.attributes.get("clause_text"), str)
+        or not item.attributes["clause_text"].strip()
+        for item in clause_items
+    ):
+        raise CitationError(
+            "Le dossier contient une clause sans référence ou sans texte."
+        )
+    clauses = {
+        item.attributes.get("clause_id"): item.evidence_id for item in clause_items
     }
+    if len(entries) != len(store.evidences) or len(clauses) != len(clause_items):
+        raise CitationError("Les références du dossier sont ambiguës ou incomplètes.")
     if (
         decision.claim_id != store.claim_id
         or not decision.citations
@@ -106,10 +118,14 @@ def validate_citations(
         findings[finding.finding_id] = finding
         factual.update(ids)
         supported_clauses.update(finding.clause_ids)
-    if not set(decision.clause_ids) <= supported_clauses:
-        raise CitationError("Une clause publiée ne correspond à aucune conclusion.")
+    if set(decision.clause_ids) != supported_clauses or len(decision.clause_ids) != len(
+        supported_clauses
+    ):
+        raise CitationError(
+            "Les clauses publiées ne correspondent pas exactement aux conclusions."
+        )
     allowed = factual | {clauses[identifier] for identifier in decision.clause_ids}
-    if not factual <= set(decision.citations) <= allowed:
+    if set(decision.citations) != allowed or len(decision.citations) != len(allowed):
         raise CitationError(
             "Les citations de la décision ne correspondent pas aux conclusions."
         )
@@ -121,6 +137,12 @@ def validate_citations(
     ):
         raise CitationError("Un blocage cite une clause absente.")
     if explanation is not None:
+        if not explanation.verified or [
+            item.finding_id for item in explanation.assertions
+        ] != list(findings):
+            raise CitationError(
+                "L’explication doit reprendre chaque conclusion validée une fois."
+            )
         for assertion in explanation.assertions:
             finding = findings.get(assertion.finding_id)
             if (

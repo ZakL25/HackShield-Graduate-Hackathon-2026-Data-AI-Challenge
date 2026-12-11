@@ -36,6 +36,19 @@ class VisualReading(ContractModel):
     confidence: UnitScore
     severity: Literal["minor", "moderate", "severe", "undetermined"]
     limits: list[str]
+    damage_category: (
+        Literal[
+            "paint_scratch",
+            "dent",
+            "tear",
+            "broken_light",
+            "missing_part",
+            "hole",
+            "broken_glass",
+        ]
+        | None
+    ) = None
+    region_normalized: tuple[UnitScore, UnitScore, UnitScore, UnitScore] | None = None
 
 
 _DAMAGE_DESCRIPTION = re.compile(
@@ -59,6 +72,17 @@ def _validate_damage_context(reading: VisualReading) -> None:
         or not _DAMAGE_DESCRIPTION.search(normalized)
     ):
         raise ValueError("Observation visuelle hors du périmètre des dommages.")
+    if reading.damage_category and reading.observed_damage != "visible":
+        raise ValueError("Catégorie VLM incompatible avec l’observation.")
+    if reading.region_normalized is not None:
+        x1, y1, x2, y2 = reading.region_normalized
+        if (
+            not reading.damage_category
+            or reading.observed_damage != "visible"
+            or x1 >= x2
+            or y1 >= y2
+        ):
+            raise ValueError("Région VLM incompatible avec l’observation.")
 
 
 @dataclass(frozen=True)
@@ -129,6 +153,13 @@ class VlmProvider:
             "(avant, arrière, gauche, droite, avant gauche, avant droit, arrière gauche, arrière droit ou null), "
             "confidence de 0 à 1, severity (minor, moderate, severe, undetermined) et limits (liste de textes)."
         )
+        if self.settings.vision_regions:
+            system += (
+                " Pour un dommage localisable dans l’image, ajoute damage_category parmi "
+                "paint_scratch, dent, tear, broken_light, missing_part, hole, broken_glass "
+                "et region_normalized [x1,y1,x2,y2] dans [0,1]. Sinon, omets ces champs. "
+                "Laisse zone à null lorsque les repères physiques du véhicule sont insuffisants."
+            )
         picture = f"data:{mime};base64," + base64.b64encode(raster).decode("ascii")
         content = [{"type": "image_url", "image_url": {"url": picture}}]
         headers = {"Content-Type": "application/json"}
@@ -259,13 +290,27 @@ class Vision:
         reading = None
         cached = False
 
-        def view(_image):
+        def view(image):
             nonlocal reading, cached
             reading, cached = self.vlm.observe(
                 doc,
                 raster,
                 "image/png" if svg else doc.document.mime_type,
                 bypass_cache,
+            )
+            region = (
+                reading.region_normalized if self.vlm.settings.vision_regions else None
+            )
+            width, height = image.size
+            bbox = (
+                (
+                    region[0] * width,
+                    region[1] * height,
+                    region[2] * width,
+                    region[3] * height,
+                )
+                if region
+                else None
             )
             return [
                 Context(
@@ -274,7 +319,8 @@ class Vision:
                     self.model,
                     reading.severity,
                     tuple(reading.limits),
-                    reading.observed_damage,
+                    reading.damage_category if region else reading.observed_damage,
+                    bbox=bbox,
                     cached=cached,
                 )
             ]

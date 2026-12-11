@@ -34,6 +34,7 @@ VEHIDE_DAMAGE_CLASSES = (
     "broken_glass",
 )
 _CLIP_SHA256 = "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+_VISUAL_EQUIVALENTS = {"scratch": "paint_scratch", "broken car glass": "broken_glass"}
 
 
 @dataclass(frozen=True)
@@ -363,7 +364,10 @@ def fuse_vision(
                     matches = [
                         entry["evidence_id"]
                         for detection, entry in detections
-                        if item.category == detection.category
+                        if _VISUAL_EQUIVALENTS.get(item.category, item.category)
+                        == _VISUAL_EQUIVALENTS.get(
+                            detection.category, detection.category
+                        )
                         and _iou(item.bbox, detection.bbox) >= 0.5
                     ]
                 contexts.append(
