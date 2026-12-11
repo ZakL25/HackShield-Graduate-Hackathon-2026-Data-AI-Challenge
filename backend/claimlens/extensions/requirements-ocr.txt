@@ -1,0 +1,4 @@
+Pillow>=11,<14
+pypdf>=5,<8
+pypdfium2>=5.15,<6
+tesserocr>=2.13,<3

@@ -3,6 +3,14 @@
 !.env.example
 __pycache__/
 .pytest_cache/
+.ruff_cache/
+.hypothesis/
+.venv/
+.claimlens-state/
+*.pt
+*.pth
+*.safetensors
+*.traineddata
 .next/
 node_modules/
 data/raw/

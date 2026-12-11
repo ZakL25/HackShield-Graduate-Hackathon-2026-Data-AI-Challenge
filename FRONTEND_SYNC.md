@@ -1,0 +1,49 @@
+# Synchronisation frontend ClaimLens
+
+Le serveur local expose l’API 1.0.0 à `http://127.0.0.1:8000`. Pour lancer le backend, suivre les [commandes d’installation](README.md#lancer-le-backend-claimlens). Le [snapshot OpenAPI](contracts/claimlens-openapi.json) est la référence pour générer les types TypeScript. Le [contrat API](API_SPEC.md) décrit la liste exhaustive des routes.
+
+## Configuration locale
+
+| Variable | Valeur ou usage |
+| --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | `http://127.0.0.1:8000` pour le client web. Les routes incluent déjà le préfixe `/api`. |
+| `CLAIMLENS_ALLOWED_ORIGINS` | Le backend accepte par défaut `http://localhost:3000` et `http://127.0.0.1:3000`. Pour une autre origine locale, définir une liste séparée par des virgules dans le processus Uvicorn. |
+| `CLAIMLENS_STATE_DIR` | Répertoire SQLite du backend. Choisir un nouveau répertoire pour une démonstration isolée. Docker utilise son volume persistant. |
+| `CLAIMLENS_REVIEW_ACTOR` | Identité locale utilisée dans les corrections enregistrées. Valeur par défaut `local-reviewer`. |
+| `CLAIMLENS_VISION_*`, `CLAIMLENS_YOLO_WEIGHTS`, `CLAIMLENS_SAM_WEIGHTS`, `CLAIMLENS_WHISPER_MODEL`, `CLAIMLENS_TESSDATA`, `CLAIMLENS_BGE_*` | Configuration facultative du serveur. La clé éventuelle du VLM appartient uniquement au processus backend. Voir la [configuration des extensions](backend/claimlens/extensions/README.md). |
+
+Depuis le dossier frontend, avec `openapi-typescript` installé dans les dépendances du projet.
+
+```sh
+npx --no-install openapi-typescript ../contracts/claimlens-openapi.json -o lib/api-types.ts
+```
+
+## Parcours à intégrer
+
+| Étape | API et comportement |
+| --- | --- |
+| Santé et catalogue | `GET /api/health` distingue les capacités configurées et désactivées. `GET /api/claims/official-cases` liste les entrées synthétiques. |
+| Import | Envoyer `POST /api/claims` en multipart avec `case_id`, ou avec un fichier JSON `declaration` et zéro ou plusieurs fichiers `files`. La réponse `201` crée le dossier puis le client demande une analyse. Avec `FormData`, le navigateur ajoute lui-même l’en-tête `Content-Type`. |
+| Analyse | `POST /api/claims/{id}/process` renvoie `202` avec `run_id`. Le JSON facultatif `{"bypass_cache": true}` renouvelle l’analyse VLM. `POST /api/claims/{id}/documents` attend le champ multipart `file` et renvoie la nouvelle pièce avec un run déjà créé. |
+| Décision et preuves | Lire `/decision`, `/evidence`, `/graph`, `/extensions` et `/letter` sous `/api/claims/{id}`. Transmettre `?version=` pour garder ces vues et `/evidence/{eid}/source` sur le même instantané. Une première décision indisponible renvoie `404` avec `version_not_found`. |
+| Replay, simulation et revue | Lire l’historique avec `/versions` et les changements avec `/versions/diff?from=1&to=2`. Envoyer `base_version` à `/whatif` et `expected_version` à `/review/corrections`. Les analyses terminées et les corrections validées publient une version. Les simulations portent le marqueur `what_if: true`. La file de revue est `GET /api/review/queue`. |
+| Indicateurs et évaluations | Lire `GET /api/dashboard/summary`, `GET /api/redteam/results` et `GET /api/evaluation/results`. `not_run` indique que l’artefact correspondant est absent. Une valeur `null` représente une mesure ou un montant indisponible. |
+
+Les erreurs applicatives contiennent `error.code`, `error.message` et `error.details`. Un `409` peut signaler une opération déjà en cours ou une version devenue obsolète. Relire l’état du dossier avant de renouveler l’action. Afficher les extraits de `SourceView.text` comme du texte et n’utiliser `content_base64` qu’avec le type MIME fourni.
+
+## Cycle de vie SSE
+
+Ouvrir un `EventSource` sur `/api/claims/{id}/events?run_id={run_id}`. Écouter les événements nommés `stage`, `done` et `failed`. Chaque message fournit un identifiant séquentiel et un objet JSON `RunEvent`. Les messages de maintien de connexion sont des commentaires SSE.
+
+- `stage` met à jour une étape. Dédupliquer par `run_id` et `sequence` et conserver les statuts `cached`, `unavailable`, `skipped` et `partial`.
+- `done` donne la version réellement publiée. Fermer le flux et recharger les vues avec cette version.
+- `failed` donne l’erreur structurée. Fermer le flux et garder la dernière décision publiée si elle existe.
+
+Une reconnexion automatique peut rejouer les événements conservés depuis `Last-Event-ID`. Interroger `GET /api/claims/{id}/runs/{run_id}` en cas d’interruption prolongée et appliquer les mêmes états terminaux. L’état du run fait foi pour le repli par polling.
+
+## Limites du checkpoint
+
+- Les quatre parcours officiels reposent sur des documents synthétiques et les annotations des SVG officiels. Un résultat de vision ou de segmentation peut être absent. Le frontend affiche le statut du module et ses limites.
+- Le VLM a été testé avec un fournisseur contrôlé. Les photos réelles et le benchmark privé de 200 dossiers restent à évaluer.
+- Une décision de revue fraude signale un contrôle nécessaire. Afficher séparément couverture, routage et score de risque.
+- Le service est local et sans authentification. L’URL côté navigateur doit pointer vers le port hôte. Le [rapport de développement](results/claimlens-official-development.json) et le [contrôle des extensions](results/vericlaim-extension-smoke.json) couvrent des périmètres distincts.

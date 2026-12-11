@@ -1,5 +1,7 @@
 """ClaimLens FastAPI entry point."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -8,17 +10,29 @@ from backend.claimlens.schemas import ClaimInput
 
 from .errors import install_error_handlers
 from .routes import router
+from .service import ApplicationService
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
+    config = load_config()
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        application.state.service = ApplicationService(settings, config)
+        try:
+            yield
+        finally:
+            application.state.service.close()
+
     application = FastAPI(
         title="ClaimLens",
         version="1.0.0",
         description="Analyse traçable des sinistres automobiles.",
+        lifespan=lifespan,
     )
     application.state.settings = settings
-    application.state.config = load_config()
+    application.state.config = config
     application.state.service = None
     application.add_middleware(
         CORSMiddleware,

@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from backend.claimlens.ingest import ClaimError
 from backend.claimlens.schemas import ErrorEnvelope, ErrorInfo
 
 
@@ -36,6 +37,12 @@ def install_error_handlers(app: FastAPI):
             ApiError(
                 422, "invalid_request", "Paramètres invalides.", {"fields": details}
             ),
+        )
+
+    @app.exception_handler(ClaimError)
+    async def claim_error(request: Request, error: ClaimError):
+        return await domain_error(
+            request, ApiError(error.status, error.code, str(error), error.details)
         )
 
     @app.exception_handler(HTTPException)

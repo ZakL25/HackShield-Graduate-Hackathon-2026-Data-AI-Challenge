@@ -1,0 +1,1019 @@
+{
+  "scope": "official_synthetic_development",
+  "transport": "uvicorn_loopback_http_and_sse",
+  "image_provenance": "official_svg_annotations",
+  "real_photographs": "not_run",
+  "private_holdout": "not_run",
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "decision": {
+        "claim_id": "CLM-SYN-001",
+        "coverage_decision": "covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "risk": {
+          "score": 0.0,
+          "level": "low",
+          "threshold": 0.4,
+          "signals": [
+            {
+              "rule_id": "R-DATE-02",
+              "label": "Cohérence chronologique du devis",
+              "status": "absent",
+              "contribution": 0.0,
+              "evidence_ids": [
+                "ev-8aba6923957a0ffbbf7f963cacc0dd4a",
+                "ev-69db47cd502a3fe56adc1db0fe36b476"
+              ],
+              "material": false
+            },
+            {
+              "rule_id": "R-AMT-01",
+              "label": "Cohérence du montant avec le devis",
+              "status": "absent",
+              "contribution": 0.0,
+              "evidence_ids": [
+                "ev-3ecffbbaf505cae09abf627918e44e6e",
+                "ev-d2332574cb3a75b41c2d9695078f9579"
+              ],
+              "material": false
+            },
+            {
+              "rule_id": "R-LOC-01",
+              "label": "Cohérence de la zone documentée",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            },
+            {
+              "rule_id": "R-FRAUD-01",
+              "label": "Récit et type d’événement",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            }
+          ],
+          "unavailable_checks": []
+        },
+        "eligible_amount_eur": 1550.0,
+        "deductible_applied_eur": 300.0,
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "citations": [
+          "ev-fc418f26dc2094538551bb741b44f3e7",
+          "ev-8aba6923957a0ffbbf7f963cacc0dd4a",
+          "ev-contract-policy",
+          "ev-d2332574cb3a75b41c2d9695078f9579",
+          "ev-contract-c-01",
+          "ev-contract-c-05"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "findings": [
+          {
+            "finding_id": "finding-1",
+            "type": "coverage",
+            "evidence_ids": [
+              "ev-fc418f26dc2094538551bb741b44f3e7",
+              "ev-8aba6923957a0ffbbf7f963cacc0dd4a",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-01"
+            ],
+            "rule_id": "R-COVER-01",
+            "unknowns": [],
+            "message": "La garantie collision est active à la date déclarée."
+          },
+          {
+            "finding_id": "finding-2",
+            "type": "coverage",
+            "evidence_ids": [
+              "ev-d2332574cb3a75b41c2d9695078f9579",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-05"
+            ],
+            "rule_id": "R-DED-01",
+            "unknowns": [],
+            "message": "Le devis éligible, après franchise, donne 1550.00 EUR."
+          }
+        ],
+        "blockers": [],
+        "version": 1,
+        "evidence_requests": [],
+        "critical_evidence": [
+          {
+            "evidence_id": "ev-8aba6923957a0ffbbf7f963cacc0dd4a",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-contract-c-01",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-contract-c-05",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-contract-policy",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-d2332574cb3a75b41c2d9695078f9579",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-fc418f26dc2094538551bb741b44f3e7",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-3ecffbbaf505cae09abf627918e44e6e",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-69db47cd502a3fe56adc1db0fe36b476",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-86050e445b917c9576822a499262ac2b",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-daee305499cf0885d87c6488adb2a145",
+            "before": {
+              "coverage_decision": "covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": 1550.0,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          }
+        ],
+        "critical_evidence_truncated": false,
+        "explanation": {
+          "method": "deterministic_template",
+          "verified": true,
+          "assertions": [
+            {
+              "finding_id": "finding-1",
+              "text": "La garantie collision est active à la date déclarée.",
+              "evidence_ids": [
+                "ev-fc418f26dc2094538551bb741b44f3e7",
+                "ev-8aba6923957a0ffbbf7f963cacc0dd4a",
+                "ev-contract-policy"
+              ],
+              "clause_ids": [
+                "C-01"
+              ]
+            },
+            {
+              "finding_id": "finding-2",
+              "text": "Le devis éligible, après franchise, donne 1550.00 EUR.",
+              "evidence_ids": [
+                "ev-d2332574cb3a75b41c2d9695078f9579",
+                "ev-contract-policy"
+              ],
+              "clause_ids": [
+                "C-05"
+              ]
+            }
+          ],
+          "rejected_count": 0
+        }
+      },
+      "elapsed_ms": 140.8036999637261,
+      "sse_terminal": "done"
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "decision": {
+        "claim_id": "CLM-SYN-002",
+        "coverage_decision": "undetermined",
+        "route": "human_review",
+        "fraud_risk": "unknown",
+        "risk": {
+          "score": 0.0,
+          "level": "unknown",
+          "threshold": 0.4,
+          "signals": [
+            {
+              "rule_id": "R-DATE-02",
+              "label": "Cohérence chronologique du devis",
+              "status": "unavailable",
+              "contribution": 0.0,
+              "evidence_ids": [
+                "ev-62edd15a68cb2abb53beff79b56a8366"
+              ],
+              "material": false
+            },
+            {
+              "rule_id": "R-AMT-01",
+              "label": "Cohérence du montant avec le devis",
+              "status": "unavailable",
+              "contribution": 0.0,
+              "evidence_ids": [
+                "ev-a70e8b0f9030c8cad6c3203c66cb8600"
+              ],
+              "material": false
+            },
+            {
+              "rule_id": "R-LOC-01",
+              "label": "Cohérence de la zone documentée",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            },
+            {
+              "rule_id": "R-FRAUD-01",
+              "label": "Récit et type d’événement",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            }
+          ],
+          "unavailable_checks": [
+            "R-AMT-01",
+            "R-DATE-02",
+            "usable_damage_observation",
+            "usable_quote"
+          ]
+        },
+        "eligible_amount_eur": null,
+        "deductible_applied_eur": null,
+        "confidence": 1.0,
+        "needs_human_review": true,
+        "citations": [
+          "ev-abbd48e0e71e84111ffc5d250e9b92b5",
+          "ev-62edd15a68cb2abb53beff79b56a8366",
+          "ev-contract-policy",
+          "ev-5f141082c9c0b1ee0ee999436f926abb",
+          "ev-aed90f57bb749fa157b3b407a0b1644e",
+          "ev-contract-c-01",
+          "ev-contract-c-03"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-03"
+        ],
+        "findings": [
+          {
+            "finding_id": "finding-1",
+            "type": "coverage",
+            "evidence_ids": [
+              "ev-abbd48e0e71e84111ffc5d250e9b92b5",
+              "ev-62edd15a68cb2abb53beff79b56a8366",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-01"
+            ],
+            "rule_id": "R-COVER-01",
+            "unknowns": [],
+            "message": "La garantie collision est active à la date déclarée."
+          },
+          {
+            "finding_id": "finding-2",
+            "type": "blocker",
+            "evidence_ids": [
+              "ev-5f141082c9c0b1ee0ee999436f926abb"
+            ],
+            "clause_ids": [
+              "C-03"
+            ],
+            "rule_id": "R-QUOTE-01",
+            "unknowns": [
+              "QUOTE_MISSING"
+            ],
+            "message": "Un devis daté, chiffré et exploitable reste à confirmer."
+          },
+          {
+            "finding_id": "finding-3",
+            "type": "blocker",
+            "evidence_ids": [
+              "ev-abbd48e0e71e84111ffc5d250e9b92b5",
+              "ev-aed90f57bb749fa157b3b407a0b1644e",
+              "ev-5f141082c9c0b1ee0ee999436f926abb",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-03"
+            ],
+            "rule_id": "R-EVIDENCE-01",
+            "unknowns": [
+              "PHOTO_UNUSABLE"
+            ],
+            "message": "Une observation exploitable de la zone endommagée est nécessaire."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "QUOTE_MISSING",
+            "message": "Un devis daté, chiffré et exploitable reste à confirmer.",
+            "evidence_ids": [
+              "ev-5f141082c9c0b1ee0ee999436f926abb"
+            ],
+            "clause_ids": [
+              "C-03"
+            ]
+          },
+          {
+            "code": "PHOTO_UNUSABLE",
+            "message": "Une observation exploitable de la zone endommagée est nécessaire.",
+            "evidence_ids": [
+              "ev-abbd48e0e71e84111ffc5d250e9b92b5",
+              "ev-aed90f57bb749fa157b3b407a0b1644e",
+              "ev-5f141082c9c0b1ee0ee999436f926abb",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-03"
+            ]
+          }
+        ],
+        "version": 1,
+        "evidence_requests": [
+          {
+            "blocker_code": "QUOTE_MISSING",
+            "request_text": "Ajouter un devis de réparation daté et lisible.",
+            "verifies": "Le montant, la date d’émission et la zone des réparations.",
+            "clause_ids": [
+              "C-03"
+            ],
+            "accepted_formats": [
+              "TXT",
+              "PDF"
+            ]
+          },
+          {
+            "blocker_code": "PHOTO_UNUSABLE",
+            "request_text": "Ajouter une photo nette de la zone déclarée.",
+            "verifies": "La localisation et la nature du dommage.",
+            "clause_ids": [
+              "C-03"
+            ],
+            "accepted_formats": [
+              "JPEG",
+              "PNG"
+            ]
+          }
+        ],
+        "critical_evidence": [],
+        "critical_evidence_truncated": false,
+        "explanation": {
+          "method": "deterministic_template",
+          "verified": true,
+          "assertions": [
+            {
+              "finding_id": "finding-1",
+              "text": "La garantie collision est active à la date déclarée.",
+              "evidence_ids": [
+                "ev-abbd48e0e71e84111ffc5d250e9b92b5",
+                "ev-62edd15a68cb2abb53beff79b56a8366",
+                "ev-contract-policy"
+              ],
+              "clause_ids": [
+                "C-01"
+              ]
+            },
+            {
+              "finding_id": "finding-2",
+              "text": "Un devis daté, chiffré et exploitable reste à confirmer.",
+              "evidence_ids": [
+                "ev-5f141082c9c0b1ee0ee999436f926abb"
+              ],
+              "clause_ids": [
+                "C-03"
+              ]
+            },
+            {
+              "finding_id": "finding-3",
+              "text": "Une observation exploitable de la zone endommagée est nécessaire.",
+              "evidence_ids": [
+                "ev-abbd48e0e71e84111ffc5d250e9b92b5",
+                "ev-aed90f57bb749fa157b3b407a0b1644e",
+                "ev-5f141082c9c0b1ee0ee999436f926abb",
+                "ev-contract-policy"
+              ],
+              "clause_ids": [
+                "C-03"
+              ]
+            }
+          ],
+          "rejected_count": 0
+        }
+      },
+      "elapsed_ms": 137.95400003436953,
+      "sse_terminal": "done"
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "decision": {
+        "claim_id": "CLM-SYN-003",
+        "coverage_decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_risk": "high",
+        "risk": {
+          "score": 0.6,
+          "level": "high",
+          "threshold": 0.4,
+          "signals": [
+            {
+              "rule_id": "R-DATE-02",
+              "label": "Cohérence chronologique du devis",
+              "status": "present",
+              "contribution": 0.3,
+              "evidence_ids": [
+                "ev-0506a0c912057afae7ad33663f78178a",
+                "ev-69db47cd502a3fe56adc1db0fe36b476"
+              ],
+              "material": true
+            },
+            {
+              "rule_id": "R-AMT-01",
+              "label": "Cohérence du montant avec le devis",
+              "status": "present",
+              "contribution": 0.3,
+              "evidence_ids": [
+                "ev-58b94f3f6e3173accf9f74fb8522d9e5",
+                "ev-d2332574cb3a75b41c2d9695078f9579"
+              ],
+              "material": true
+            },
+            {
+              "rule_id": "R-LOC-01",
+              "label": "Cohérence de la zone documentée",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            },
+            {
+              "rule_id": "R-FRAUD-01",
+              "label": "Récit et type d’événement",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            }
+          ],
+          "unavailable_checks": []
+        },
+        "eligible_amount_eur": null,
+        "deductible_applied_eur": null,
+        "confidence": 1.0,
+        "needs_human_review": true,
+        "citations": [
+          "ev-a627b74903abf3a78ab8ee3a9100495d",
+          "ev-0506a0c912057afae7ad33663f78178a",
+          "ev-contract-policy",
+          "ev-69db47cd502a3fe56adc1db0fe36b476",
+          "ev-58b94f3f6e3173accf9f74fb8522d9e5",
+          "ev-d2332574cb3a75b41c2d9695078f9579",
+          "ev-contract-c-01",
+          "ev-contract-c-04"
+        ],
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "findings": [
+          {
+            "finding_id": "finding-1",
+            "type": "coverage",
+            "evidence_ids": [
+              "ev-a627b74903abf3a78ab8ee3a9100495d",
+              "ev-0506a0c912057afae7ad33663f78178a",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-01"
+            ],
+            "rule_id": "R-COVER-01",
+            "unknowns": [],
+            "message": "La garantie collision est active à la date déclarée."
+          },
+          {
+            "finding_id": "finding-2",
+            "type": "contradiction",
+            "evidence_ids": [
+              "ev-0506a0c912057afae7ad33663f78178a",
+              "ev-69db47cd502a3fe56adc1db0fe36b476"
+            ],
+            "clause_ids": [
+              "C-04"
+            ],
+            "rule_id": "R-DATE-02",
+            "unknowns": [],
+            "message": "Le devis est antérieur à la date déclarée du sinistre."
+          },
+          {
+            "finding_id": "finding-3",
+            "type": "contradiction",
+            "evidence_ids": [
+              "ev-58b94f3f6e3173accf9f74fb8522d9e5",
+              "ev-d2332574cb3a75b41c2d9695078f9579"
+            ],
+            "clause_ids": [
+              "C-04"
+            ],
+            "rule_id": "R-AMT-01",
+            "unknowns": [],
+            "message": "L’écart entre le montant déclaré et le devis pertinent dépasse les seuils configurés."
+          }
+        ],
+        "blockers": [
+          {
+            "code": "QUOTE_BEFORE_ACCIDENT",
+            "message": "Le devis est antérieur à la date déclarée du sinistre.",
+            "evidence_ids": [
+              "ev-0506a0c912057afae7ad33663f78178a",
+              "ev-69db47cd502a3fe56adc1db0fe36b476"
+            ],
+            "clause_ids": [
+              "C-04"
+            ]
+          },
+          {
+            "code": "AMOUNT_MISMATCH",
+            "message": "L’écart entre le montant déclaré et le devis pertinent dépasse les seuils configurés.",
+            "evidence_ids": [
+              "ev-58b94f3f6e3173accf9f74fb8522d9e5",
+              "ev-d2332574cb3a75b41c2d9695078f9579"
+            ],
+            "clause_ids": [
+              "C-04"
+            ]
+          }
+        ],
+        "version": 1,
+        "evidence_requests": [
+          {
+            "blocker_code": "QUOTE_BEFORE_ACCIDENT",
+            "request_text": "Fournir un devis émis après le sinistre ou expliquer son antériorité.",
+            "verifies": "La cohérence chronologique du devis.",
+            "clause_ids": [
+              "C-04"
+            ],
+            "accepted_formats": [
+              "PDF",
+              "TXT"
+            ]
+          },
+          {
+            "blocker_code": "AMOUNT_MISMATCH",
+            "request_text": "Justifier l’écart entre le montant déclaré et le devis.",
+            "verifies": "Le montant réel des réparations pertinentes.",
+            "clause_ids": [
+              "C-04"
+            ],
+            "accepted_formats": [
+              "PDF",
+              "TXT"
+            ]
+          }
+        ],
+        "critical_evidence": [
+          {
+            "evidence_id": "ev-0506a0c912057afae7ad33663f78178a",
+            "before": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.6
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.3
+            }
+          },
+          {
+            "evidence_id": "ev-58b94f3f6e3173accf9f74fb8522d9e5",
+            "before": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.6
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.3
+            }
+          },
+          {
+            "evidence_id": "ev-69db47cd502a3fe56adc1db0fe36b476",
+            "before": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.6
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-a627b74903abf3a78ab8ee3a9100495d",
+            "before": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.6
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-d2332574cb3a75b41c2d9695078f9579",
+            "before": {
+              "coverage_decision": "undetermined",
+              "route": "fraud_review",
+              "fraud_risk": "high",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.6
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          }
+        ],
+        "critical_evidence_truncated": false,
+        "explanation": {
+          "method": "deterministic_template",
+          "verified": true,
+          "assertions": [
+            {
+              "finding_id": "finding-1",
+              "text": "La garantie collision est active à la date déclarée.",
+              "evidence_ids": [
+                "ev-a627b74903abf3a78ab8ee3a9100495d",
+                "ev-0506a0c912057afae7ad33663f78178a",
+                "ev-contract-policy"
+              ],
+              "clause_ids": [
+                "C-01"
+              ]
+            },
+            {
+              "finding_id": "finding-2",
+              "text": "Le devis est antérieur à la date déclarée du sinistre.",
+              "evidence_ids": [
+                "ev-0506a0c912057afae7ad33663f78178a",
+                "ev-69db47cd502a3fe56adc1db0fe36b476"
+              ],
+              "clause_ids": [
+                "C-04"
+              ]
+            },
+            {
+              "finding_id": "finding-3",
+              "text": "L’écart entre le montant déclaré et le devis pertinent dépasse les seuils configurés.",
+              "evidence_ids": [
+                "ev-58b94f3f6e3173accf9f74fb8522d9e5",
+                "ev-d2332574cb3a75b41c2d9695078f9579"
+              ],
+              "clause_ids": [
+                "C-04"
+              ]
+            }
+          ],
+          "rejected_count": 0
+        }
+      },
+      "elapsed_ms": 150.93349997187033,
+      "sse_terminal": "done"
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "decision": {
+        "claim_id": "CLM-SYN-004",
+        "coverage_decision": "not_covered",
+        "route": "automatic",
+        "fraud_risk": "low",
+        "risk": {
+          "score": 0.0,
+          "level": "low",
+          "threshold": 0.4,
+          "signals": [
+            {
+              "rule_id": "R-DATE-02",
+              "label": "Cohérence chronologique du devis",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            },
+            {
+              "rule_id": "R-AMT-01",
+              "label": "Cohérence du montant avec le devis",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            },
+            {
+              "rule_id": "R-LOC-01",
+              "label": "Cohérence de la zone documentée",
+              "status": "not_applicable",
+              "contribution": 0.0,
+              "evidence_ids": [],
+              "material": false
+            },
+            {
+              "rule_id": "R-FRAUD-01",
+              "label": "Récit et type d’événement",
+              "status": "absent",
+              "contribution": 0.0,
+              "evidence_ids": [
+                "ev-7369cd02e579eece7c1aa75fa4a658b5",
+                "ev-d493748900873edb3af61d62d84ed47f"
+              ],
+              "material": false
+            }
+          ],
+          "unavailable_checks": []
+        },
+        "eligible_amount_eur": null,
+        "deductible_applied_eur": null,
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "citations": [
+          "ev-7369cd02e579eece7c1aa75fa4a658b5",
+          "ev-d493748900873edb3af61d62d84ed47f",
+          "ev-contract-policy",
+          "ev-contract-c-02"
+        ],
+        "clause_ids": [
+          "C-02"
+        ],
+        "findings": [
+          {
+            "finding_id": "finding-1",
+            "type": "coverage",
+            "evidence_ids": [
+              "ev-7369cd02e579eece7c1aa75fa4a658b5",
+              "ev-d493748900873edb3af61d62d84ed47f",
+              "ev-contract-policy"
+            ],
+            "clause_ids": [
+              "C-02"
+            ],
+            "rule_id": "R-EXCL-01",
+            "unknowns": [],
+            "message": "La panne mécanique sans collision déclarée relève de l’exclusion."
+          }
+        ],
+        "blockers": [],
+        "version": 1,
+        "evidence_requests": [],
+        "critical_evidence": [
+          {
+            "evidence_id": "ev-7369cd02e579eece7c1aa75fa4a658b5",
+            "before": {
+              "coverage_decision": "not_covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-contract-c-02",
+            "before": {
+              "coverage_decision": "not_covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-contract-policy",
+            "before": {
+              "coverage_decision": "not_covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          },
+          {
+            "evidence_id": "ev-d493748900873edb3af61d62d84ed47f",
+            "before": {
+              "coverage_decision": "not_covered",
+              "route": "automatic",
+              "fraud_risk": "low",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            },
+            "after": {
+              "coverage_decision": "undetermined",
+              "route": "human_review",
+              "fraud_risk": "unknown",
+              "eligible_amount_eur": null,
+              "observed_risk": 0.0
+            }
+          }
+        ],
+        "critical_evidence_truncated": false,
+        "explanation": {
+          "method": "deterministic_template",
+          "verified": true,
+          "assertions": [
+            {
+              "finding_id": "finding-1",
+              "text": "La panne mécanique sans collision déclarée relève de l’exclusion.",
+              "evidence_ids": [
+                "ev-7369cd02e579eece7c1aa75fa4a658b5",
+                "ev-d493748900873edb3af61d62d84ed47f",
+                "ev-contract-policy"
+              ],
+              "clause_ids": [
+                "C-02"
+              ]
+            }
+          ],
+          "rejected_count": 0
+        }
+      },
+      "elapsed_ms": 108.18370000924915,
+      "sse_terminal": "done"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.git
+.venv
+**/.venv
+**/.env*
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.hypothesis
+**/.ruff_cache
+**/*.pt
+**/*.pth
+**/*.safetensors
+**/*.traineddata
+**/model.bin
+data/raw
+results
+frontend
