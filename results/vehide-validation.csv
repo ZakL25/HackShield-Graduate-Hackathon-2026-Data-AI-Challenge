@@ -1,0 +1,13 @@
+variant,metric,value
+yolo_world,tp,0
+yolo_world,fp,2
+yolo_world,fn,32
+yolo_world,precision,0.0
+yolo_world,recall,0.0
+yolo_world,ap50_at_operating_threshold,0.0
+yolo_world_plus_sam,tp,0
+yolo_world_plus_sam,fp,2
+yolo_world_plus_sam,fn,32
+yolo_world_plus_sam,precision,0.0
+yolo_world_plus_sam,recall,0.0
+yolo_world_plus_sam,ap50_at_operating_threshold,0.0

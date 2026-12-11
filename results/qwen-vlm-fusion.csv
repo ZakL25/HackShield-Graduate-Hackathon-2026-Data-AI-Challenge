@@ -1,0 +1,4 @@
+ordinal,reference_regions,yolo_boxes,sam_masks,vlm_stage_status,vlm_contexts,visible_readings,region_link_count,vlm_elapsed_ms,fusion_elapsed_ms
+1,1,0,0,completed,1,1,0,32497.57409997983,40848.76910003368
+2,9,1,1,completed,1,1,0,39400.43549996335,54291.573599970434
+3,3,0,0,completed,1,1,0,37704.38910002122,38075.13160002418

@@ -275,7 +275,7 @@ def execute(inputs, output, tessdata, whisper, expected_cases):
                     analysis, assets
                 )
                 completed += 1
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - one failing case must not abort the corpus
                 result.update(
                     status="failed",
                     error_type=type(error).__name__,

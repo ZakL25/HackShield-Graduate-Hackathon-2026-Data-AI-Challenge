@@ -1,0 +1,111 @@
+{
+  "mode": "real",
+  "cached": false,
+  "input_kind": "authorized_photo",
+  "dataset_version": 1,
+  "split": "validation",
+  "sample_size": 3,
+  "model": "SmolVLM2-500M-Video-Instruct-Q8_0",
+  "runtime": "llama.cpp b8500 Windows CPU x64",
+  "weights_sha256": {
+    "SmolVLM2-500M-Video-Instruct-Q8_0.gguf": "6f67b8036b2469fcd71728702720c6b51aebd759b78137a8120733b4d66438bc",
+    "mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf": "921dc7e259f308e5b027111fa185efcbf33db13f6e35749ddf7f5cdb60ef520b"
+  },
+  "chat_template_sha256": "4539863fa394caf77f6a7d0154d22c9e3d520032d03cfe8037a83d6bfefcf79f",
+  "prompt_version": "vision-fr-1",
+  "cold_server_ready_ms": 1659,
+  "schema_response_requested": true,
+  "execution_stages": {
+    "image_decode:completed": 3,
+    "yolo_world:completed": 3,
+    "sam:skipped": 2,
+    "vlm_context:failed": 2,
+    "sam:completed": 1,
+    "vlm_context:completed": 1
+  },
+  "vlm_latency": {
+    "n": 3,
+    "mean_ms": 37556.49293334378,
+    "p95_ms": 56226.42409999389,
+    "median_ms": 48893.35540001048,
+    "first_ms": 48893.35540001048,
+    "after_first": {
+      "n": 2,
+      "mean_ms": 31888.06170001044,
+      "p95_ms": 56226.42409999389,
+      "median_ms": 31888.06170001044
+    }
+  },
+  "fusion_latency": {
+    "n": 3,
+    "mean_ms": 45127.99696666965,
+    "p95_ms": 70057.6005000039,
+    "median_ms": 57423.74409997137,
+    "first_ms": 57423.74409997137,
+    "after_first": {
+      "n": 2,
+      "mean_ms": 38980.12340001878,
+      "p95_ms": 70057.6005000039,
+      "median_ms": 38980.12340001878
+    }
+  },
+  "external_api_cost_eur": 0.0,
+  "local_compute_cost_eur": null,
+  "samples": [
+    {
+      "ordinal": 1,
+      "reference_regions": 1,
+      "yolo_boxes": 0,
+      "sam_masks": 0,
+      "vlm_stage_status": "failed",
+      "vlm_stage_reason": "ValueError",
+      "vlm_contexts": 0,
+      "visible_readings": 0,
+      "vlm_severity": [],
+      "region_link_count": 0,
+      "vlm_elapsed_ms": 48893.35540001048,
+      "fusion_elapsed_ms": 57423.74409997137
+    },
+    {
+      "ordinal": 2,
+      "reference_regions": 9,
+      "yolo_boxes": 1,
+      "sam_masks": 1,
+      "vlm_stage_status": "failed",
+      "vlm_stage_reason": "ValueError",
+      "vlm_contexts": 0,
+      "visible_readings": 0,
+      "vlm_severity": [],
+      "region_link_count": 0,
+      "vlm_elapsed_ms": 56226.42409999389,
+      "fusion_elapsed_ms": 70057.6005000039
+    },
+    {
+      "ordinal": 3,
+      "reference_regions": 3,
+      "yolo_boxes": 0,
+      "sam_masks": 0,
+      "vlm_stage_status": "completed",
+      "vlm_stage_reason": null,
+      "vlm_contexts": 1,
+      "visible_readings": 1,
+      "vlm_severity": [
+        "minor"
+      ],
+      "region_link_count": 0,
+      "vlm_elapsed_ms": 7549.699300026987,
+      "fusion_elapsed_ms": 7902.646300033666
+    }
+  ],
+  "semantic_review": {
+    "method": "manual_review_of_schema_valid_contexts",
+    "schema_valid": 1,
+    "accepted_damage_observations": 0,
+    "rejected": 1,
+    "failure_categories": [
+      "out_of_scope_vehicle_identifier",
+      "zero_model_confidence"
+    ],
+    "reference_severity_available": false
+  }
+}

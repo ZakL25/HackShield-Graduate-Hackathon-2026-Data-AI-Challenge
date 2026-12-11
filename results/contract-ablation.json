@@ -1,0 +1,303 @@
+{
+  "data_scope": "public_synthetic_contract",
+  "mode": "real",
+  "cached_decisions": false,
+  "device": "cpu",
+  "policy_sha256": "15416552dc8be7a37df9050a4774c3445b5caedd4727353c1066ea6f1fd57500",
+  "clauses": 5,
+  "queries": 20,
+  "encoder_model": "BAAI/bge-large-en-v1.5",
+  "reranker_model": "BAAI/bge-reranker-v2-m3",
+  "checkpoint_sha256": {
+    "encoder": {
+      "model.safetensors": "45e1954914e29bd74080e6c1510165274ff5279421c89f76c418878732f64ae7"
+    },
+    "reranker": {
+      "model.safetensors": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"
+    }
+  },
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "sentence-transformers": "6.3.0"
+  },
+  "first_passage_encoding_with_model_load_ms": 44208.130899991374,
+  "passage_embeddings_reused": true,
+  "external_api_cost_eur": 0.0,
+  "local_compute_cost_eur": null,
+  "variants": {
+    "exhaustive_bm25": {
+      "subsets": {
+        "all": {
+          "n": 20,
+          "precision_at_1": 0.25,
+          "recall_at_3": 0.8,
+          "mrr": 0.5366666666666666
+        },
+        "en": {
+          "n": 10,
+          "precision_at_1": 0.3,
+          "recall_at_3": 0.7,
+          "mrr": 0.5316666666666666
+        },
+        "fr": {
+          "n": 10,
+          "precision_at_1": 0.2,
+          "recall_at_3": 0.9,
+          "mrr": 0.5416666666666667
+        }
+      },
+      "query_latency": {
+        "n": 20,
+        "mean_ms": 0.24445000162813812,
+        "p95_ms": 0.5918000242672861,
+        "median_ms": 0.19174997578375041,
+        "first_ms": 0.32359996112063527,
+        "after_first": {
+          "n": 19,
+          "mean_ms": 0.24028421428642774,
+          "p95_ms": 0.7524000247940421,
+          "median_ms": 0.19130000146105886
+        }
+      },
+      "errors": [
+        {
+          "language": "en",
+          "query": "Are crash repairs covered if the contract was active?",
+          "reference": "C-01",
+          "first": "C-05"
+        },
+        {
+          "language": "en",
+          "query": "The vehicle hit a barrier during the insurance term.",
+          "reference": "C-01",
+          "first": "C-04"
+        },
+        {
+          "language": "fr",
+          "query": "Collision avec un muret pendant la période de validité.",
+          "reference": "C-01",
+          "first": "C-02"
+        },
+        {
+          "language": "en",
+          "query": "Can I claim for engine trouble with no accident?",
+          "reference": "C-02",
+          "first": "C-05"
+        },
+        {
+          "language": "en",
+          "query": "The transmission stopped working on its own.",
+          "reference": "C-02",
+          "first": "C-01"
+        },
+        {
+          "language": "fr",
+          "query": "Une panne de boîte de vitesses sans accident est-elle couverte ?",
+          "reference": "C-02",
+          "first": "C-01"
+        },
+        {
+          "language": "fr",
+          "query": "La voiture ne démarre plus sans avoir subi de choc.",
+          "reference": "C-02",
+          "first": "C-01"
+        },
+        {
+          "language": "en",
+          "query": "There is no photograph or report available yet.",
+          "reference": "C-03",
+          "first": "C-04"
+        },
+        {
+          "language": "fr",
+          "query": "L’absence de justificatifs implique-t-elle une sanction ?",
+          "reference": "C-03",
+          "first": "C-01"
+        },
+        {
+          "language": "fr",
+          "query": "Quelles pièces et quel récit faut-il joindre à la déclaration ?",
+          "reference": "C-03",
+          "first": "C-04"
+        },
+        {
+          "language": "en",
+          "query": "Previous records tell a different story from this request.",
+          "reference": "C-04",
+          "first": "C-05"
+        },
+        {
+          "language": "fr",
+          "query": "Le devis contredit le formulaire et l’historique du dossier.",
+          "reference": "C-04",
+          "first": "C-01"
+        },
+        {
+          "language": "en",
+          "query": "How much does the insured pay out of pocket for accepted repairs?",
+          "reference": "C-05",
+          "first": "C-03"
+        },
+        {
+          "language": "fr",
+          "query": "Quelle somme reste à charge après acceptation du sinistre ?",
+          "reference": "C-05",
+          "first": "C-04"
+        },
+        {
+          "language": "fr",
+          "query": "Comment est calculée la franchise à retrancher de l’indemnité ?",
+          "reference": "C-05",
+          "first": "C-04"
+        }
+      ]
+    },
+    "dense_bge": {
+      "subsets": {
+        "all": {
+          "n": 20,
+          "precision_at_1": 0.5,
+          "recall_at_3": 0.9,
+          "mrr": 0.7166666666666667
+        },
+        "en": {
+          "n": 10,
+          "precision_at_1": 0.6,
+          "recall_at_3": 1.0,
+          "mrr": 0.8
+        },
+        "fr": {
+          "n": 10,
+          "precision_at_1": 0.4,
+          "recall_at_3": 0.8,
+          "mrr": 0.6333333333333333
+        }
+      },
+      "query_latency": {
+        "n": 20,
+        "mean_ms": 529.2815949971555,
+        "p95_ms": 1500.4509999998845,
+        "median_ms": 298.13079998712055,
+        "first_ms": 208.39750004233792,
+        "after_first": {
+          "n": 19,
+          "mean_ms": 546.1702315737248,
+          "p95_ms": 2298.0460000107996,
+          "median_ms": 302.2269000066444
+        }
+      },
+      "errors": [
+        {
+          "language": "en",
+          "query": "Are crash repairs covered if the contract was active?",
+          "reference": "C-01",
+          "first": "C-02"
+        },
+        {
+          "language": "en",
+          "query": "The vehicle hit a barrier during the insurance term.",
+          "reference": "C-01",
+          "first": "C-02"
+        },
+        {
+          "language": "fr",
+          "query": "Un choc pendant la période assurée ouvre-t-il une garantie ?",
+          "reference": "C-01",
+          "first": "C-04"
+        },
+        {
+          "language": "fr",
+          "query": "Collision avec un muret pendant la période de validité.",
+          "reference": "C-01",
+          "first": "C-02"
+        },
+        {
+          "language": "en",
+          "query": "There is no photograph or report available yet.",
+          "reference": "C-03",
+          "first": "C-02"
+        },
+        {
+          "language": "fr",
+          "query": "L’absence de justificatifs implique-t-elle une sanction ?",
+          "reference": "C-03",
+          "first": "C-02"
+        },
+        {
+          "language": "fr",
+          "query": "Quelles pièces et quel récit faut-il joindre à la déclaration ?",
+          "reference": "C-03",
+          "first": "C-02"
+        },
+        {
+          "language": "en",
+          "query": "Previous records tell a different story from this request.",
+          "reference": "C-04",
+          "first": "C-03"
+        },
+        {
+          "language": "fr",
+          "query": "Quelle somme reste à charge après acceptation du sinistre ?",
+          "reference": "C-05",
+          "first": "C-02"
+        },
+        {
+          "language": "fr",
+          "query": "Comment est calculée la franchise à retrancher de l’indemnité ?",
+          "reference": "C-05",
+          "first": "C-03"
+        }
+      ]
+    },
+    "hybrid_reranked": {
+      "subsets": {
+        "all": {
+          "n": 20,
+          "precision_at_1": 0.9,
+          "recall_at_3": 1.0,
+          "mrr": 0.95
+        },
+        "en": {
+          "n": 10,
+          "precision_at_1": 0.9,
+          "recall_at_3": 1.0,
+          "mrr": 0.95
+        },
+        "fr": {
+          "n": 10,
+          "precision_at_1": 0.9,
+          "recall_at_3": 1.0,
+          "mrr": 0.95
+        }
+      },
+      "query_latency": {
+        "n": 20,
+        "mean_ms": 3935.913819997222,
+        "p95_ms": 7446.7337999958545,
+        "median_ms": 3203.5035000008065,
+        "first_ms": 7446.7337999958545,
+        "after_first": {
+          "n": 19,
+          "mean_ms": 3751.1338210499257,
+          "p95_ms": 10003.747400012799,
+          "median_ms": 3108.9705000049435
+        }
+      },
+      "errors": [
+        {
+          "language": "en",
+          "query": "There is no photograph or report available yet.",
+          "reference": "C-03",
+          "first": "C-04"
+        },
+        {
+          "language": "fr",
+          "query": "Quelles pièces et quel récit faut-il joindre à la déclaration ?",
+          "reference": "C-03",
+          "first": "C-04"
+        }
+      ]
+    }
+  }
+}

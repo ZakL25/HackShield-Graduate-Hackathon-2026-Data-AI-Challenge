@@ -41,9 +41,10 @@ Ouvrir un `EventSource` sur `/api/claims/{id}/events?run_id={run_id}`. Écouter 
 
 Une reconnexion automatique peut rejouer les événements conservés depuis `Last-Event-ID`. Interroger `GET /api/claims/{id}/runs/{run_id}` en cas d’interruption prolongée et appliquer les mêmes états terminaux. L’état du run fait foi pour le repli par polling.
 
-## Limites du checkpoint
+## Résultats d’évaluation et limites
 
 - Les quatre parcours officiels reposent sur des documents synthétiques et les annotations des SVG officiels. Un résultat de vision ou de segmentation peut être absent. Le frontend affiche le statut du module et ses limites.
-- Le VLM a été testé avec un fournisseur contrôlé. Les photos réelles et le benchmark privé de 200 dossiers restent à évaluer.
+- `GET /api/evaluation/results` sert les agrégats des 200 dossiers réservés sur le moteur gelé `87e8ab0`. Les erreurs exposent un champ `count` par catégorie, et les matrices utilisent les lignes pour la référence et les colonnes pour la prédiction. Étiqueter le corpus comme synthétique et l’inférence comme réellement exécutée.
+- L’ablation RAG, la validation réelle sur photos VehiDE et les mesures VLM se trouvent dans les sorties distinctes de `results/`. La [note expérimentale](EVALUATION_FINALE.md) décrit les modèles exécutés, les limites et les données à utiliser pour les graphiques.
 - Une décision de revue fraude signale un contrôle nécessaire. Afficher séparément couverture, routage et score de risque.
 - Le service est local et sans authentification. L’URL côté navigateur doit pointer vers le port hôte. Le [rapport de développement](results/claimlens-official-development.json) et le [contrôle des extensions](results/vericlaim-extension-smoke.json) couvrent des périmètres distincts.
