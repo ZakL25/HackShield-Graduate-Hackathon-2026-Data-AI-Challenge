@@ -4,6 +4,42 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+## Lancer le backend ClaimLens
+
+Depuis la racine du dépôt. Sous Windows avec PowerShell et Python 3.13 accessible via `python`.
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Sous Linux ou macOS.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Dans l’environnement virtuel, installer `backend/requirements-dev.txt` à la place de `backend/requirements.txt` pour exécuter pytest et Ruff.
+
+L’API écoute en boucle locale. Le contrôle de démarrage est disponible sur `http://127.0.0.1:8000/api/health` et Swagger sur `http://127.0.0.1:8000/docs`. Le [contrat API](API_SPEC.md), le [snapshot OpenAPI](contracts/claimlens-openapi.json) et la [note de synchronisation frontend](FRONTEND_SYNC.md) décrivent la connexion au backend.
+
+```text
+python -m backend.claimlens.pipeline CLM-SYN-001
+python -m backend.app.openapi
+python -m pytest -q
+docker compose up --build backend
+```
+
+SQLite conserve les pièces adressées par leur empreinte, les analyses et les versions. Pour choisir le dossier de persistance ou utiliser une nouvelle base de démonstration, renseigner `CLAIMLENS_STATE_DIR` avant le démarrage. Docker utilise son propre volume persistant. Démarrer un seul processus Uvicorn pour coordonner les analyses en cours et la récupération après redémarrage.
+
+Les quatre cas de développement sont vérifiables dans [le relevé des parcours HTTP et SSE](results/claimlens-official-development.json), avec leurs citations et temps observés. La perception du parcours local s’appuie sur les annotations des SVG synthétiques. Le jeu réservé reste séparé. Le hachage vérifie la cohérence de la chaîne par rapport à ses empreintes enregistrées. La résistance à une réécriture intégrale demande une tête de chaîne conservée séparément.
+
+Le backend lit les variables du processus Uvicorn. Le fichier `.env.example` en donne la liste. Les [extensions de vision, OCR, audio et recherche](backend/claimlens/extensions/README.md) détaillent les dépendances et l’activation des tests d’inférence. Un fournisseur VLM compatible OpenAI reçoit seulement les images qui lui sont confiées par la configuration locale. L’analyse facultative peut rester indisponible, ce qui apparaît dans le rapport et les événements. CairoSVG et la bibliothèque native Cairo sont facultatifs pour produire un raster à partir des SVG officiels. [Documentation et licence CairoSVG](https://cairosvg.org/documentation/)
+
 ## Demarrage rapide
 
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.

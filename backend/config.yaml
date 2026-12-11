@@ -1,0 +1,16 @@
+rules:
+  version: "2026-12-11.1"
+  risk_threshold: 0.40
+  chronology_weight: 0.30
+  amount_weight: 0.30
+  zone_weight: 0.20
+  amount_absolute_eur: 500
+  amount_relative: 0.25
+  critical_evidence_limit: 32
+maximum_upload_bytes: 20000000
+maximum_claim_bytes: 60000000
+maximum_documents: 12
+sse_buffer_per_run: 256
+vision_timeout_seconds: 25
+vision_prompt_version: "vision-fr-1"
+allow_official_svg_annotations: true

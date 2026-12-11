@@ -1,0 +1,112 @@
+{
+  "scope": "module_smoke",
+  "input_count_per_check": 1,
+  "mode": "local_cpu",
+  "cost_eur": null,
+  "application_pipeline_executed": false,
+  "runtime_versions": {
+    "ultralytics": "8.4.233",
+    "torch": "2.15.0+cpu",
+    "faster-whisper": "1.2.1",
+    "tesserocr": "2.13.0",
+    "pypdf": "7.3.1",
+    "pypdfium2": "5.15.2",
+    "sentence-transformers": "6.3.0"
+  },
+  "svg": {
+    "stages": [
+      {
+        "name": "image_decode",
+        "status": "completed",
+        "elapsed_ms": 46.889099990949035,
+        "reason": null,
+        "model": null
+      },
+      {
+        "name": "yolo_world",
+        "status": "completed",
+        "elapsed_ms": 12752.069299982395,
+        "reason": null,
+        "model": "yolov8s-worldv2.pt"
+      },
+      {
+        "name": "sam",
+        "status": "skipped",
+        "elapsed_ms": 0,
+        "reason": "Aucune région détectée à segmenter",
+        "model": null
+      },
+      {
+        "name": "vlm_context",
+        "status": "unavailable",
+        "elapsed_ms": 0,
+        "reason": "Fournisseur contextuel non configuré",
+        "model": null
+      }
+    ],
+    "yolo_candidates": 0,
+    "sam_known_box": {
+      "status": "completed",
+      "model": "sam_b.pt",
+      "elapsed_ms": 15253.74,
+      "foreground_px": 225134
+    }
+  },
+  "authorized_photos": {
+    "status": "not_run"
+  },
+  "ocr": {
+    "stage": {
+      "name": "pdf",
+      "status": "completed",
+      "elapsed_ms": 682.0742999552749,
+      "reason": null,
+      "model": null
+    },
+    "pages_read": 1,
+    "amount_observed": "4200"
+  },
+  "whisper": {
+    "stage": {
+      "name": "whisper",
+      "status": "completed",
+      "elapsed_ms": 2177.1967000095174,
+      "reason": null,
+      "model": "Systran/faster-whisper-tiny"
+    },
+    "language": "fr",
+    "structured_fields": [
+      "declared_amount_eur",
+      "incident_date"
+    ]
+  },
+  "contract_retrieval": {
+    "mode": "hybrid_reranked",
+    "elapsed_ms": 20236.38,
+    "clause_ids": [
+      "C-02",
+      "C-01"
+    ],
+    "models": {
+      "bge-large-en-v1.5": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+      "bge-reranker-v2-m3": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    },
+    "local_cpu": true,
+    "limits": [],
+    "fallback_control": {
+      "mode": "exhaustive_bm25",
+      "bge_weights_local": false,
+      "elapsed_ms": 1.01,
+      "clause_ids": [
+        "C-02",
+        "C-01",
+        "C-05",
+        "C-04",
+        "C-03"
+      ],
+      "limits": [
+        "Encodeur BGE non configuré"
+      ]
+    }
+  }
+}
