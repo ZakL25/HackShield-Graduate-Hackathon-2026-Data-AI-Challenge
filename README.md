@@ -42,6 +42,8 @@ Le backend lit les variables du processus Uvicorn. Le fichier `.env.example` en 
 
 Le démarrage ci-dessus utilise le moteur déterministe de livraison. Pour les déclarations françaises, `CLAIMLENS_WHISPER_MODEL` accepte un dossier de poids faster-whisper Medium et `CLAIMLENS_WHISPER_LANGUAGE=fr` fixe la langue. Small constitue l’alternative à latence réduite. Les [mesures audio](AUDIO_VISION_JUGE.md) et le [protocole de configuration et de qualification des poids YOLO11](VISION_GPU.md) donnent les artefacts et les commandes. Les poids et exports Colab résident dans `.claimlens-models/` ou dans un stockage privé hors dépôt.
 
+La [qualification finale VehiDE](VISION_GPU.md#qualification-finale) couvre les photos réelles. La configuration vision de démonstration utilise les réglages gelés et un poids vérifié. Les quatre cas du catalogue sur SVG restent distincts. Le VLM guidé est opt-in et le juge intervient seulement dans l’évaluation hors ligne.
+
 ## Demarrage rapide
 
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.

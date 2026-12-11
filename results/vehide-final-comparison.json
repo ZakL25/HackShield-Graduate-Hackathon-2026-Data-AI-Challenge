@@ -1,0 +1,154 @@
+{
+  "scope": "reserved_470_vehicle_damage_photos",
+  "mode": "real",
+  "photos": 470,
+  "device": "cpu",
+  "class_scope": "class_agnostic",
+  "reference_regions": 1209,
+  "negative_photos": 0,
+  "match_iou_for_operating_metrics": 0.5,
+  "colcar_training_overlap": "unknown",
+  "segmentation": {
+    "yolo11": "native",
+    "world": "unavailable_without_sam",
+    "colcar": "native"
+  },
+  "variant_reports": {
+    "yolo11": "yolo11-test.json",
+    "world": "yolo-world-test.json",
+    "colcar": "colcar-test.json"
+  },
+  "rows": [
+    {
+      "model": "yolo11",
+      "geometry": "bbox",
+      "confidence": 0.2,
+      "operating_point": "selected",
+      "precision": 0.5198019801980198,
+      "recall": 0.26054590570719605,
+      "f1": 0.34710743801652894,
+      "map50": 0.31090063654572614,
+      "map50_95": 0.15684904968185823,
+      "tp": 315,
+      "fp": 291,
+      "fn": 894,
+      "median_ms": 442.8370500099845,
+      "p95_ms": 737.8097999608144
+    },
+    {
+      "model": "yolo11",
+      "geometry": "bbox",
+      "confidence": 0.25,
+      "operating_point": "comparison_common",
+      "precision": 0.5681341719077568,
+      "recall": 0.22415219189412738,
+      "f1": 0.32147093712930014,
+      "map50": 0.31090063654572614,
+      "map50_95": 0.15684904968185823,
+      "tp": 271,
+      "fp": 206,
+      "fn": 938,
+      "median_ms": 442.8370500099845,
+      "p95_ms": 737.8097999608144
+    },
+    {
+      "model": "yolo11",
+      "geometry": "segm",
+      "confidence": 0.2,
+      "operating_point": "selected",
+      "precision": 0.46864686468646866,
+      "recall": 0.23490488006617039,
+      "f1": 0.31294765840220384,
+      "map50": 0.24623766290074353,
+      "map50_95": 0.10627968037775624,
+      "tp": 284,
+      "fp": 322,
+      "fn": 925,
+      "median_ms": 442.8370500099845,
+      "p95_ms": 737.8097999608144
+    },
+    {
+      "model": "yolo11",
+      "geometry": "segm",
+      "confidence": 0.25,
+      "operating_point": "comparison_common",
+      "precision": 0.5241090146750524,
+      "recall": 0.20678246484698098,
+      "f1": 0.29655990510083036,
+      "map50": 0.24623766290074353,
+      "map50_95": 0.10627968037775624,
+      "tp": 250,
+      "fp": 227,
+      "fn": 959,
+      "median_ms": 442.8370500099845,
+      "p95_ms": 737.8097999608144
+    },
+    {
+      "model": "world",
+      "geometry": "bbox",
+      "confidence": 0.25,
+      "operating_point": "selected",
+      "precision": 0.1282051282051282,
+      "recall": 0.016542597187758478,
+      "f1": 0.029304029304029304,
+      "map50": 0.02624085940107693,
+      "map50_95": 0.009337657219231289,
+      "tp": 20,
+      "fp": 136,
+      "fn": 1189,
+      "median_ms": 346.86814999440685,
+      "p95_ms": 601.1429999489337
+    },
+    {
+      "model": "colcar",
+      "geometry": "bbox",
+      "confidence": 0.25,
+      "operating_point": "selected",
+      "precision": 0.296976241900648,
+      "recall": 0.22746071133167908,
+      "f1": 0.2576112412177986,
+      "map50": 0.17805389441697905,
+      "map50_95": 0.09256366844093193,
+      "tp": 275,
+      "fp": 651,
+      "fn": 934,
+      "median_ms": 1218.7823500134982,
+      "p95_ms": 1691.7408999870531
+    },
+    {
+      "model": "colcar",
+      "geometry": "segm",
+      "confidence": 0.25,
+      "operating_point": "selected",
+      "precision": 0.2451403887688985,
+      "recall": 0.18775847808105872,
+      "f1": 0.2126463700234192,
+      "map50": 0.12188910349604717,
+      "map50_95": 0.05621218782606274,
+      "tp": 227,
+      "fp": 699,
+      "fn": 982,
+      "median_ms": 1218.7823500134982,
+      "p95_ms": 1691.7408999870531
+    }
+  ],
+  "anonymous_yolo11_examples": {
+    "matched_box_and_mask": {
+      "anonymous_photo_ordinal": 2,
+      "category": "missing_part",
+      "confidence": 0.6456708312034607,
+      "box_iou": 0.8360218854939516,
+      "mask_iou": 0.8405862120532376
+    },
+    "unmatched_prediction": {
+      "anonymous_photo_ordinal": 4,
+      "category": "missing_part",
+      "confidence": 0.6174890995025635,
+      "best_box_iou_same_category": 0.3959354194049516
+    },
+    "missed_reference": {
+      "anonymous_photo_ordinal": 1,
+      "category": "missing_part"
+    }
+  }
+}

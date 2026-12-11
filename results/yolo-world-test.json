@@ -1,0 +1,156 @@
+{
+  "mode": "real",
+  "split": "test",
+  "input_kind": "authorized_photo",
+  "protocol": {
+    "weights_sha256": "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792",
+    "operating_confidence": 0.25,
+    "image_size": 640,
+    "model": "world",
+    "sam_sha256": null,
+    "test_selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+  },
+  "split_selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2",
+  "device": "cpu",
+  "photos": 470,
+  "completed": 470,
+  "execution_errors": {},
+  "reference_regions": 1209,
+  "unmapped_model_categories": {
+    "deformed car body panel": 2271,
+    "damaged car bumper": 122,
+    "crack": 80
+  },
+  "negative_photos": 0,
+  "class_aware_scope": [
+    "paint_scratch",
+    "dent",
+    "broken_glass"
+  ],
+  "metrics": {
+    "bbox_class_agnostic": {
+      "references": 1209,
+      "tp": 20,
+      "fp": 136,
+      "fn": 1189,
+      "precision": 0.1282051282051282,
+      "recall": 0.016542597187758478,
+      "f1": 0.029304029304029304,
+      "mean_matched_iou": 0.6706865593740033,
+      "map50": 0.02624085940107693,
+      "map50_95": 0.009337657219231289,
+      "classes": {
+        "damage": {
+          "references": 1209,
+          "tp": 20,
+          "fp": 136,
+          "fn": 1189,
+          "precision": 0.1282051282051282,
+          "recall": 0.016542597187758478,
+          "f1": 0.029304029304029304,
+          "mean_matched_iou": 0.6706865593740033,
+          "ap50": 0.02624085940107693,
+          "ap50_95": 0.009337657219231289
+        }
+      }
+    },
+    "bbox_class_aware": {
+      "references": 729,
+      "tp": 0,
+      "fp": 0,
+      "fn": 729,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "mean_matched_iou": null,
+      "map50": 0.01620773757742881,
+      "map50_95": 0.010394336474732521,
+      "classes": {
+        "paint_scratch": {
+          "references": 467,
+          "tp": 0,
+          "fp": 0,
+          "fn": 467,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_matched_iou": null,
+          "ap50": 0.00019225223493223107,
+          "ap50_95": 3.8450446986446215e-05
+        },
+        "dent": {
+          "references": 193,
+          "tp": 0,
+          "fp": 0,
+          "fn": 193,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_matched_iou": null,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "broken_glass": {
+          "references": 69,
+          "tp": 0,
+          "fp": 0,
+          "fn": 69,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_matched_iou": null,
+          "ap50": 0.048430960497354195,
+          "ap50_95": 0.031144558977211113
+        }
+      }
+    }
+  },
+  "latency": {
+    "n": 470,
+    "mean_ms": 413.4335448927038,
+    "p95_ms": 601.1429999489337,
+    "median_ms": 346.86814999440685,
+    "first_ms": 16826.132200018037,
+    "warm": {
+      "n": 469,
+      "mean_ms": 378.43845181141313,
+      "p95_ms": 572.6741999969818,
+      "median_ms": 346.74080001423135
+    }
+  },
+  "examples": [
+    {
+      "ordinal": 1,
+      "reference_regions": 1,
+      "boxes_over_threshold": 1
+    },
+    {
+      "ordinal": 2,
+      "reference_regions": 6,
+      "boxes_over_threshold": 0
+    },
+    {
+      "ordinal": 3,
+      "reference_regions": 1,
+      "boxes_over_threshold": 0
+    },
+    {
+      "ordinal": 4,
+      "reference_regions": 3,
+      "boxes_over_threshold": 0
+    },
+    {
+      "ordinal": 5,
+      "reference_regions": 6,
+      "boxes_over_threshold": 1
+    },
+    {
+      "ordinal": 6,
+      "reference_regions": 5,
+      "boxes_over_threshold": 0
+    }
+  ],
+  "operating_confidence": 0.25,
+  "ap_proposal_confidence": 0.001,
+  "max_predictions_per_photo": 30
+}
