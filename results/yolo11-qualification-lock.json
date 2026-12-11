@@ -1,0 +1,57 @@
+{
+  "engine_commit": "400121ce0b8486f4bc8573fa2b619e622eefdc88",
+  "frozen_before_test": true,
+  "test_photos": 470,
+  "comparison_device": "cpu",
+  "versions": {
+    "ultralytics": "8.4.233",
+    "torch": "2.15.0+cpu",
+    "pycocotools": "2.0.11",
+    "onnxruntime": "1.32.0"
+  },
+  "evaluator_sha256": "6ccdec7a8ea97b4fb5f3314325588a4d3dad01721893278da1e7431dfd6c5e07",
+  "comparison_image_size": 640,
+  "common_confidence": 0.25,
+  "primary_metrics": [
+    "bbox_class_agnostic/map50_95",
+    "segm_class_agnostic/map50_95"
+  ],
+  "tuning_reports": {
+    "yolo11": {
+      "artifact": "results/yolo11-tune.json",
+      "artifact_sha256": "0212a8e4ef8f1b848b30f3b24202572d578eb41edf91a3d1b52877b0ac06b36b",
+      "protocol": {
+        "weights_sha256": "05dbadd49b481f895f539467b12fee8d2d566a58554aaabe2796301462919830",
+        "operating_confidence": 0.2,
+        "image_size": 640,
+        "model": "yolo11",
+        "sam_sha256": null,
+        "test_selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+      }
+    },
+    "world": {
+      "artifact": "results/vehide-seg-tune-world.json",
+      "artifact_sha256": "575e54b59a1454a8a5c29fb92d775475a4a88446900475d316fd32664139a659",
+      "protocol": {
+        "weights_sha256": "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792",
+        "operating_confidence": 0.25,
+        "image_size": 640,
+        "model": "world",
+        "sam_sha256": null,
+        "test_selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+      }
+    },
+    "colcar": {
+      "artifact": "results/vehide-seg-tune-colcar.json",
+      "artifact_sha256": "349053e9a3b870e12a77038a1c1ab83c6426e3d7381158f323e7b853eed7250c",
+      "protocol": {
+        "weights_sha256": "8cd9bd96c22491ce5f09b7f5124259e11dd53cf52f8e8665f50d53584578042a",
+        "operating_confidence": 0.25,
+        "image_size": 640,
+        "model": "colcar",
+        "sam_sha256": null,
+        "test_selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+      }
+    }
+  }
+}
