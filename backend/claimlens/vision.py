@@ -16,7 +16,13 @@ from xml.etree import ElementTree
 
 from .config import PipelineConfig, Settings
 from .extensions.evidence import DependencyUnavailable, observation
-from .extensions.vision import Context, UltralyticsDetector, UltralyticsSam, fuse_vision
+from .extensions.vision import (
+    Context,
+    UltralyticsDetector,
+    UltralyticsSam,
+    UltralyticsYolo11Seg,
+    fuse_vision,
+)
 from .extract import source_for
 from .facts import normalize_zone, normalized_text
 from .ingest import StoredInput
@@ -30,6 +36,29 @@ class VisualReading(ContractModel):
     confidence: UnitScore
     severity: Literal["minor", "moderate", "severe", "undetermined"]
     limits: list[str]
+
+
+_DAMAGE_DESCRIPTION = re.compile(
+    r"\b(?:dommages?|degats?|rayures?|fissures?|bosses?|impacts?|marques?|eclats?|"
+    r"deformations?|dechire[es]?|enfonce[es]?|casse[es]?|brise[es]?|arraches?|trous?|"
+    r"scratch(?:es)?|dent(?:s|ed)?|crack(?:s|ed)?|broken|damag(?:e|ed))\b"
+)
+_OUT_OF_SCOPE_TEXT = re.compile(
+    r"(?:https?://|www\.|\b[a-z0-9-]+\.(?:com|vn|net|org)\b|"
+    r"\b(?:immatriculation|license plate|number plate|filigrane|watermark|"
+    r"horodatage|timestamp|numero de serie)\b|\b(?:date|gps|gsp|bec|sev)\s*:)"
+)
+
+
+def _validate_damage_context(reading: VisualReading) -> None:
+    normalized = normalized_text(reading.text)
+    if (
+        len(reading.text) > 1000
+        or reading.confidence == 0
+        or _OUT_OF_SCOPE_TEXT.search(normalized)
+        or not _DAMAGE_DESCRIPTION.search(normalized)
+    ):
+        raise ValueError("Observation visuelle hors du périmètre des dommages.")
 
 
 @dataclass(frozen=True)
@@ -84,6 +113,7 @@ class VlmProvider:
                 self._cache.move_to_end(key)
                 return self._cache[key], True
         reading = self._query(raster, mime)
+        _validate_damage_context(reading)
         with self._lock:
             self._cache[key] = reading
             self._cache.move_to_end(key)
@@ -151,9 +181,17 @@ class Vision:
             if settings.yolo_weights
             else None
         )
+        if settings.yolo11_weights:
+            self.detector = UltralyticsYolo11Seg(
+                Path(settings.yolo11_weights),
+                settings.yolo11_sha256,
+                settings.device,
+                threshold=settings.yolo11_confidence,
+                image_size=settings.yolo11_image_size,
+            )
         self.segmenter = (
             UltralyticsSam(Path(settings.sam_weights), settings.device)
-            if settings.sam_weights
+            if settings.sam_weights and not settings.yolo11_weights
             else None
         )
         self.vlm = (
@@ -163,7 +201,13 @@ class Vision:
         )
         self.model = settings.vision_model
 
-    def inspect(self, doc: StoredInput, bypass_cache: bool) -> VisionAnalysis:
+    def inspect(
+        self,
+        doc: StoredInput,
+        bypass_cache: bool,
+        *,
+        trusted_catalog_zones: tuple[Evidence, ...] = (),
+    ) -> VisionAnalysis:
         svg = doc.document.mime_type == "image/svg+xml"
         kind = "svg_illustration" if svg else "other_raster"
         evidence = []
@@ -260,7 +304,7 @@ class Vision:
                 )
         else:
             for name, selected in (
-                ("yolo_world", self.detector),
+                (getattr(self.detector, "stage_name", "yolo_world"), self.detector),
                 ("vlm_context", self.vlm),
             ):
                 stages.append(
@@ -291,6 +335,24 @@ class Vision:
                 if item.attributes.get("kind") == "visual_context"
             )
             visible = reading.observed_damage == "visible"
+            corroboration = (
+                next(
+                    (
+                        item
+                        for item in trusted_catalog_zones
+                        if item.attributes.get("value") == reading.zone
+                    ),
+                    None,
+                )
+                if reading.zone
+                else None
+            )
+            comparable = bool(
+                visible
+                and corroboration
+                and reading.confidence >= 0.75
+                and not reading.limits
+            )
             evidence.append(
                 Evidence.model_validate(
                     observation(
@@ -306,17 +368,22 @@ class Vision:
                             "model_id": self.model,
                             "value": reading.zone,
                             "visible": visible,
-                            "comparable": bool(
-                                visible
-                                and reading.zone
-                                and reading.confidence >= 0.75
-                                and not reading.limits
-                            ),
-                            "derived_from": [context.evidence_id],
+                            "comparable": comparable,
+                            "derived_from": [
+                                context.evidence_id,
+                                corroboration.evidence_id,
+                            ]
+                            if comparable
+                            else [context.evidence_id],
                             "severity": reading.severity,
                             "cached": cached,
                             "score_type": "vlm_uncalibrated",
-                            "limits": reading.limits,
+                            "limits": reading.limits
+                            if comparable
+                            else [
+                                *reading.limits,
+                                "La zone physique du véhicule reste à corroborer.",
+                            ],
                         },
                     )
                 )

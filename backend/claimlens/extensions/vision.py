@@ -6,6 +6,7 @@ from hashlib import file_digest
 from importlib.util import find_spec
 from math import isfinite
 from pathlib import Path
+from re import fullmatch
 from threading import Lock
 from time import perf_counter
 from typing import Callable, Literal
@@ -23,6 +24,15 @@ DAMAGE_CLASSES = (
     "broken car glass",
     "deformed car body panel",
 )
+VEHIDE_DAMAGE_CLASSES = (
+    "paint_scratch",
+    "dent",
+    "tear",
+    "broken_light",
+    "missing_part",
+    "hole",
+    "broken_glass",
+)
 _CLIP_SHA256 = "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
 
 
@@ -31,6 +41,7 @@ class Detection:
     category: str
     score: float
     bbox: Box
+    mask: "Mask | None" = None
 
 
 @dataclass(frozen=True)
@@ -173,15 +184,20 @@ def fuse_vision(
     ]
     evidence: list[Evidence] = []
     detections: list[tuple[Detection, Evidence]] = []
+    detector_stage = getattr(detector, "stage_name", "yolo_world")
+    detector_name = getattr(detector, "extractor", "yolo-world")
+    detector_classes = getattr(detector, "classes", DAMAGE_CLASSES)
 
     if detector is None:
-        stages.append(Stage("yolo_world", "unavailable", 0, "Détecteur non configuré"))
+        stages.append(
+            Stage(detector_stage, "unavailable", 0, "Détecteur non configuré")
+        )
     else:
         started = perf_counter()
         try:
             candidates = detector(image)
             for index, item in enumerate(candidates[:max_regions]):
-                if item.category not in DAMAGE_CLASSES or not _valid_box(
+                if item.category not in detector_classes or not _valid_box(
                     item.bbox, *image.size
                 ):
                     raise ValueError("Détection hors catégorie ou géométrie invalide")
@@ -191,7 +207,7 @@ def fuse_vision(
                     f"detection={index}",
                     f"Dommage potentiel détecté : {item.category}.",
                     item.score,
-                    extractor="yolo-world",
+                    extractor=detector_name,
                     attributes={
                         "kind": "damage_candidate",
                         "category": item.category,
@@ -209,7 +225,7 @@ def fuse_vision(
         except DependencyUnavailable as error:
             stages.append(
                 Stage(
-                    "yolo_world",
+                    detector_stage,
                     "unavailable",
                     (perf_counter() - started) * 1000,
                     str(error),
@@ -218,7 +234,7 @@ def fuse_vision(
         except Exception as error:
             stages.append(
                 Stage(
-                    "yolo_world",
+                    detector_stage,
                     "failed",
                     (perf_counter() - started) * 1000,
                     type(error).__name__,
@@ -232,7 +248,7 @@ def fuse_vision(
             )
             stages.append(
                 Stage(
-                    "yolo_world",
+                    detector_stage,
                     "completed",
                     (perf_counter() - started) * 1000,
                     limit,
@@ -240,6 +256,34 @@ def fuse_vision(
                 )
             )
             evidence.extend(entry for _, entry in detections)
+            for index, (item, entry) in enumerate(detections):
+                if (
+                    item.mask is not None
+                    and (item.mask.width, item.mask.height) == image.size
+                ):
+                    evidence.append(
+                        observation(
+                            source,
+                            "image",
+                            f"native-mask={index}",
+                            "Masque prédit par le modèle de détection.",
+                            item.score,
+                            extractor=detector_name,
+                            attributes={
+                                "kind": "damage_mask",
+                                "mask": item.mask.payload(),
+                                "input_kind": input_kind,
+                                "category": item.category,
+                                "bbox_xyxy_px": list(item.bbox),
+                                "model_id": getattr(detector, "model_id", None),
+                                "detection_evidence_id": entry["evidence_id"],
+                                "score_type": "inherited_detector_uncalibrated",
+                                "limits": [
+                                    "La zone physique du véhicule reste à corroborer."
+                                ],
+                            },
+                        )
+                    )
         if stages[-1].status != "completed":
             detections.clear()
 
@@ -422,6 +466,103 @@ class UltralyticsDetector:
                     result.boxes.xyxy.cpu().tolist(),
                     result.boxes.conf.cpu().tolist(),
                     result.boxes.cls.cpu().tolist(),
+                    strict=True,
+                )
+            ]
+
+
+class UltralyticsYolo11Seg:
+    """Run a locally provisioned, digest-pinned VehiDE segmentation model."""
+
+    stage_name = "yolo11_seg"
+    extractor = "yolo11-seg"
+    classes = VEHIDE_DAMAGE_CLASSES
+
+    def __init__(
+        self,
+        weights: Path,
+        expected_sha256: str | None,
+        device: str = "cpu",
+        threshold: float = 0.25,
+        image_size: int = 640,
+    ):
+        if not 0 < threshold <= 1 or image_size not in {640, 960}:
+            raise ValueError("Invalid YOLO11 confidence or image size")
+        self.weights = weights
+        self.expected_sha256 = (
+            expected_sha256.strip().lower() if expected_sha256 else None
+        )
+        self.device = device
+        self.threshold = threshold
+        self.image_size = image_size
+        self.model_id = (
+            f"yolo11-seg:{self.expected_sha256[:16]}"
+            if self.expected_sha256
+            else "yolo11-seg"
+        )
+        self._lock = Lock()
+
+    @cached_property
+    def _model(self):
+        if not self.weights.is_file() or self.weights.suffix.casefold() != ".pt":
+            raise DependencyUnavailable("Poids YOLO11-seg locaux indisponibles.")
+        if not self.expected_sha256 or not fullmatch(
+            "[a-f0-9]{64}", self.expected_sha256
+        ):
+            raise DependencyUnavailable("Empreinte YOLO11-seg obligatoire.")
+        try:
+            with self.weights.open("rb") as stream:
+                actual = file_digest(stream, "sha256").hexdigest()
+            if actual != self.expected_sha256:
+                raise DependencyUnavailable("Empreinte YOLO11-seg invalide.")
+            from ultralytics import YOLO
+
+            model = YOLO(str(self.weights.resolve()), task="segment")
+            names = tuple(model.names[index] for index in range(len(model.names)))
+            if model.task != "segment" or names != self.classes:
+                raise DependencyUnavailable(
+                    "Taxonomie VehiDE ou tâche de segmentation incompatible."
+                )
+        except DependencyUnavailable:
+            raise
+        except Exception as error:
+            raise DependencyUnavailable("YOLO11-seg indisponible.") from error
+        return model
+
+    def __call__(self, image) -> list[Detection]:
+        with self._lock:
+            (result,) = self._model.predict(
+                image,
+                device=self.device,
+                conf=self.threshold,
+                imgsz=self.image_size,
+                retina_masks=True,
+                max_det=30,
+                verbose=False,
+            )
+            boxes = result.boxes
+            if not len(boxes):
+                return []
+            if (
+                tuple(result.orig_shape) != image.size[::-1]
+                or result.masks is None
+                or len(result.masks.data) != len(boxes)
+            ):
+                raise ValueError(
+                    "Nombre ou dimensions des masques YOLO11-seg invalides."
+                )
+            return [
+                Detection(
+                    self.classes[int(label)],
+                    float(score),
+                    tuple(map(float, box)),
+                    _encode_mask(mask, image.size),
+                )
+                for label, score, box, mask in zip(
+                    boxes.cls.cpu().tolist(),
+                    boxes.conf.cpu().tolist(),
+                    boxes.xyxy.cpu().tolist(),
+                    result.masks.data.cpu().numpy(),
                     strict=True,
                 )
             ]

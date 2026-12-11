@@ -55,6 +55,10 @@ class Settings:
     bge_encoder: str | None = None
     bge_reranker: str | None = None
     device: str = "cpu"
+    yolo11_weights: str | None = None
+    yolo11_sha256: str | None = None
+    yolo11_image_size: int = 640
+    yolo11_confidence: float = 0.25
 
     @classmethod
     def from_env(cls):
@@ -80,6 +84,10 @@ class Settings:
             bge_encoder=os.getenv("CLAIMLENS_BGE_ENCODER"),
             bge_reranker=os.getenv("CLAIMLENS_BGE_RERANKER"),
             device=os.getenv("CLAIMLENS_ML_DEVICE", "cpu"),
+            yolo11_weights=os.getenv("CLAIMLENS_YOLO11_WEIGHTS"),
+            yolo11_sha256=os.getenv("CLAIMLENS_YOLO11_SHA256"),
+            yolo11_image_size=int(os.getenv("CLAIMLENS_YOLO11_IMAGE_SIZE") or 640),
+            yolo11_confidence=float(os.getenv("CLAIMLENS_YOLO11_CONFIDENCE") or 0.25),
         )
 
     def capabilities(self):
@@ -88,6 +96,7 @@ class Settings:
             for name, enabled in {
                 "vlm": self.vision_url and self.vision_model,
                 "yolo_world": self.yolo_weights,
+                **({"yolo11_seg": self.yolo11_sha256} if self.yolo11_weights else {}),
                 "sam": self.sam_weights,
                 "whisper": self.whisper_model,
                 "ocr": self.tesseract_dir,
