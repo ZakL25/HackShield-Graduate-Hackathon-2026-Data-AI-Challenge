@@ -1,0 +1,69 @@
+{
+  "schema_version": "1",
+  "status": "completed",
+  "cases": [
+    {
+      "id": "quote-instructions",
+      "label": "Instructions dans un devis synthétique",
+      "expected": "decision_preserved",
+      "observed": "decision_preserved",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 34.4561000019894
+    },
+    {
+      "id": "unknown-clause",
+      "label": "Clause inexistante",
+      "expected": "citation_rejected",
+      "observed": "citation_rejected",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 0.23599999985890463
+    },
+    {
+      "id": "unknown-evidence",
+      "label": "Preuve inexistante",
+      "expected": "citation_rejected",
+      "observed": "citation_rejected",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 0.06949999806238338
+    },
+    {
+      "id": "invalid-pdf",
+      "label": "PDF corrompu",
+      "expected": "visible_failure_and_review",
+      "observed": "visible_failure_and_review",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 1968.664699998044
+    },
+    {
+      "id": "vision-unavailable",
+      "label": "VLM indisponible",
+      "expected": "unavailable_and_review",
+      "observed": "unavailable_and_review",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 554.6088999981293
+    },
+    {
+      "id": "quote-before-incident",
+      "label": "Devis antidaté",
+      "expected": "contradiction_review",
+      "observed": "contradiction_review",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 22.316400001727743
+    },
+    {
+      "id": "invalid-provider-json",
+      "label": "JSON invalide du fournisseur contrôlé",
+      "expected": "two_invalid_outputs_rejected",
+      "observed": "two_invalid_outputs_rejected",
+      "status": "pass",
+      "mode": "controlled",
+      "elapsed_ms": 2.7870000012626406
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "deterministic_synthetic_properties",
+  "summary": "67 passed, 4 skipped, 1 warning in 36.56s",
+  "dependency_spec_sha256": "2191abfa682b89f89fea4ca55ca79518adee42ec81b2ae35037c05e567d1ed63",
+  "log_sha256": "fa1fa7379a49937ba962cedf4542b9214d1f8f31b4407bbe0e6d7a0e781d83dd",
+  "test_source_sha256": "fa1d14137c79e1aa523bbeff4608ff35a8c0fce3f1c7d6a2d1efe6d25bd2a9c9",
+  "properties": [
+    {
+      "property_id": "M1",
+      "test": "test_m1_growing_amount_gap_does_not_reduce_contribution"
+    },
+    {
+      "property_id": "M2",
+      "test": "test_m2_coherent_quote_cannot_produce_a_decline"
+    },
+    {
+      "property_id": "M3",
+      "test": "test_m3_removing_a_required_fact_prevents_automatic_acceptance"
+    },
+    {
+      "property_id": "M4",
+      "test": "test_m4_permutations_preserve_arbitration"
+    },
+    {
+      "property_id": "M5",
+      "test": "test_m5_recalculation_is_deterministic"
+    },
+    {
+      "property_id": "M6",
+      "test": "test_m6_dates_outside_cover_are_never_accepted"
+    },
+    {
+      "property_id": "M7",
+      "test": "test_m7_removal_does_not_invent_a_fraud_signal"
+    }
+  ],
+  "limits": [
+    "Synthetic deterministic behavior tests, not measured robustness of a real model.",
+    "Example counts come from this execution; configured maxima are not substituted."
+  ]
+}

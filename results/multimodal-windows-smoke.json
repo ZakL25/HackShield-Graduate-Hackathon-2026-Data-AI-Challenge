@@ -1,0 +1,61 @@
+{
+  "mode": "real",
+  "deployment": "windows_local",
+  "multimodal_elapsed_ms": 190477.75150003145,
+  "yolo11": {
+    "boxes": 3,
+    "masks": 3,
+    "model": "yolo11-seg:05dbadd49b481f89"
+  },
+  "whisper": {
+    "model": "ClaimLens-whisper-medium",
+    "language": "fr",
+    "segments": 2,
+    "keyword_verified": "sinistre"
+  },
+  "ocr": {
+    "engine": "tesseract",
+    "readable_page": "completed",
+    "blank_page": "failed"
+  },
+  "rag": {
+    "mode": "hybrid_reranked",
+    "scored_clauses": 5
+  },
+  "decision": {
+    "route": "human_review",
+    "citations": 7
+  },
+  "checks": {
+    "openapi": true,
+    "cors": true,
+    "nextjs_relay": false,
+    "citation_validation": true,
+    "source_digests": true,
+    "sse_done": true,
+    "sse_partial_ocr": true,
+    "invalid_request_http": 422
+  },
+  "official_cases": [
+    {
+      "case_id": "CLM-SYN-001",
+      "route": "automatic",
+      "sse_done": true
+    },
+    {
+      "case_id": "CLM-SYN-002",
+      "route": "human_review",
+      "sse_done": true
+    },
+    {
+      "case_id": "CLM-SYN-003",
+      "route": "fraud_review",
+      "sse_done": true
+    },
+    {
+      "case_id": "CLM-SYN-004",
+      "route": "automatic",
+      "sse_done": true
+    }
+  ]
+}

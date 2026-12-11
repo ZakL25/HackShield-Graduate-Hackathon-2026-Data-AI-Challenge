@@ -1,12 +1,18 @@
 # Synchronisation frontend ClaimLens
 
-Le serveur local expose l’API 1.0.0 à `http://127.0.0.1:8000`. Pour lancer le backend, suivre les [commandes d’installation](README.md#lancer-le-backend-claimlens). Le [snapshot OpenAPI](contracts/claimlens-openapi.json) est la référence pour générer les types TypeScript. Le [contrat API](API_SPEC.md) décrit la liste exhaustive des routes.
+Le serveur local expose l’API 1.0.0 à `http://127.0.0.1:8000` par défaut. Le [snapshot OpenAPI](contracts/claimlens-openapi.json) est la référence des types TypeScript. Le [contrat API](API_SPEC.md) décrit les routes.
+
+## Les deux modes de lancement
+
+- **Docker.** Exécuter `. .\scripts\Set-ClaimLensMultimodal.ps1`, puis `docker compose -f docker-compose.yml -f compose.multimodal.yml up --build -d`. `FRONTEND_PORT` et `BACKEND_PORT` conservent leurs rôles sur l’hôte. Le relais Next.js contacte `http://backend:8000`. Les deux montages `results` et le volume SQLite viennent du Compose de base.
+- **Secours Windows.** Démarrer Uvicorn avec le profil multimodal local. Lancer le frontend avec `CLAIMLENS_BACKEND_URL=http://127.0.0.1:8000` et `CLAIMLENS_RESULTS_DIR` pointant sur `results/`. Le frontend continue de relayer les requêtes et le SSE. [Commandes complètes et transfert des poids](DEPLOIEMENT_MULTIMODAL.md)
 
 ## Configuration locale
 
 | Variable | Valeur ou usage |
 | --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | `http://127.0.0.1:8000` pour le client web. Les routes incluent déjà le préfixe `/api`. |
+| `NEXT_PUBLIC_API_BASE_URL` | Vide avec le relais Next.js de même origine. Les routes incluent déjà le préfixe `/api`. |
+| `CLAIMLENS_BACKEND_URL` | Adresse FastAPI vue depuis Next.js, `http://backend:8000` dans Compose et `http://127.0.0.1:8000` en local. |
 | `CLAIMLENS_ALLOWED_ORIGINS` | Le backend accepte par défaut `http://localhost:3000` et `http://127.0.0.1:3000`. Pour une autre origine locale, définir une liste séparée par des virgules dans le processus Uvicorn. |
 | `CLAIMLENS_STATE_DIR` | Répertoire SQLite du backend. Choisir un nouveau répertoire pour une démonstration isolée. Docker utilise son volume persistant. |
 | `CLAIMLENS_REVIEW_ACTOR` | Identité locale utilisée dans les corrections enregistrées. Valeur par défaut `local-reviewer`. |

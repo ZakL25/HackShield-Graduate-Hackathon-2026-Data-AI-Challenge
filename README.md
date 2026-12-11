@@ -4,6 +4,18 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+## Application ClaimLens complète
+
+Depuis la racine : `docker compose up --build -d --wait`. Interface sur
+http://localhost:3000 ; API sur http://127.0.0.1:8000. Les variables FRONTEND_PORT
+et BACKEND_PORT permettent d’utiliser d’autres ports. La configuration minimale
+ne contient pas les poids optionnels. SQLite conserve son volume.
+
+Pour le lancement sans Docker et les vérifications, lire
+[le guide frontend](frontend/README.md). Le [scénario de démonstration](report/DEMO.md),
+le [rapport PDF](report/ClaimLens-rapport.pdf) et le [bilan de vérification](report/verification.json)
+décrivent les parcours et leurs limites.
+
 ## Lancer le backend ClaimLens
 
 Depuis la racine du dépôt. Sous Windows avec PowerShell et Python 3.13 accessible via `python`.
@@ -43,6 +55,8 @@ Le backend lit les variables du processus Uvicorn. Le fichier `.env.example` en 
 Le démarrage ci-dessus utilise le moteur déterministe de livraison. Pour les déclarations françaises, `CLAIMLENS_WHISPER_MODEL` accepte un dossier de poids faster-whisper Medium et `CLAIMLENS_WHISPER_LANGUAGE=fr` fixe la langue. Small constitue l’alternative à latence réduite. Les [mesures audio](AUDIO_VISION_JUGE.md) et le [protocole de configuration et de qualification des poids YOLO11](VISION_GPU.md) donnent les artefacts et les commandes. Les poids et exports Colab résident dans `.claimlens-models/` ou dans un stockage privé hors dépôt.
 
 La [qualification finale VehiDE](VISION_GPU.md#qualification-finale) couvre les photos réelles. La configuration vision de démonstration utilise les réglages gelés et un poids vérifié. Les quatre cas du catalogue sur SVG restent distincts. Le VLM guidé est opt-in et le juge intervient seulement dans l’évaluation hors ligne.
+
+Pour la [plateforme multimodale CPU](DEPLOIEMENT_MULTIMODAL.md), configurer les poids avec `. .\scripts\Set-ClaimLensMultimodal.ps1`, puis lancer `docker compose -f docker-compose.yml -f compose.multimodal.yml up --build -d`. Le frontend utilise son relais Next.js et conserve ses ports configurables. Le [mode de secours Windows](DEPLOIEMENT_MULTIMODAL.md#secours-sous-windows) lance FastAPI et Next.js sur le poste avec les mêmes poids.
 
 ## Demarrage rapide
 

@@ -1,0 +1,56 @@
+services:
+  backend:
+    image: claimlens-backend-multimodal:local
+    build:
+      dockerfile: backend/Dockerfile.multimodal
+    environment:
+      CLAIMLENS_YOLO11_WEIGHTS: /models/yolo11/best.pt
+      CLAIMLENS_YOLO11_SHA256: "05dbadd49b481f895f539467b12fee8d2d566a58554aaabe2796301462919830"
+      CLAIMLENS_YOLO11_IMAGE_SIZE: "640"
+      CLAIMLENS_YOLO11_CONFIDENCE: "0.20"
+      CLAIMLENS_WHISPER_MODEL: "/models/whisper-${CLAIMLENS_WHISPER_VARIANT:-medium}"
+      CLAIMLENS_WHISPER_LANGUAGE: fr
+      CLAIMLENS_TESSDATA: /models/tessdata
+      CLAIMLENS_BGE_ENCODER: /models/bge-encoder
+      CLAIMLENS_BGE_RERANKER: /models/bge-reranker
+      CLAIMLENS_ML_DEVICE: cpu
+      CLAIMLENS_GEMINI_EXPERIMENT: "0"
+      CLAIMLENS_VISION_GUIDED: "false"
+      CLAIMLENS_ALLOWED_ORIGINS: "${CLAIMLENS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      YOLO_AUTOINSTALL: "false"
+      YOLO_CONFIG_DIR: /tmp/claimlens-ultralytics
+      OMP_NUM_THREADS: "${CLAIMLENS_CPU_THREADS:-4}"
+      MKL_NUM_THREADS: "${CLAIMLENS_CPU_THREADS:-4}"
+    volumes:
+      - type: bind
+        source: "${CLAIMLENS_HOST_YOLO11:?Set CLAIMLENS_HOST_YOLO11}"
+        target: /models/yolo11
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CLAIMLENS_HOST_WHISPER:?Set CLAIMLENS_HOST_WHISPER}"
+        target: "/models/whisper-${CLAIMLENS_WHISPER_VARIANT:-medium}"
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CLAIMLENS_HOST_TESSDATA:?Set CLAIMLENS_HOST_TESSDATA}"
+        target: /models/tessdata
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CLAIMLENS_HOST_BGE_ENCODER:?Set CLAIMLENS_HOST_BGE_ENCODER}"
+        target: /models/bge-encoder
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CLAIMLENS_HOST_BGE_RERANKER:?Set CLAIMLENS_HOST_BGE_RERANKER}"
+        target: /models/bge-reranker
+        read_only: true
+        bind:
+          create_host_path: false

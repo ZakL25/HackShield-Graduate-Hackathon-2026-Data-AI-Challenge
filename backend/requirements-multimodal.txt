@@ -1,0 +1,12 @@
+# CPU Torch and torchvision are installed separately from the PyTorch CPU index.
+ultralytics==8.4.233
+opencv-python==5.1.0.95
+numpy==2.5.4
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+av==19.0.2
+tesserocr==2.13.0
+pypdfium2==5.15.2
+sentence-transformers==6.3.0
+transformers==5.27.0
+CairoSVG>=2.7,<3

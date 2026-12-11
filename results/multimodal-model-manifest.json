@@ -1,0 +1,184 @@
+{
+  "scope": "local_verified_checkpoints",
+  "yolo11": {
+    "checkpoint": "best.pt",
+    "sha256": "05dbadd49b481f895f539467b12fee8d2d566a58554aaabe2796301462919830",
+    "resolution": 640,
+    "confidence": 0.2,
+    "included_in_transfer": false
+  },
+  "languages": [
+    "fra",
+    "eng"
+  ],
+  "files": [
+    {
+      "pack_path": "whisper-medium/claimlens-revision.txt",
+      "sha256": "d387d9f1264a51b8b89f234e18e6e0f5e69cfb3e17db3da41a68c106c55337c7",
+      "bytes": 72,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-medium/config.json",
+      "sha256": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807",
+      "bytes": 2257,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-medium/model.bin",
+      "sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae",
+      "bytes": 1527906378,
+      "validated_checkpoint": true
+    },
+    {
+      "pack_path": "whisper-medium/tokenizer.json",
+      "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+      "bytes": 2203239,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-medium/vocabulary.txt",
+      "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+      "bytes": 459861,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-small/claimlens-revision.txt",
+      "sha256": "4b5e33bc29200567ea228716bd27e4d1fd36c7fdf0219319c30262632f2b209f",
+      "bytes": 71,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-small/config.json",
+      "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+      "bytes": 2370,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-small/model.bin",
+      "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "bytes": 483546902,
+      "validated_checkpoint": true
+    },
+    {
+      "pack_path": "whisper-small/tokenizer.json",
+      "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+      "bytes": 2203239,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "whisper-small/vocabulary.txt",
+      "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+      "bytes": 459861,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/config_sentence_transformers.json",
+      "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+      "bytes": 124,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/config.json",
+      "sha256": "446712fac367857b4b1302762fe1cd7bfa8b3c4b77b4dc5d77c4025407660896",
+      "bytes": 779,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/model.safetensors",
+      "sha256": "45e1954914e29bd74080e6c1510165274ff5279421c89f76c418878732f64ae7",
+      "bytes": 1340616616,
+      "validated_checkpoint": true
+    },
+    {
+      "pack_path": "bge-encoder/modules.json",
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+      "bytes": 349,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/sentence_bert_config.json",
+      "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+      "bytes": 52,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/special_tokens_map.json",
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "bytes": 125,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/tokenizer_config.json",
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "bytes": 366,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "bytes": 711396,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "bytes": 231508,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-encoder/1_Pooling/config.json",
+      "sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+      "bytes": 191,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-reranker/config.json",
+      "sha256": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a",
+      "bytes": 795,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-reranker/model.safetensors",
+      "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "bytes": 2271071852,
+      "validated_checkpoint": true
+    },
+    {
+      "pack_path": "bge-reranker/sentencepiece.bpe.model",
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "bytes": 5069051,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-reranker/special_tokens_map.json",
+      "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "bytes": 964,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-reranker/tokenizer_config.json",
+      "sha256": "7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4",
+      "bytes": 1173,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "bge-reranker/tokenizer.json",
+      "sha256": "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15",
+      "bytes": 17098273,
+      "validated_checkpoint": false
+    },
+    {
+      "pack_path": "tessdata/eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "bytes": 4113088,
+      "validated_checkpoint": true
+    },
+    {
+      "pack_path": "tessdata/fra.traineddata",
+      "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "bytes": 1130365,
+      "validated_checkpoint": true
+    }
+  ]
+}

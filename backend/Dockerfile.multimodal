@@ -1,0 +1,32 @@
+FROM python:3.13-slim-trixie
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 CLAIMLENS_STATE_DIR=/var/lib/claimlens
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       libcairo2 libgl1 libglib2.0-0t64 libgomp1 \
+       tesseract-ocr tesseract-ocr-eng tesseract-ocr-fra \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system claimlens \
+    && useradd --system --gid claimlens --create-home claimlens \
+    && install -d -o claimlens -g claimlens /var/lib/claimlens
+
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
+    'torch==2.15.0+cpu' 'torchvision==0.29.2+cpu'
+COPY backend/requirements.txt backend/requirements-multimodal.txt /tmp/
+RUN pip install --no-cache-dir -r /tmp/requirements.txt -r /tmp/requirements-multimodal.txt \
+    && pip check
+
+COPY backend/app backend/app
+COPY backend/claimlens backend/claimlens
+COPY backend/config.yaml backend/config.yaml
+COPY contracts/evidence-store.schema.json contracts/evidence-store.schema.json
+COPY data/sample-claim data/sample-claim
+COPY data/synthetic-dataset/claims.json data/synthetic-dataset/policies.json data/synthetic-dataset/
+COPY data/synthetic-dataset/contracts data/synthetic-dataset/contracts
+COPY results/metrics.json results/metrics.json
+
+USER claimlens
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

@@ -1,0 +1,9 @@
+{
+  "frontend": "Lint, TypeScript et build réussis. 15/15 scénarios Playwright réussis contre la pile Docker (46,2 s), dont les quatre cas officiels, Replay, What-if, correction, SSE/polling, médias et évaluation.",
+  "API": "OpenAPI du serveur identique au snapshot du dépôt (comparaison JSON intégrale). Moteur, tests backend et contrats inchangés.",
+  "Red Team": "7/7 contrôles HTTP réussis, mode controlled. Relevé réel : report/redteam-http.json. Ce résultat ne mesure pas la robustesse d’un VLM.",
+  "backend": "Python isolé 3.12.14 : 67 réussis, 4 ignorés ; Ruff check et format réussis. Exécution utilisateur Python 3.13 : 64 réussis, 5 ignorés, 2 délais de 8 s dépassés avant les assertions métier. Les mêmes parcours passent sur Docker.",
+  "Métamorphique": "7 propriétés, 234 exemples réellement générés, 0 violation. Effectifs extraits des statistiques Hypothesis ; results/metamorphic.json validé par le schéma backend. Corpus synthétique distinct du benchmark historique.",
+  "Docker": "Deux conteneurs Healthy selon le retour utilisateur ; backend 8002 et relais frontend 3101 vérifiés par HTTP, 15 tests navigateur réussis. Les agrégats sont montés en lecture seule par la configuration finale.",
+  "Modèles": "Modèles optionnels désactivés lors des tests HTTP/UI ; géométrie validée par une fixture contrôlée. YOLO11 indépendant sur 470 photos : qualification en attente."
+}

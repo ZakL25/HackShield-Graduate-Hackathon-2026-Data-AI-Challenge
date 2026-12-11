@@ -1,0 +1,24 @@
+"use client";
+import { euro, type Model } from "@/lib/api";
+import { Coverage, coverageLabels, routeLabels } from "@/components/data/shared";
+import { StatusBadge } from "@/components/ui/primitives";
+
+export function EvidenceRefs({ ids, onEvidence }: { ids: string[]; onEvidence: (id: string) => void }) {
+  return <div className="source-links">{ids.map(id => <button key={id} className="evidence-reference" title={id} aria-label={"Consulter la preuve " + id} onClick={() => onEvidence(id)}>Preuve · {id.slice(-8)}</button>)}</div>;
+}
+export function DecisionView({ decision, onEvidence }: { decision: Model<"Decision"> | Model<"DecisionCore">; onEvidence: (id: string) => void }) {
+  const risk = decision.risk;
+  return <div className="decision-view">
+    <div className="decision-verdict"><div><span className="eyebrow">COUVERTURE CONTRACTUELLE</span><h2><Coverage value={decision.coverage_decision}/></h2></div><div><span className="eyebrow">ORIENTATION</span><p data-testid="decision-route">{routeLabels[decision.route]}</p></div><div><span className="eyebrow">MONTANT ÉLIGIBLE</span><p data-testid="decision-amount">{euro(decision.eligible_amount_eur)}</p><small>Franchise appliquée : {euro(decision.deductible_applied_eur)}</small></div></div>
+    <section className="case-section"><div className="section-title"><h3>Indice de risque observé</h3><StatusBadge tone={risk.level === "high" ? "fraud" : risk.level === "low" ? "covered" : "unknown"}>{risk.level === "unknown" ? "Inconnu" : risk.level === "high" ? "Élevé" : "Faible"} · {Math.round(risk.score * 100)} points</StatusBadge></div>
+      <p className="subtle">Indice heuristique, non calibré. Ce score ne prouve pas une fraude. Seuil : {Math.round(risk.threshold * 100)} points.</p>
+      {risk.signals.map(signal => <div className="risk-row" key={signal.rule_id}><div><strong>{signal.label}</strong><small>{signal.rule_id} · {signal.status}{signal.material ? " · contradiction matérielle" : ""}</small><EvidenceRefs ids={signal.evidence_ids ?? []} onEvidence={onEvidence}/></div><meter min={0} max={100} value={signal.contribution * 100} aria-label={"Contribution " + signal.label}/><span>+{Math.round(signal.contribution * 100)}</span></div>)}
+      {risk.unavailable_checks.map(check => <p className="notice" key={check}>Contrôle indisponible : {check}</p>)}
+    </section>
+    <section className="case-section"><h3>Motifs et contradictions</h3>{decision.findings.map(finding => <article className="finding" key={finding.finding_id}><span className="eyebrow">{finding.type} / {finding.rule_id}</span><p>{finding.message}</p><small>Clauses : {finding.clause_ids.join(", ") || "—"}</small><EvidenceRefs ids={finding.evidence_ids} onEvidence={onEvidence}/>{(finding.unknowns ?? []).map(unknown => <p key={unknown} className="subtle">{unknown}</p>)}</article>)}</section>
+    {decision.blockers.length > 0 && <section className="case-section"><h3>Points bloquants</h3>{decision.blockers.map(blocker => <div className="finding" key={blocker.code}><strong>{blocker.code}</strong><p>{blocker.message}</p><EvidenceRefs ids={blocker.evidence_ids} onEvidence={onEvidence}/></div>)}</section>}
+    <section className="case-section"><h3>Preuves citées</h3><EvidenceRefs ids={decision.citations} onEvidence={onEvidence}/><p className="subtle">Clauses applicables : {decision.clause_ids.join(", ") || "—"} · Confiance déclarée : {decision.confidence.toFixed(2)}, non calibrée.</p></section>
+    {"explanation" in decision && <section className="case-section"><h3>Explication {decision.explanation.verified ? "validée par le backend" : "non validée"}</h3><p className="subtle">{decision.explanation.method} · assertions rejetées : {decision.explanation.rejected_count}</p>{decision.explanation.assertions.map((assertion, index) => <article className="finding" key={index}><p>{assertion.text}</p><EvidenceRefs ids={assertion.evidence_ids} onEvidence={onEvidence}/></article>)}</section>}
+    {"critical_evidence" in decision && <section className="case-section"><details><summary>Pièces critiques ({decision.critical_evidence.length})</summary><p className="subtle">Impact réel d’un retrait simulé ; aucune causalité générale n’est affirmée.{decision.critical_evidence_truncated ? " Analyse tronquée par le backend." : ""}</p>{decision.critical_evidence.map(item => <div className="finding" key={item.evidence_id}><EvidenceRefs ids={[item.evidence_id]} onEvidence={onEvidence}/><p>{coverageLabels[item.before.coverage_decision]} → {coverageLabels[item.after.coverage_decision]} · {routeLabels[item.before.route]} → {routeLabels[item.after.route]}</p><small>Montant : {euro(item.before.eligible_amount_eur)} → {euro(item.after.eligible_amount_eur)} · Risque : {item.before.fraud_risk} → {item.after.fraud_risk}</small></div>)}</details></section>}
+  </div>;
+}

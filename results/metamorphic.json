@@ -1,0 +1,47 @@
+{
+  "schema_version": "1",
+  "properties": [
+    {
+      "property_id": "M1",
+      "status": "pass",
+      "examples": 40,
+      "violations": 0
+    },
+    {
+      "property_id": "M2",
+      "status": "pass",
+      "examples": 40,
+      "violations": 0
+    },
+    {
+      "property_id": "M3",
+      "status": "pass",
+      "examples": 4,
+      "violations": 0
+    },
+    {
+      "property_id": "M4",
+      "status": "pass",
+      "examples": 40,
+      "violations": 0
+    },
+    {
+      "property_id": "M5",
+      "status": "pass",
+      "examples": 40,
+      "violations": 0
+    },
+    {
+      "property_id": "M6",
+      "status": "pass",
+      "examples": 40,
+      "violations": 0
+    },
+    {
+      "property_id": "M7",
+      "status": "pass",
+      "examples": 30,
+      "violations": 0
+    }
+  ]
+}
