@@ -1,0 +1,152 @@
+{
+  "mode": "real",
+  "split": "val",
+  "input_kind": "authorized_photo",
+  "protocol": {
+    "weights_sha256": "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792",
+    "operating_confidence": 0.25,
+    "image_size": 640,
+    "model": "world",
+    "sam_sha256": null,
+    "test_selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+  },
+  "split_selection_sha256": "4168a5a2e080bac1efef51d8e69563b001c4d1c8e6cd89c3b6c5c514e9601c4d",
+  "device": "cpu",
+  "photos": 128,
+  "completed": 128,
+  "execution_errors": {},
+  "reference_regions": 389,
+  "unmapped_world_categories": {
+    "deformed car body panel": 604,
+    "crack": 33,
+    "damaged car bumper": 46
+  },
+  "negative_photos": 0,
+  "comparison_limit": "YOLO-World class-aware metrics cover three mapped categories.",
+  "metrics": {
+    "bbox_class_agnostic": {
+      "references": 389,
+      "tp": 4,
+      "fp": 41,
+      "fn": 385,
+      "precision": 0.08888888888888889,
+      "recall": 0.010282776349614395,
+      "f1": 0.018433179723502304,
+      "mean_matched_iou": 0.5829965800916145,
+      "map50": 0.02155921777774871,
+      "map50_95": 0.0066800291213618196,
+      "classes": {
+        "damage": {
+          "references": 389,
+          "tp": 4,
+          "fp": 41,
+          "fn": 385,
+          "precision": 0.08888888888888889,
+          "recall": 0.010282776349614395,
+          "f1": 0.018433179723502304,
+          "mean_matched_iou": 0.5829965800916145,
+          "ap50": 0.02155921777774871,
+          "ap50_95": 0.0066800291213618196
+        }
+      }
+    },
+    "bbox_class_aware": {
+      "references": 245,
+      "tp": 0,
+      "fp": 1,
+      "fn": 245,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "mean_matched_iou": null,
+      "map50": 0.006865518484621572,
+      "map50_95": 0.003098150151149569,
+      "classes": {
+        "paint_scratch": {
+          "references": 170,
+          "tp": 0,
+          "fp": 0,
+          "fn": 170,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_matched_iou": null,
+          "ap50": 0.0005824111822947001,
+          "ap50_95": 5.8241118229470004e-05
+        },
+        "dent": {
+          "references": 53,
+          "tp": 0,
+          "fp": 0,
+          "fn": 53,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_matched_iou": null,
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "broken_glass": {
+          "references": 22,
+          "tp": 0,
+          "fp": 1,
+          "fn": 22,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mean_matched_iou": null,
+          "ap50": 0.020014144271570014,
+          "ap50_95": 0.009236209335219236
+        }
+      }
+    }
+  },
+  "latency": {
+    "n": 128,
+    "mean_ms": 625.0659445327074,
+    "p95_ms": 1159.9567999946885,
+    "median_ms": 443.0928999790922,
+    "first_ms": 9683.822599996347,
+    "warm": {
+      "n": 127,
+      "mean_ms": 553.7371519700015,
+      "p95_ms": 1155.296900018584,
+      "median_ms": 442.9245999781415
+    }
+  },
+  "examples": [
+    {
+      "ordinal": 1,
+      "reference_regions": 5,
+      "boxes_over_threshold": 0
+    },
+    {
+      "ordinal": 2,
+      "reference_regions": 2,
+      "boxes_over_threshold": 0
+    },
+    {
+      "ordinal": 3,
+      "reference_regions": 1,
+      "boxes_over_threshold": 1
+    },
+    {
+      "ordinal": 4,
+      "reference_regions": 11,
+      "boxes_over_threshold": 1
+    },
+    {
+      "ordinal": 5,
+      "reference_regions": 3,
+      "boxes_over_threshold": 0
+    },
+    {
+      "ordinal": 6,
+      "reference_regions": 4,
+      "boxes_over_threshold": 1
+    }
+  ],
+  "operating_confidence": 0.25,
+  "ap_proposal_confidence": 0.001,
+  "max_predictions_per_photo": 30
+}

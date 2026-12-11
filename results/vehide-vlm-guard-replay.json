@@ -1,0 +1,17 @@
+{
+  "mode": "replay_of_real_outputs",
+  "vlm_reexecuted": false,
+  "models": {
+    "smolvlm": {
+      "recorded_contexts": 1,
+      "rejected": 1,
+      "accepted": 0
+    },
+    "qwen": {
+      "recorded_contexts": 3,
+      "rejected": 3,
+      "accepted": 0
+    }
+  },
+  "scope": "previously stored VehiDE development outputs only"
+}
