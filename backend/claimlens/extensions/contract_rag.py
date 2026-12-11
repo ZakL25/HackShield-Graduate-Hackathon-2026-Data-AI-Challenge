@@ -96,12 +96,19 @@ class ContractIndex:
         self.embed = embed
         self.rerank = rerank
         self._terms = tuple(Counter(_tokens(clause.passage)) for clause in clauses)
-        self._lengths = tuple(sum(document.values()) for document in self._terms)
-        self._average = sum(self._lengths) / len(clauses)
-        if not self._average:
+        lengths = tuple(sum(document.values()) for document in self._terms)
+        average = sum(lengths) / len(clauses)
+        if not average:
             raise ValueError("The contract needs searchable text")
-        self._frequencies = Counter(
-            term for document in self._terms for term in document
+        frequencies = Counter(term for document in self._terms for term in document)
+        self._inverse_document_frequency = {
+            term: log1p((len(clauses) - frequency + 0.5) / (frequency + 0.5))
+            for term, frequency in frequencies.items()
+        }
+        self._k1 = 1.5
+        b = 0.75
+        self._length_norms = tuple(
+            self._k1 * (1 - b + b * length / average) for length in lengths
         )
         self._vector_lock = Lock()
         self._passage_vectors: Sequence[Sequence[float]] | None = None
@@ -118,19 +125,14 @@ class ContractIndex:
             return self._passage_vectors
 
     def _bm25(self, query: str) -> list[float]:
-        k1, b = 1.5, 0.75
         query_terms = set(_tokens(query))
         scores = []
-        for lengths, terms in zip(self._lengths, self._terms, strict=True):
-            norm = k1 * (1 - b + b * lengths / self._average)
+        for norm, terms in zip(self._length_norms, self._terms, strict=True):
             scores.append(
                 sum(
-                    log1p(
-                        (len(self.clauses) - self._frequencies[term] + 0.5)
-                        / (self._frequencies[term] + 0.5)
-                    )
+                    self._inverse_document_frequency[term]
                     * frequency
-                    * (k1 + 1)
+                    * (self._k1 + 1)
                     / (frequency + norm)
                     for term in query_terms
                     if (frequency := terms[term])
