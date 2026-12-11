@@ -1,0 +1,125 @@
+{
+  "mode": "real",
+  "scope": "colab_training_and_tuning",
+  "source_annotation_sha256": {
+    "train": "66b0ad04972311b2fdd3f8d78383e7ab3875beb78432997687092f0bbf6d8028",
+    "val": "81895b801a4ab9b4413b3781b73afa5e073a3aee9987e16b9a19a92c2893f405"
+  },
+  "materialized_test": false,
+  "receipt": {
+    "experiment": "pilot-colab-s640",
+    "dataset_version": "hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection/versions/1",
+    "annotated_view": {
+      "train": {
+        "available": 10147,
+        "selected": 384,
+        "regions_by_class": {
+          "broken_glass": 49,
+          "broken_light": 70,
+          "dent": 154,
+          "hole": 70,
+          "missing_part": 69,
+          "paint_scratch": 437,
+          "tear": 150
+        },
+        "selection_sha256": "fceff622a266d49a59715fce74ef165796f14b704b4081763c58c108fbccddb3"
+      },
+      "val": {
+        "available": 1495,
+        "selected": 128,
+        "regions_by_class": {
+          "broken_glass": 22,
+          "broken_light": 36,
+          "dent": 53,
+          "hole": 26,
+          "missing_part": 24,
+          "paint_scratch": 170,
+          "tear": 58
+        },
+        "selection_sha256": "4168a5a2e080bac1efef51d8e69563b001c4d1c8e6cd89c3b6c5c514e9601c4d"
+      },
+      "test": {
+        "available": 470,
+        "selected": 470,
+        "regions_by_class": {
+          "broken_glass": 69,
+          "broken_light": 104,
+          "dent": 193,
+          "hole": 95,
+          "missing_part": 88,
+          "paint_scratch": 467,
+          "tear": 193
+        },
+        "selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+      }
+    },
+    "seed": 629081,
+    "image_size": 640,
+    "batch": 8,
+    "requested_epochs": 2,
+    "trainer_epoch_budget": 2,
+    "epochs_measured": [
+      {
+        "epoch": 1,
+        "seconds_with_validation": 21.523946232999947,
+        "training_images": 384
+      },
+      {
+        "epoch": 2,
+        "seconds_with_validation": 15.599930523000012,
+        "training_images": 384
+      }
+    ],
+    "starter": "yolo11s-seg.pt",
+    "starter_sha256": "1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3",
+    "best_sha256": "b9c5d1bf7cd60c59a699f37d79a4d3b8c1e429bb6a8166f6b7bdf90a52ac98f2",
+    "gpu": "Tesla T4",
+    "gpu_ram_bytes": 15637086208,
+    "peak_allocated_cuda_bytes": 2557978112,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "ultralytics": "8.4.233",
+    "measured_images_per_second": 21.228044446874026,
+    "total_seconds": 60.178915583999924,
+    "estimated_train_images_for_10_epochs_at_same_image_size": 8024,
+    "independent_test_run": false,
+    "last_sha256": "05c235834dc93cbad2649d206d46af9ededb11e06bcf0dc37e6e8796c7a6678c",
+    "resume_checkpoint": "epoch1.pt",
+    "resume_sha256": "7516e769a47ef16e443dc0fe94452cb229707e8fb47c97c23f6ac4e57c734005"
+  },
+  "metrics": [
+    {
+      "epoch": 1,
+      "box": {
+        "precision": 0.29525,
+        "recall": 0.01796,
+        "map50": 0.0022,
+        "map50_95": 0.0006
+      },
+      "mask": {
+        "precision": 0.29098,
+        "recall": 0.00633,
+        "map50": 0.00093,
+        "map50_95": 0.00028
+      }
+    },
+    {
+      "epoch": 2,
+      "box": {
+        "precision": 0.86951,
+        "recall": 0.02747,
+        "map50": 0.01287,
+        "map50_95": 0.00444
+      },
+      "mask": {
+        "precision": 0.86704,
+        "recall": 0.02198,
+        "map50": 0.00542,
+        "map50_95": 0.00262
+      }
+    }
+  ],
+  "promoted": false,
+  "fastapi_smoke_confidence": 0.1,
+  "archive_sha256": "6bab33465df51700c893f0c9036ff11cdbe471e38c22cfa4cf28ce395940e9f8"
+}

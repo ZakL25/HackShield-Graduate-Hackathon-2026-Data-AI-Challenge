@@ -1,0 +1,21 @@
+{
+  "baseline": "87e8ab0fec063279cceecce4ef9ab613a3c9a7ad",
+  "scope": "public_clause_microbenchmark",
+  "random_seed": 629081,
+  "sizes": {
+    "5": {
+      "exact_score_and_ranking_matches": 120,
+      "trials": 12,
+      "queries_per_trial": 1800,
+      "baseline_median_us_per_query": 131.29861110226355,
+      "optimized_median_us_per_query": 107.69652778334502
+    },
+    "50": {
+      "exact_score_and_ranking_matches": 120,
+      "trials": 12,
+      "queries_per_trial": 1800,
+      "baseline_median_us_per_query": 796.4346111111809,
+      "optimized_median_us_per_query": 605.9818611215128
+    }
+  }
+}

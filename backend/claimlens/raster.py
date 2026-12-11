@@ -6,7 +6,7 @@ MAX_PIXELS = 12_000_000
 
 
 def decode_raster(content: bytes, mime_type: str):
-    from PIL import Image, JpegImagePlugin, PngImagePlugin
+    from PIL import Image, ImageOps, JpegImagePlugin, PngImagePlugin
 
     available = {
         "image/png": PngImagePlugin.PngImageFile,
@@ -24,6 +24,6 @@ def decode_raster(content: bytes, mime_type: str):
                 or getattr(image, "n_frames", 1) != 1
             ):
                 raise ValueError("Invalid raster dimensions or frame count")
-            return image.convert("RGB")
+            return ImageOps.exif_transpose(image).convert("RGB")
     except (OSError, EOFError, SyntaxError, Image.DecompressionBombError) as error:
         raise ValueError("Unreadable raster") from error

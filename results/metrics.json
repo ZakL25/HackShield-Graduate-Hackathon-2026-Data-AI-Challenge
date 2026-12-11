@@ -1,0 +1,368 @@
+{
+  "schema_version": "vericlaim-holdout-1",
+  "evaluation_cases": 200,
+  "groups": [
+    {
+      "mode": "real",
+      "cached": false,
+      "n": 200,
+      "decisions_returned": 200,
+      "coverage_accuracy": 0.75,
+      "route_accuracy": 0.75,
+      "coverage_confusion_matrix": {
+        "covered": {
+          "undetermined": 50
+        },
+        "undetermined": {
+          "undetermined": 100
+        },
+        "not_covered": {
+          "not_covered": 50
+        }
+      },
+      "route_confusion_matrix": {
+        "automatic": {
+          "human_review": 50,
+          "automatic": 50
+        },
+        "fraud_review": {
+          "fraud_review": 50
+        },
+        "human_review": {
+          "human_review": 50
+        }
+      },
+      "minimum_clause_recall": 0.75,
+      "decisions_exact": 150,
+      "human_review_rate": 0.5,
+      "fraud_review_rate": 0.25,
+      "suspect_precision": 1.0,
+      "suspect_recall": 1.0,
+      "suspect_f1": 1.0,
+      "suspect_tp": 50,
+      "suspect_tn": 150,
+      "suspect_fp": 0,
+      "suspect_fn": 0,
+      "unresolved_suspect": 0,
+      "latency": {
+        "n": 200,
+        "mean_ms": 1184.1857050027465,
+        "p95_ms": 3654.998700018041,
+        "median_ms": 1374.8148500162642
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "n_unknown": 200,
+        "mean_known": null
+      },
+      "first_case_ms": 1353.4224000177346,
+      "after_first_case_latency": {
+        "n": 199,
+        "mean_ms": 1183.3352693494048,
+        "p95_ms": 3744.2151999566704,
+        "median_ms": 1396.2073000147939
+      },
+      "stage_latency": {
+        "pdf": {
+          "n": 50,
+          "mean_ms": 525.9670080023352,
+          "p95_ms": 771.2108000414446,
+          "median_ms": 445.5625500122551,
+          "first_ms": 1323.7438999931328,
+          "after_first": {
+            "n": 49,
+            "mean_ms": 509.6858469412985,
+            "p95_ms": 759.1038000537083,
+            "median_ms": 438.4853999945335
+          }
+        },
+        "contract_retrieval": {
+          "n": 200,
+          "mean_ms": 0.35603599913883954,
+          "p95_ms": 0.5452000186778605,
+          "median_ms": 0.35844999365508556,
+          "first_ms": 0.27120002778247,
+          "after_first": {
+            "n": 199,
+            "mean_ms": 0.3564623105526906,
+            "p95_ms": 0.5522000137716532,
+            "median_ms": 0.35849999403581023
+          }
+        },
+        "quote_text": {
+          "n": 50,
+          "mean_ms": 0.46662599546834826,
+          "p95_ms": 0.7680000271648169,
+          "median_ms": 0.4613999626599252,
+          "first_ms": 0.24640001356601715,
+          "after_first": {
+            "n": 49,
+            "mean_ms": 0.4711204032622734,
+            "p95_ms": 0.7680000271648169,
+            "median_ms": 0.4615999641828239
+          }
+        },
+        "whisper": {
+          "n": 100,
+          "mean_ms": 2044.645501996274,
+          "p95_ms": 3977.435200009495,
+          "median_ms": 1670.131949998904,
+          "first_ms": 6878.515799995512,
+          "after_first": {
+            "n": 99,
+            "mean_ms": 1995.818529289211,
+            "p95_ms": 3977.435200009495,
+            "median_ms": 1661.7105000186712
+          }
+        }
+      },
+      "fraud_risk_confusion_matrix": {
+        "low": {
+          "unknown": 50,
+          "low": 50
+        },
+        "high": {
+          "high": 50
+        },
+        "unknown": {
+          "unknown": 50
+        }
+      },
+      "fraud_risk_n": 200,
+      "fraud_risk_accuracy": 0.75,
+      "decision_accuracy": 0.75,
+      "review_rate": 0.75,
+      "critical_errors": {},
+      "suspect_confusion_matrix": {
+        "suspect": {
+          "suspect": 50,
+          "other": 0,
+          "unavailable": 0
+        },
+        "other": {
+          "suspect": 0,
+          "other": 150,
+          "unavailable": 0
+        }
+      },
+      "failure_types": []
+    }
+  ],
+  "modalities": [
+    {
+      "modality": "form",
+      "mode": "real",
+      "cached": false,
+      "cases": 200,
+      "evaluated": 200,
+      "fields_expected": 400,
+      "fields_correct": 400,
+      "field_accuracy": 1.0,
+      "word_error_rate": null,
+      "latency": {
+        "n": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "mean_known": null
+      }
+    },
+    {
+      "modality": "contract",
+      "mode": "real",
+      "cached": false,
+      "cases": 200,
+      "evaluated": 200,
+      "fields_expected": 200,
+      "fields_correct": 150,
+      "field_accuracy": 0.75,
+      "word_error_rate": null,
+      "latency": {
+        "n": 200,
+        "mean_ms": 0.35603599913883954,
+        "p95_ms": 0.5452000186778605
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "mean_known": null
+      }
+    },
+    {
+      "modality": "svg_illustration",
+      "mode": "real",
+      "cached": false,
+      "cases": 150,
+      "evaluated": 0,
+      "fields_expected": 450,
+      "fields_correct": 0,
+      "field_accuracy": 0.0,
+      "word_error_rate": null,
+      "latency": {
+        "n": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "mean_known": null
+      }
+    },
+    {
+      "modality": "scanned_pdf",
+      "mode": "real",
+      "cached": false,
+      "cases": 50,
+      "evaluated": 50,
+      "fields_expected": 100,
+      "fields_correct": 100,
+      "field_accuracy": 1.0,
+      "word_error_rate": null,
+      "latency": {
+        "n": 50,
+        "mean_ms": 525.9670080023352,
+        "p95_ms": 771.2108000414446
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "mean_known": null
+      }
+    },
+    {
+      "modality": "text_quote",
+      "mode": "real",
+      "cached": false,
+      "cases": 50,
+      "evaluated": 50,
+      "fields_expected": 100,
+      "fields_correct": 100,
+      "field_accuracy": 1.0,
+      "word_error_rate": null,
+      "latency": {
+        "n": 50,
+        "mean_ms": 0.46662599546834826,
+        "p95_ms": 0.7680000271648169
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "mean_known": null
+      }
+    },
+    {
+      "modality": "synthetic_audio",
+      "mode": "real",
+      "cached": false,
+      "cases": 100,
+      "evaluated": 100,
+      "fields_expected": 275,
+      "fields_correct": 143,
+      "transcripts_evaluated": 100,
+      "word_errors": 255,
+      "reference_words": 1650,
+      "field_accuracy": 0.52,
+      "word_error_rate": 0.15454545454545454,
+      "latency": {
+        "n": 100,
+        "mean_ms": 2044.645501996274,
+        "p95_ms": 3977.435200009495
+      },
+      "cost_eur": {
+        "n_known": 0,
+        "mean_known": null
+      }
+    }
+  ],
+  "untested_modalities": [
+    "authorized_photo",
+    "svg_illustration"
+  ],
+  "unavailable_cases": [],
+  "decision_mismatches": [
+    {
+      "mode": "real",
+      "field": "coverage_decision",
+      "count": 50
+    },
+    {
+      "mode": "real",
+      "field": "eligible_amount_eur",
+      "count": 50
+    },
+    {
+      "mode": "real",
+      "field": "fraud_risk",
+      "count": 50
+    },
+    {
+      "mode": "real",
+      "field": "required_clauses",
+      "count": 50
+    },
+    {
+      "mode": "real",
+      "field": "route",
+      "count": 50
+    }
+  ],
+  "extraction_errors": [
+    {
+      "modality": "contract",
+      "field": "clause_ids",
+      "mode": "real",
+      "cached": false,
+      "status": "completed",
+      "count": 50
+    },
+    {
+      "modality": "svg_illustration",
+      "field": "damage_zone",
+      "mode": "real",
+      "cached": false,
+      "status": "not_run",
+      "count": 150
+    },
+    {
+      "modality": "svg_illustration",
+      "field": "reference_mask_rle",
+      "mode": "real",
+      "cached": false,
+      "status": "not_run",
+      "count": 150
+    },
+    {
+      "modality": "svg_illustration",
+      "field": "reference_region_xyxy",
+      "mode": "real",
+      "cached": false,
+      "status": "not_run",
+      "count": 150
+    },
+    {
+      "modality": "synthetic_audio",
+      "field": "damage_zone",
+      "mode": "real",
+      "cached": false,
+      "status": "completed",
+      "count": 75
+    },
+    {
+      "modality": "synthetic_audio",
+      "field": "declared_amount_eur",
+      "mode": "real",
+      "cached": false,
+      "status": "completed",
+      "count": 45
+    },
+    {
+      "modality": "synthetic_audio",
+      "field": "incident_date",
+      "mode": "real",
+      "cached": false,
+      "status": "completed",
+      "count": 12
+    }
+  ],
+  "false_positives": [],
+  "false_negatives": []
+}

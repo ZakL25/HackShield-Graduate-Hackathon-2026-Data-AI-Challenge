@@ -68,7 +68,11 @@ from backend.claimlens.schemas import (
     SourceView,
     WhatIfRequest,
 )
-from backend.claimlens.validation import validate_citations, validate_store
+from backend.claimlens.validation import (
+    CitationError,
+    validate_citations,
+    validate_store,
+)
 from backend.claimlens.vision import Vision
 from backend.claimlens.whatif import simulate
 
@@ -247,7 +251,23 @@ class ApplicationService:
             await asyncio.sleep(0.25)
 
     def snapshot(self, identifier, version=None):
-        return self.store.snapshot(identifier, version)
+        snapshot = self.store.snapshot(identifier, version)
+        self._validate_snapshot(snapshot)
+        return snapshot
+
+    @staticmethod
+    def _validate_snapshot(snapshot):
+        decision = snapshot.decision
+        try:
+            validate_citations(
+                snapshot.evidence_snapshot, decision, decision.explanation
+            )
+        except CitationError as error:
+            raise ClaimError(
+                "invalid_published_citations",
+                "Les citations de cette version ne peuvent pas être vérifiées.",
+                500,
+            ) from error
 
     def source(self, identifier: str, evidence_id: str, version: int | None):
         snapshot = self.snapshot(identifier, version)
@@ -405,7 +425,6 @@ class ApplicationService:
         }
         approved = {}
         reasons = []
-        validate_citations(snapshot.evidence_snapshot, decision, decision.explanation)
         for item in decision.findings:
             citations = []
             for clause_id in item.clause_ids:
@@ -445,6 +464,8 @@ class ApplicationService:
 
     def export(self, identifier):
         versions = self.store.all_versions(identifier)
+        for snapshot in versions:
+            self._validate_snapshot(snapshot)
         return Export(
             claim=self.claim(identifier), history=history(versions), versions=versions
         )

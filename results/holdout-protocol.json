@@ -1,0 +1,56 @@
+{
+  "engine_commit": "87e8ab0fec063279cceecce4ef9ab613a3c9a7ad",
+  "config_sha256": "e59a4cc8f3e4b934cd7cbcc6d61258a8c2055adaa74b92a146e72ea3ebe193bd",
+  "rules_sha256": "846801732fac5b8ecdfbb4e8678373bea0189d987d005d0d386503676303fa36",
+  "openapi_sha256": "8f4a13bfdd4c95a3e32aff5fc11b896a1d60dd196481671aa0bb25d81e1f149d",
+  "runner_sha256": "85a0cc4ba860888dcbba5dab5f4faee4792f96f088ff451d9e419547649d8c82",
+  "input_index_sha256": "9ee4f2bb095150b5f34e9f14e4787fa293ebd519ad29c60ed9e6c1efdb63c988",
+  "cases_expected": 200,
+  "rules": {
+    "version": "2026-12-11.1",
+    "risk_threshold": 0.4,
+    "chronology_weight": 0.3,
+    "amount_weight": 0.3,
+    "zone_weight": 0.2,
+    "amount_absolute_eur": 500.0,
+    "amount_relative": 0.25,
+    "critical_evidence_limit": 32
+  },
+  "device": "cpu",
+  "python": "3.13.17",
+  "pipeline_init_ms": 21.373099996708333,
+  "models": {
+    "contract": "BM25 exhaustive",
+    "whisper": "Systran/faster-whisper-tiny CPU int8",
+    "ocr": "Tesseract fra+eng",
+    "vision": "disabled, reserved SVG annotations not used"
+  },
+  "dependency_versions": {
+    "pydantic": "2.14.4",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "tesserocr": "2.13.0",
+    "pypdf": "7.3.1",
+    "pypdfium2": "5.15.2",
+    "Pillow": "13.0.0"
+  },
+  "tesseract_language_sha256": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "fra": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca"
+  },
+  "whisper_files_sha256": {
+    "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "config.json": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  },
+  "cost_eur": null,
+  "cases_processed": 200,
+  "cases_completed": 200,
+  "freeze_receipt": {
+    "processed": 200,
+    "completed": 200,
+    "freeze_sha256": "4a77cdd2b9b554fd0813524869e66eeb136b6c375dd596f424acfadc1d0e0753",
+    "predictions_sha256": "cb13c03f1e942af08186df1197436d88a65951aebd6222e99f983cb832032589"
+  }
+}

@@ -71,6 +71,7 @@ class Pipeline:
                 settings.whisper_model,
                 settings.device,
                 "int8" if settings.device == "cpu" else "float16",
+                language=settings.whisper_language,
             )
             if settings.whisper_model
             else None
@@ -115,11 +116,32 @@ class Pipeline:
                 [item.evidence_id for item in items or []],
             )
 
+        # Only the packaged synthetic catalogue provides a pre-verified quote.
+        # Uploaded quotes cannot turn an unverified VLM location into a fact.
+        catalog_quotes = (
+            {
+                doc.document.document_id: self._text(doc)
+                for doc in bundle.documents
+                if doc.document.mime_type == "text/plain"
+                and doc.document.origin == "official"
+            }
+            if self.vision.vlm
+            else {}
+        )
+        trusted_catalog_zones = tuple(
+            item
+            for entries, stage in catalog_quotes.values()
+            if stage.status == "completed"
+            for item in entries
+            if item.attributes.get("kind") == "quote_zone"
+        )
         for doc in bundle.documents:
             mime = doc.document.mime_type
             if mime.startswith("image/"):
                 notify("vision", "started", None, "Analyse d’une image", [])
-                result = self.vision.inspect(doc, bypass_cache)
+                result = self.vision.inspect(
+                    doc, bypass_cache, trusted_catalog_zones=trusted_catalog_zones
+                )
                 observations.extend(result.evidence)
                 report.vision.extend(result.reports)
                 for stage in result.stages:
@@ -130,7 +152,9 @@ class Pipeline:
                         else None,
                     )
             elif mime == "text/plain":
-                entries, stage = self._text(doc)
+                entries, stage = catalog_quotes.get(
+                    doc.document.document_id
+                ) or self._text(doc)
                 observations.extend(entries)
                 report_stage(stage, entries)
             elif mime == "application/pdf":

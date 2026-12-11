@@ -40,6 +40,8 @@ Les quatre cas de développement sont vérifiables dans [le relevé des parcours
 
 Le backend lit les variables du processus Uvicorn. Le fichier `.env.example` en donne la liste. Les [extensions de vision, OCR, audio et recherche](backend/claimlens/extensions/README.md) détaillent les dépendances et l’activation des tests d’inférence. Un fournisseur VLM compatible OpenAI reçoit seulement les images qui lui sont confiées par la configuration locale. L’analyse facultative peut rester indisponible, ce qui apparaît dans le rapport et les événements. CairoSVG et la bibliothèque native Cairo sont facultatifs pour produire un raster à partir des SVG officiels. [Documentation et licence CairoSVG](https://cairosvg.org/documentation/)
 
+Le démarrage ci-dessus utilise le moteur déterministe de livraison. Pour les déclarations françaises, `CLAIMLENS_WHISPER_MODEL` accepte un dossier de poids faster-whisper Medium et `CLAIMLENS_WHISPER_LANGUAGE=fr` fixe la langue. Small constitue l’alternative à latence réduite. Les [mesures audio](AUDIO_VISION_JUGE.md) et le [protocole de configuration et de qualification des poids YOLO11](VISION_GPU.md) donnent les artefacts et les commandes. Les poids et exports Colab résident dans `.claimlens-models/` ou dans un stockage privé hors dépôt.
+
 ## Demarrage rapide
 
 1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.

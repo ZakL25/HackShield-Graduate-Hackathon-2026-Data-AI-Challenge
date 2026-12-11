@@ -1,0 +1,121 @@
+{
+  "mode": "real",
+  "cached": false,
+  "input_kind": "authorized_photo",
+  "dataset_version": 1,
+  "split": "validation",
+  "sample_size": 3,
+  "model": "Qwen3-VL-2B-Instruct-Q4_K_M",
+  "runtime": "llama.cpp b8500 Windows CPU x64; image max 384 tokens",
+  "weights_sha256": {
+    "Qwen3VL-2B-Instruct-Q4_K_M.gguf": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+    "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+  },
+  "chat_template_sha256": null,
+  "prompt_version": "vision-fr-1",
+  "cold_server_ready_ms": 3915,
+  "schema_response_requested": true,
+  "execution_stages": {
+    "image_decode:completed": 3,
+    "yolo_world:completed": 3,
+    "sam:skipped": 2,
+    "vlm_context:completed": 3,
+    "sam:completed": 1
+  },
+  "vlm_latency": {
+    "n": 3,
+    "mean_ms": 36534.13289998813,
+    "p95_ms": 39400.43549996335,
+    "median_ms": 37704.38910002122,
+    "first_ms": 32497.57409997983,
+    "after_first": {
+      "n": 2,
+      "mean_ms": 38552.412299992284,
+      "p95_ms": 39400.43549996335,
+      "median_ms": 38552.412299992284
+    }
+  },
+  "fusion_latency": {
+    "n": 3,
+    "mean_ms": 44405.15810000943,
+    "p95_ms": 54291.573599970434,
+    "median_ms": 40848.76910003368,
+    "first_ms": 40848.76910003368,
+    "after_first": {
+      "n": 2,
+      "mean_ms": 46183.352599997306,
+      "p95_ms": 54291.573599970434,
+      "median_ms": 46183.352599997306
+    }
+  },
+  "external_api_cost_eur": 0.0,
+  "local_compute_cost_eur": null,
+  "samples": [
+    {
+      "ordinal": 1,
+      "reference_regions": 1,
+      "yolo_boxes": 0,
+      "sam_masks": 0,
+      "vlm_stage_status": "completed",
+      "vlm_stage_reason": null,
+      "vlm_contexts": 1,
+      "visible_readings": 1,
+      "vlm_severity": [
+        "severe"
+      ],
+      "region_link_count": 0,
+      "vlm_elapsed_ms": 32497.57409997983,
+      "fusion_elapsed_ms": 40848.76910003368
+    },
+    {
+      "ordinal": 2,
+      "reference_regions": 9,
+      "yolo_boxes": 1,
+      "sam_masks": 1,
+      "vlm_stage_status": "completed",
+      "vlm_stage_reason": null,
+      "vlm_contexts": 1,
+      "visible_readings": 1,
+      "vlm_severity": [
+        "severe"
+      ],
+      "region_link_count": 0,
+      "vlm_elapsed_ms": 39400.43549996335,
+      "fusion_elapsed_ms": 54291.573599970434
+    },
+    {
+      "ordinal": 3,
+      "reference_regions": 3,
+      "yolo_boxes": 0,
+      "sam_masks": 0,
+      "vlm_stage_status": "completed",
+      "vlm_stage_reason": null,
+      "vlm_contexts": 1,
+      "visible_readings": 1,
+      "vlm_severity": [
+        "moderate"
+      ],
+      "region_link_count": 0,
+      "vlm_elapsed_ms": 37704.38910002122,
+      "fusion_elapsed_ms": 38075.13160002418
+    }
+  ],
+  "semantic_review": {
+    "method": "manual_comparison_of_schema_valid_contexts_with_reference_categories",
+    "schema_valid": 3,
+    "accepted_damage_observations": 0,
+    "rejected": 3,
+    "failure_categories": [
+      "vehicle_or_overlay_text_without_damage_description"
+    ],
+    "reference_severity_available": false
+  },
+  "resolution_probe": {
+    "photos_attempted": 1,
+    "status": "timeout",
+    "timeout_seconds": 90,
+    "image_tokens": 1200,
+    "image_encoding_ms": 86720
+  },
+  "server_image_max_tokens": 384
+}

@@ -1,9 +1,6 @@
 """Optional French claim audio extraction and corroboration."""
 
-import re
 from dataclasses import dataclass
-from datetime import date
-from decimal import Decimal
 from functools import cached_property
 from io import BytesIO
 from math import isfinite
@@ -12,6 +9,7 @@ from threading import Lock
 from time import perf_counter
 from typing import Callable
 
+from .audio_french import candidates
 from .evidence import DependencyUnavailable, Evidence, Source, Stage, observation
 
 AUDIO_MIME = {
@@ -25,32 +23,6 @@ AUDIO_MIME = {
 }
 MAX_DURATION_SECONDS = 300
 MAX_AUDIO_BYTES = 20_000_000
-_DATE = re.compile(r"(?<!\d)(\d{1,2})[ ./-](\d{1,2})[ ./-](\d{4})(?!\d)")
-_ISO_DATE = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
-_MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
-_SPOKEN_DATE = re.compile(
-    r"(?<!\d)(\d{1,2})\s+(" + "|".join(_MONTHS) + r")\s+(\d{4})\b", re.IGNORECASE
-)
-_AMOUNT = re.compile(
-    r"(?<![\d,.])(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d{1,9})(?:[,.]\d{1,2})?\s*(?:euros?\b|€)",
-    re.IGNORECASE,
-)
-_ZONE = re.compile(
-    r"\b(?:zone|choc|impact|dommages?)\s+(?:sur |à |au )?(avant|arrière|latéral(?:e)? gauche|latéral(?:e)? droit(?:e)?|côté gauche|côté droit)\b",
-    re.IGNORECASE,
-)
-_UNCERTAIN = re.compile(
-    r"\b(?:pas|jamais|peut-être|environ|ou|non|incertain|selon|pense|crois)\b",
-    re.IGNORECASE,
-)
-_CONTEXT = {
-    "incident_date": re.compile(
-        r"\b(?:sinistre|accident|collision|choc)\b", re.IGNORECASE
-    ),
-    "declared_amount_eur": re.compile(
-        r"\b(?:montant déclaré|j['’]estime|mon estimation)\b", re.IGNORECASE
-    ),
-}
 
 
 @dataclass(frozen=True)
@@ -66,6 +38,7 @@ class AudioFact:
     value: str
     segment_index: int
     quote: str
+    last_segment_index: int | None = None
 
 
 @dataclass(frozen=True)
@@ -95,75 +68,48 @@ class AudioResult:
 Transcriber = Callable[[bytes], Transcription]
 
 
-def _date_value(day: str, month: str, year: str) -> str | None:
-    try:
-        return date(int(year), int(month), int(day)).isoformat()
-    except ValueError:
-        return None
-
-
-def _context_text(text: str, start: int, end: int) -> str:
-    left = max(text.rfind(punctuation, 0, start) for punctuation in ".!?;\n") + 1
-    boundaries = [index for char in ".!?;\n" if (index := text.find(char, end)) >= 0]
-    right = min(boundaries, default=len(text))
-    return text[left:right]
+def _speech_windows(segments):
+    chunks = []
+    previous_end = None
+    for index, segment in enumerate(segments):
+        # A short pause between ASR segments can split a single spoken fact.
+        if chunks and (segment.start - previous_end > 0.9 or len(chunks) == 8):
+            yield chunks
+            chunks = []
+        chunks.append((index, segment.text))
+        previous_end = segment.end
+    if chunks:
+        yield chunks
 
 
 def extract_facts(segments: tuple[Segment, ...]) -> tuple[AudioFact, ...]:
     facts = []
-    for index, segment in enumerate(segments):
-        text = segment.text
-        for pattern in (_ISO_DATE, _DATE, _SPOKEN_DATE):
-            for match in pattern.finditer(text):
-                context = _context_text(text, match.start(), match.end())
-                if (
-                    not _CONTEXT["incident_date"].search(context)
-                    or _UNCERTAIN.search(context)
-                    or re.search(r"\bdevis\b", context, re.IGNORECASE)
-                ):
-                    continue
-                if pattern is _ISO_DATE:
-                    year, month, day = match.groups()
-                else:
-                    day, month, year = match.groups()
-                numeric_month = (
-                    month
-                    if month.isdecimal()
-                    else str(_MONTHS.index(month.lower()) + 1)
+    seen = set()
+    for chunks in _speech_windows(segments):
+        offsets = []
+        cursor = 0
+        for index, piece in chunks:
+            offsets.append((cursor, cursor + len(piece), index))
+            cursor += len(piece) + 1
+        text = " ".join(piece for _, piece in chunks)
+        for field, value, left, right in candidates(text):
+            supporting = [
+                index for start, end, index in offsets if start < right and end > left
+            ]
+            first, last = supporting[0], supporting[-1]
+            key = (field, value, first, last)
+            if key in seen:
+                continue
+            seen.add(key)
+            facts.append(
+                AudioFact(
+                    field,
+                    value,
+                    first,
+                    text[left:right],
+                    last if last != first else None,
                 )
-                value = _date_value(day, numeric_month, year)
-                if value:
-                    facts.append(
-                        AudioFact("incident_date", value, index, match.group())
-                    )
-        for match in _AMOUNT.finditer(text):
-            context = _context_text(text, match.start(), match.end())
-            negative = text[: match.start()].rstrip().endswith(("-", "−", "–"))
-            if (
-                not negative
-                and _CONTEXT["declared_amount_eur"].search(context)
-                and not _UNCERTAIN.search(context)
-            ):
-                amount = re.sub(r"[^\d,.]", "", match.group()).replace(",", ".")
-                facts.append(
-                    AudioFact(
-                        "declared_amount_eur",
-                        format(Decimal(amount), ".2f"),
-                        index,
-                        match.group(),
-                    )
-                )
-        for match in _ZONE.finditer(text):
-            if not _UNCERTAIN.search(_context_text(text, match.start(), match.end())):
-                zone = match.group(1).lower()
-                zone = (
-                    "gauche"
-                    if "gauche" in zone
-                    else "droite"
-                    if "droit" in zone
-                    else zone
-                )
-                facts.append(AudioFact("damage_zone", zone, index, match.group(1)))
+            )
     return tuple(facts)
 
 
@@ -220,6 +166,11 @@ def analyze_audio(
         evidence = []
         for index, fact in enumerate(facts):
             item = result.segments[fact.segment_index]
+            last_index = (
+                fact.last_segment_index
+                if fact.last_segment_index is not None
+                else fact.segment_index
+            )
             # Conservative placeholder required by the EvidenceStore. It is not a model score.
             evidence.append(
                 observation(
@@ -234,9 +185,14 @@ def analyze_audio(
                         "field": fact.field,
                         "value_candidate": fact.value,
                         "start_seconds": item.start,
-                        "end_seconds": item.end,
+                        "end_seconds": result.segments[last_index].end,
                         "model_id": result.model,
-                        "excerpt": item.text,
+                        "excerpt": " ".join(
+                            segment.text
+                            for segment in result.segments[
+                                fact.segment_index : last_index + 1
+                            ]
+                        ),
                         "confidence_status": "unavailable",
                     },
                 )
@@ -283,11 +239,15 @@ class LocalWhisper:
         compute_type: str = "int8",
         *,
         model_id: str | None = None,
+        language: str | None = None,
+        cpu_threads: int = 0,
     ):
         self.model = model
         self.model_id = model_id or Path(model).name
         self.device = device
         self.compute_type = compute_type
+        self.language = language
+        self.cpu_threads = cpu_threads
         self._lock = Lock()
 
     @cached_property
@@ -299,6 +259,7 @@ class LocalWhisper:
                 self.model,
                 device=self.device,
                 compute_type=self.compute_type,
+                cpu_threads=self.cpu_threads,
                 local_files_only=True,
             )
         except Exception as error:
@@ -334,7 +295,10 @@ class LocalWhisper:
                 raise ValueError("Architecture PCM non prise en charge")
             waveform = np.asarray(samples, dtype=np.float32) / 32768
             segments, info = model.transcribe(
-                waveform, vad_filter=True, condition_on_previous_text=False
+                waveform,
+                language=self.language,
+                vad_filter=True,
+                condition_on_previous_text=False,
             )
             materialized = tuple(
                 Segment(item.start, item.end, item.text.strip())

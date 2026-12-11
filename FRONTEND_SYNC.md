@@ -41,9 +41,13 @@ Ouvrir un `EventSource` sur `/api/claims/{id}/events?run_id={run_id}`. Écouter 
 
 Une reconnexion automatique peut rejouer les événements conservés depuis `Last-Event-ID`. Interroger `GET /api/claims/{id}/runs/{run_id}` en cas d’interruption prolongée et appliquer les mêmes états terminaux. L’état du run fait foi pour le repli par polling.
 
-## Limites du checkpoint
+## Résultats d’évaluation et limites
 
 - Les quatre parcours officiels reposent sur des documents synthétiques et les annotations des SVG officiels. Un résultat de vision ou de segmentation peut être absent. Le frontend affiche le statut du module et ses limites.
-- Le VLM a été testé avec un fournisseur contrôlé. Les photos réelles et le benchmark privé de 200 dossiers restent à évaluer.
+- `GET /api/evaluation/results` sert les agrégats des 200 dossiers réservés sur le moteur gelé `87e8ab0`. Les erreurs exposent un champ `count` par catégorie, et les matrices utilisent les lignes pour la référence et les colonnes pour la prédiction. Étiqueter le corpus comme synthétique et l’inférence comme réellement exécutée.
+- L’ablation RAG, la validation réelle sur photos VehiDE et les mesures VLM se trouvent dans les sorties distinctes de `results/`. La [note expérimentale](EVALUATION_FINALE.md) décrit les modèles exécutés, les limites et les données à utiliser pour les graphiques.
+- Le [rapport vision GPU](VISION_GPU.md) détaille les nouvelles mesures sur le réglage VehiDE. En configuration candidate, `extractor` distingue `yolo11-seg` et `yolo-world`. Les boîtes pixel et les masques RLE restent servis par `/extensions` via les mêmes champs. Superposer les coordonnées sur l’image avec orientation EXIF appliquée. Afficher les observations visuelles comme des indices non calibrés.
+- Le [pilote Colab](results/vehide-colab-pilot.json) est un résultat de réglage. Le [contrôle API sur photo](results/vehide-colab-pilot-fastapi.json) atteste un vrai passage avec boîte, masque et revue humaine. Le modèle spécialisé reste en qualification. Le mode VLM guidé peut enrichir les attributs d’une preuve `visual_context` avec la pièce et une zone non vérifiée. La structure de `/extensions`, les événements SSE et les règles de décision restent identiques.
+- Les [comparaisons audio, vision contextuelle et juge](AUDIO_VISION_JUGE.md) fournissent des agrégats JSON et CSV séparés pour l’Evaluation Lab. Les déclarations audio sont synthétiques. Les essais visuels utilisent le réglage VehiDE et un témoin synthétique identifié. Le juge évalue des dossiers synthétiques hors ligne et ne participe pas à l’arbitrage. Une décision dont les citations échouent à la vérification retourne le code applicatif `invalid_published_citations` dans l’enveloppe d’erreur habituelle.
 - Une décision de revue fraude signale un contrôle nécessaire. Afficher séparément couverture, routage et score de risque.
 - Le service est local et sans authentification. L’URL côté navigateur doit pointer vers le port hôte. Le [rapport de développement](results/claimlens-official-development.json) et le [contrôle des extensions](results/vericlaim-extension-smoke.json) couvrent des périmètres distincts.

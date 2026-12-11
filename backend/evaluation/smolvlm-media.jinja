@@ -1,0 +1,13 @@
+{{- '<|im_start|>' -}}
+{%- for message in messages -%}
+{{- {'system':'System: ', 'user':'User: ', 'assistant':'Assistant: '}[message.role] -}}
+{%- if message.content is string -%}
+{{- message.content -}}
+{%- else -%}
+{%- for part in message.content -%}
+{%- if part.type in ['text', 'media_marker'] -%}{{- part.text -}}{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{{- '<end_of_utterance>\n' -}}
+{%- endfor -%}
+{%- if add_generation_prompt -%}{{- 'Assistant:' -}}{%- endif -%}

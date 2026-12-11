@@ -1,0 +1,451 @@
+{
+  "dataset": "hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection",
+  "version": 1,
+  "license_metadata": "Apache 2.0",
+  "split": "validation",
+  "input_kind": "authorized_photo",
+  "mode": "real",
+  "cached": false,
+  "sample_size": 16,
+  "split_size": 2324,
+  "sampling_seed": "claimlens-vehide-v1",
+  "models": {
+    "yolo_world": "yolov8s-worldv2.pt",
+    "sam": "sam_b.pt",
+    "vlm": "SmolVLM2-500M-Video-Instruct-Q8_0"
+  },
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "ultralytics": "8.4.233",
+  "weights_sha256": {
+    "yolov8s-worldv2.pt": "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792",
+    "sam_b.pt": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "clip/ViT-B-32.pt": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+  },
+  "box_confidence_threshold": 0.25,
+  "iou_threshold": 0.5,
+  "max_regions_per_photo": 8,
+  "class_agnostic": true,
+  "yolo_world": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 32,
+    "precision": 0.0,
+    "recall": 0.0,
+    "ap50_at_operating_threshold": 0.0
+  },
+  "yolo_world_plus_sam": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 32,
+    "precision": 0.0,
+    "recall": 0.0,
+    "ap50_at_operating_threshold": 0.0
+  },
+  "execution_stages": {
+    "image_decode:completed": 16,
+    "yolo_world:completed": 16,
+    "sam:skipped": 14,
+    "sam:completed": 2,
+    "vlm_context:failed": 3
+  },
+  "latency": {
+    "image_decode": {
+      "n": 16,
+      "mean_ms": 22.635312499915017,
+      "p95_ms": 42.031000019051135,
+      "median_ms": 23.154150025220588,
+      "first_ms": 23.522800009232014,
+      "after_first": {
+        "n": 15,
+        "mean_ms": 22.57614666596055,
+        "p95_ms": 42.031000019051135,
+        "median_ms": 22.78550004120916
+      }
+    },
+    "yolo_world": {
+      "n": 16,
+      "mean_ms": 2745.80949375013,
+      "p95_ms": 23265.55609999923,
+      "median_ms": 1047.675950016128,
+      "first_ms": 23265.55609999923,
+      "after_first": {
+        "n": 15,
+        "mean_ms": 1377.8263866668567,
+        "p95_ms": 3880.957200017292,
+        "median_ms": 1025.900200009346
+      }
+    },
+    "sam": {
+      "n": 2,
+      "mean_ms": 23845.847300020978,
+      "p95_ms": 25829.81920003658,
+      "median_ms": 23845.847300020978,
+      "first_ms": 25829.81920003658,
+      "after_first": {
+        "n": 1,
+        "mean_ms": 21861.875400005374,
+        "p95_ms": 21861.875400005374,
+        "median_ms": 21861.875400005374
+      }
+    },
+    "vlm_context": {
+      "n": 3,
+      "mean_ms": 84.65900000495215,
+      "p95_ms": 110.07670004619285,
+      "median_ms": 84.25549999810755,
+      "first_ms": 84.25549999810755,
+      "after_first": {
+        "n": 2,
+        "mean_ms": 84.86075000837445,
+        "p95_ms": 110.07670004619285,
+        "median_ms": 84.86075000837445
+      }
+    }
+  },
+  "external_api_cost_eur": 0.0,
+  "local_compute_cost_eur": null,
+  "examples": [
+    {
+      "ordinal": 1,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "vlm": {
+        "status": "failed",
+        "elapsed_ms": 84.25549999810755,
+        "observed_damage": null,
+        "severity": null,
+        "error_type": "DependencyUnavailable"
+      }
+    },
+    {
+      "ordinal": 2,
+      "reference_regions": 9,
+      "box": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "vlm": {
+        "status": "failed",
+        "elapsed_ms": 59.64479997055605,
+        "observed_damage": null,
+        "severity": null,
+        "error_type": "DependencyUnavailable"
+      }
+    },
+    {
+      "ordinal": 3,
+      "reference_regions": 3,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "vlm": {
+        "status": "failed",
+        "elapsed_ms": 110.07670004619285,
+        "observed_damage": null,
+        "severity": null,
+        "error_type": "DependencyUnavailable"
+      }
+    },
+    {
+      "ordinal": 4,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 5,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 6,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 7,
+      "reference_regions": 2,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 8,
+      "reference_regions": 2,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 9,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 10,
+      "reference_regions": 2,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 11,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 12,
+      "reference_regions": 2,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 13,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 14,
+      "reference_regions": 2,
+      "box": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 15,
+      "reference_regions": 1,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    },
+    {
+      "ordinal": 16,
+      "reference_regions": 2,
+      "box": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      },
+      "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "ap50_at_operating_threshold": 0.0
+      }
+    }
+  ]
+}

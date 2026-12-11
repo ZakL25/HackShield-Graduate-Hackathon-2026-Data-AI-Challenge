@@ -16,6 +16,7 @@ COPY contracts/evidence-store.schema.json contracts/evidence-store.schema.json
 COPY data/sample-claim data/sample-claim
 COPY data/synthetic-dataset/claims.json data/synthetic-dataset/policies.json data/synthetic-dataset/
 COPY data/synthetic-dataset/contracts data/synthetic-dataset/contracts
+COPY results/metrics.json results/metrics.json
 
 USER claimlens
 EXPOSE 8000

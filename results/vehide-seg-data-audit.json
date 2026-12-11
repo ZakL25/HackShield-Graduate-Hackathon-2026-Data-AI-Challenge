@@ -1,0 +1,91 @@
+{
+  "dataset": "hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection/versions/1",
+  "license_metadata": "Apache 2.0",
+  "seed": "claimlens-vehide-seg-v1",
+  "classes": {
+    "tray_son": "paint_scratch",
+    "mop_lom": "dent",
+    "rach": "tear",
+    "be_den": "broken_light",
+    "mat_bo_phan": "missing_part",
+    "thung": "hole",
+    "vo_kinh": "broken_glass"
+  },
+  "source_annotation_sha256": {
+    "train": "66b0ad04972311b2fdd3f8d78383e7ab3875beb78432997687092f0bbf6d8028",
+    "val": "81895b801a4ab9b4413b3781b73afa5e073a3aee9987e16b9a19a92c2893f405"
+  },
+  "source_audit": {
+    "train": {
+      "entries": 11621,
+      "outside_image": 1193,
+      "decode_error": 261,
+      "degenerate_polygon": 1,
+      "non_identity_exif_excluded": 7
+    },
+    "val": {
+      "entries": 2324,
+      "outside_image": 275,
+      "decode_error": 54
+    }
+  },
+  "exclusions": {
+    "train": {
+      "near_duplicate": 4,
+      "exact_duplicate": 8
+    },
+    "validation": {
+      "near_duplicate": 11,
+      "initial_benchmark_or_neighbor": 15,
+      "exact_duplicate": 4
+    }
+  },
+  "initial_benchmark_excluded": 16,
+  "duplicate_method": "SHA-256 and 64-bit dHash Hamming <= 4",
+  "negative_images_added": 0,
+  "materialized_test": false,
+  "splits": {
+    "train": {
+      "available": 10147,
+      "selected": 384,
+      "regions_by_class": {
+        "broken_glass": 49,
+        "broken_light": 70,
+        "dent": 154,
+        "hole": 70,
+        "missing_part": 69,
+        "paint_scratch": 437,
+        "tear": 150
+      },
+      "selection_sha256": "fceff622a266d49a59715fce74ef165796f14b704b4081763c58c108fbccddb3"
+    },
+    "val": {
+      "available": 1495,
+      "selected": 128,
+      "regions_by_class": {
+        "broken_glass": 22,
+        "broken_light": 36,
+        "dent": 53,
+        "hole": 26,
+        "missing_part": 24,
+        "paint_scratch": 170,
+        "tear": 58
+      },
+      "selection_sha256": "4168a5a2e080bac1efef51d8e69563b001c4d1c8e6cd89c3b6c5c514e9601c4d"
+    },
+    "test": {
+      "available": 470,
+      "selected": 470,
+      "regions_by_class": {
+        "broken_glass": 69,
+        "broken_light": 104,
+        "dent": 193,
+        "hole": 95,
+        "missing_part": 88,
+        "paint_scratch": 467,
+        "tear": 193
+      },
+      "selection_sha256": "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+    }
+  }
+}

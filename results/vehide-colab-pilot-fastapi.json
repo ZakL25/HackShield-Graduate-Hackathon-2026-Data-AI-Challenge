@@ -1,0 +1,16 @@
+{
+  "model": "yolo11-seg:b9c5d1bf7cd60c59",
+  "mode": "real",
+  "photo_scope": "authorized_development",
+  "device": "cpu",
+  "inference_stage": "yolo11_seg",
+  "stage_ms": 4198.479300015606,
+  "end_to_end_ms": 4775.570199999493,
+  "boxes_served": 1,
+  "masks_served": 1,
+  "decision_route": "human_review",
+  "evidence_schema_verified": true,
+  "citations_and_graph_verified": true,
+  "sse_done_verified": true,
+  "openapi_canonical_sha256": "d12fd1a7917b3fd75c9cda02e2be9f8c43d528db74456736864168113bb8bf1b"
+}
