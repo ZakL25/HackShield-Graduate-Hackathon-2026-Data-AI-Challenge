@@ -8,6 +8,14 @@ Importer [le notebook autonome Colab](notebooks/claimlens_vehide_colab.ipynb) da
 
 La dernière cellule télécharge une archive contenant `best.pt`, `last.pt`, `training-run.json`, `train-tune.csv` et le manifeste. Elle ajoute le checkpoint périodique et son empreinte lorsqu’il est disponible. Pour étendre un pilote terminé, téléverser son `best.pt` et son reçu dans le panneau Fichiers, puis renseigner `PREVIOUS_BEST`, `PILOT_RECEIPT` et `TRUSTED_SHA256` avec un nouveau `RUN_NAME`. Pour reprendre un run interrompu, récupérer son checkpoint d’époque et son reçu de progression avant la fermeture de la session. [Import et cycle de vie d’une session Colab](https://research.google.com/colaboratory/faq.html)
 
+## Résultats du pilote Colab
+
+Le pilote Tesla T4 a exécuté deux epochs sur 384 photos et évalué 128 photos de réglage. Le reçu indique 21,23 images d’entraînement par seconde, validation incluse dans le temps par epoch. La deuxième epoch donne 2,75 % de rappel boîte et 2,20 % de rappel masque, avec 1,29 % et 0,54 % de mAP50. Ces mesures Ultralytics sont propres au réglage du pilote. Le comparatif COCO de livraison doit utiliser le même protocole pour toutes les variantes.
+
+Les trois poids exportés et les empreintes des partitions concordent avec le reçu et l’audit. Le [contrôle FastAPI du pilote](results/vehide-colab-pilot-fastapi.json), sur une photo de réglage au seuil de diagnostic de 0,10, a livré une boîte, un masque et une décision en revue humaine avec citations valides. Le pilote reste désactivé dans la configuration de livraison. [Mesures et reçu publiables](results/vehide-colab-pilot.json)
+
+Coller [la cellule de prolongement](notebooks/claimlens_vehide_extend_colab.py) à la fin du notebook Colab, dans la session du pilote. La cellule reprend `best.pt`, réutilise le ZIP VehiDE v1 et convertit 3 000 photos d’entraînement avec les 128 mêmes photos de réglage. Elle exécute 20 nouvelles epochs à 640 px avec le batch de départ de 8 et sauvegarde un checkpoint par epoch. La vue d’entraînement exclut les 470 photos réservées. Télécharger le ZIP final et conserver son `training-run.json` avec `best.pt`. La provenance est vérifiable par l’empreinte du pilote, la configuration d’entraînement et les empreintes des partitions.
+
 ## Lancer le premier checkpoint GPU sur Kaggle
 
 1. Créer un notebook **privé** dans [Kaggle Code](https://www.kaggle.com/code) et importer [le notebook ClaimLens](notebooks/claimlens_vehide_training.ipynb).
@@ -46,11 +54,13 @@ python -m pip install pycocotools==2.0.11
 python -m backend.evaluation.evaluate_vehide_seg --dataset $vueReglage --model yolo11 --weights $best --sha256 $empreinte --private $preuvesLocales --output results/yolo11-tune
 ```
 
-Effectuer la sélection et fixer le seuil de confiance sur le réglage. Pour le test, utiliser le même poids, la même résolution et le même seuil avec `--split test --frozen-setup results/yolo11-tune.json`, un chemin de sortie distinct et une vue créée avec `--include-test`. Le script vérifie l’empreinte de la liste d’images et refuse un test partiel. Les métriques suivent COCO aux IoU 0,50 à 0,95. Précision, rappel et F1 utilisent le seuil opératoire verrouillé, par défaut 0,25. L’AP conserve les propositions dès 0,001 et le modèle plafonne à 30 propositions par photo. Le CSV de courbe échantillonne la précision sur la grille de rappel COCO. [COCOeval](https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py)
+Effectuer la sélection et fixer le seuil de confiance sur le réglage. Pour le test, utiliser le même poids, la même résolution et le même seuil avec `--split test --frozen-setup results/yolo11-tune.json`, un chemin de sortie distinct et une vue créée avec `--include-test`. Le script impose les 470 photos et l’empreinte réservée. Les métriques suivent COCO aux IoU 0,50 à 0,95. Précision, rappel et F1 utilisent le seuil opératoire verrouillé, par défaut 0,25. L’AP conserve les propositions dès 0,001 et le modèle plafonne à 30 propositions par photo. Le CSV de courbe échantillonne la précision sur la grille de rappel COCO. [COCOeval](https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py)
+
+Pour le comparatif final, appliquer les mêmes commandes sur CPU à 640 px à `--model yolo11`, `--model world` et `--model colcar`, avec un fichier de réglage et un dossier privé distincts par variante. Comparer les métriques sans catégorie sur toutes les régions et exposer le sous-ensemble de classes dans les mesures par catégorie. YOLO-World fournit les boîtes. L’ajout de `--sam` et `--sam-sha256` produit une variante distincte avec des masques prédits à partir de ses boîtes, à geler indépendamment. ColCar requiert `--allow-unknown-training-overlap` pour le test et son rapport marque cette variante comme comparative. Sa provenance ne permet pas d’attester l’indépendance de ses poids.
 
 Pour mesurer SAM, comparer une variante avec `--sam` et `--sam-sha256` à la variante native. SAM reçoit uniquement les boîtes prédites. Exécuter d’abord un petit échantillon de réglage pour estimer le coût. Enregistrer la latence sur le matériel effectivement utilisé et conserver les prédictions individuelles hors Git.
 
-Le repli ColCar est limité au réglage. Le fichier ONNX `car_defects_model.onnx` a été récupéré à la révision `e7339008e63e60891ad7d030735561072439a362` et vérifié contre le SHA-256 LFS. Le graphe utilise des opérateurs ONNX standards, sans tenseurs externes ni checkpoint pickle tiers. ColCar déclare des poids AGPL-3.0 et un entraînement sur Car-Damage-Type-Detection-End-Game, distribué sous CC BY 4.0. La version et la liste d’images d’entraînement ne sont pas attestées dans la fiche. Le recouvrement avec VehiDE reste inconnu. [Révision ColCar](https://huggingface.co/beaunix/colcar-vision/tree/e7339008e63e60891ad7d030735561072439a362) · [Données déclarées](https://universe.roboflow.com/cardamageddetection2/car-damage-type-detection-end-game)
+Les résultats ColCar déjà publiés couvrent le réglage. Le fichier ONNX `car_defects_model.onnx` a été récupéré à la révision `e7339008e63e60891ad7d030735561072439a362` et vérifié contre le SHA-256 LFS. Le graphe utilise des opérateurs ONNX standards, sans tenseurs externes ni checkpoint pickle tiers. ColCar déclare des poids AGPL-3.0 et un entraînement sur Car-Damage-Type-Detection-End-Game, distribué sous CC BY 4.0. La version et la liste d’images d’entraînement ne sont pas attestées dans la fiche. Le recouvrement avec VehiDE reste inconnu. [Révision ColCar](https://huggingface.co/beaunix/colcar-vision/tree/e7339008e63e60891ad7d030735561072439a362) · [Données déclarées](https://universe.roboflow.com/cardamageddetection2/car-damage-type-detection-end-game)
 
 XCarDamage annonce un entraînement sur VehiDE. Ses poids ne servent pas de candidat indépendant sans manifeste d’entraînement vérifiable. AUTOPS publie des variantes de segmentation CarDD, avec des restrictions de licence des images et des poids PyTorch tiers. ColCar fournit un format d’inférence et une provenance mieux adaptés à la comparaison exploratoire. [XCarDamage](https://github.com/DileepreddeS/XCarDamage) · [AUTOPS](https://huggingface.co/abdullahg7/AUTOPS-yolo_models)
 
@@ -70,9 +80,31 @@ ColCar améliore la localisation sur le réglage avec 77 vrais positifs supplém
 
 Le backend sélectionne YOLO-World lorsque `CLAIMLENS_YOLO_WEIGHTS` est configurée. Pour valider l’intégration de poids YOLO11 candidats dans une session locale, renseigner `CLAIMLENS_YOLO11_WEIGHTS`, `CLAIMLENS_YOLO11_SHA256`, `CLAIMLENS_YOLO11_IMAGE_SIZE` et `CLAIMLENS_YOLO11_CONFIDENCE` avec les valeurs de la qualification. Le chargement est paresseux, vérifie le SHA-256 avant désérialisation et exige la taxonomie VehiDE. La configuration de démonstration reste celle de référence. SAM reste facultatif pour YOLO-World. Le backend utilise le masque natif de YOLO11 en mode candidat. La comparaison SAM reste expérimentale.
 
+Après qualification, extraire le ZIP du run prolongé dans `.claimlens-models/colab-extended`, puis configurer le processus Uvicorn local depuis PowerShell. L’archive contient le reçu de provenance. Fixer le seuil de qualification à partir du JSON gelé sur le réglage.
+
+```powershell
+python -m pip install -r backend/claimlens/extensions/requirements-vision.txt
+$modele = Resolve-Path .claimlens-models/colab-extended
+$recu = Get-Content (Join-Path $modele 'training-run.json') -Raw | ConvertFrom-Json
+$reglage = Get-Content results/yolo11-tune.json -Raw | ConvertFrom-Json
+$poids = Join-Path $modele 'best.pt'
+if ((Get-FileHash $poids -Algorithm SHA256).Hash -ne $recu.best_sha256 -or $recu.best_sha256 -ne $reglage.protocol.weights_sha256) { throw 'Empreinte du poids différente du reçu ou du réglage.' }
+$env:CLAIMLENS_YOLO11_WEIGHTS = $poids
+$env:CLAIMLENS_YOLO11_SHA256 = $recu.best_sha256
+$env:CLAIMLENS_YOLO11_IMAGE_SIZE = "$($reglage.protocol.image_size)"
+$env:CLAIMLENS_YOLO11_CONFIDENCE = "$($reglage.protocol.operating_confidence.ToString([CultureInfo]::InvariantCulture))"
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Avant la bascule, exécuter `python -m backend.evaluation.verify_vision_delivery --yolo11 --photo $photoReglage --weights $poids --digest $recu.best_sha256 --image-size 640 --confidence $env:CLAIMLENS_YOLO11_CONFIDENCE --output results/yolo11-final-fastapi.json`. Choisir une photo de développement avec boîte et masque effectivement prédits au seuil gelé. Conserver la configuration stable si la comparaison indépendante et ce contrôle ne justifient pas le changement.
+
 Les boîtes et masques se rapportent à la grille de présentation de l’image après application de l’orientation EXIF. La source reste l’original immuable. Les masques RLE partagent les dimensions de l’image analysée. `extractor: yolo11-seg` et `model_id` distinguent la provenance. Un masque lié à une détection reprend son score non calibré.
 
 Les boîtes et masques restent des candidats géométriques. Le moteur ne déduit pas la zone du véhicule de la position de la boîte. La garde VLM écarte les textes hors sujet avant mise en cache. Une zone issue du VLM sur un dossier téléversé reste non comparable pour l’arbitrage. Les cas synthétiques du catalogue gardent leur corroboration par pièces vérifiées. [Rejeu des sorties VLM réelles](results/vehide-vlm-guard-replay.json)
+
+`CLAIMLENS_VISION_GUIDED=true` active le guidage facultatif pour un fournisseur acceptant plusieurs images par requête. Le backend lui transmet la photo entière orientée et jusqu’à deux régions prédites par YOLO11. Le masque affine le découpage lorsque sa grille correspond à la photo. Une catégorie compatible et une IoU de boîte d’au moins 0,5 sont requises pour publier le contexte. Les champs `vehicle_part` et `unverified_vehicle_zone` restent des attributs d’observation. En cas d’échec du VLM, les boîtes et masques sources restent disponibles. La décision continue d’utiliser les preuves validées par les règles déterministes.
+
+L’essai apparié a utilisé les deux premières photos avec masque prédit parmi 32 vues supplémentaires, distinctes de l’entraînement, des 128 vues de réglage et du test réservé. Trois photos ont été examinées par YOLO11 au seuil diagnostique de 0,10. Qwen3-VL 2B Q4_K_M a effectué les deux passages par photo sur le CPU local via llama.cpp b8500. Aucune des quatre analyses n’a publié de contexte validé. Les médianes d’étape observées sont de 100,64 s pour le VLM seul et de 114,13 s avec guidage. Cet essai ne démontre aucun gain exploitable et le guidage reste désactivé par défaut. [Résultats appariés](results/vehide-colab-pilot-guided-vlm.json)
 
 Le [contrôle FastAPI réel](results/vision-api-smoke.json) utilise une photographie VehiDE dans un dossier de vérification synthétique. Il vérifie le schéma de preuves, les citations, le graphe, les SSE et la revue humaine. Les nouveaux tests contrôlés vérifient aussi la livraison RLE de l’adaptateur candidat, son orientation et son comportement avec des poids invalides. Pour contrôler ensuite un checkpoint spécialisé réel, exécuter `backend.evaluation.verify_vision_delivery --yolo11` avec une photo de développement qui produit une boîte et un masque.
 

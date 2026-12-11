@@ -1,0 +1,41 @@
+{
+  "mode": "real",
+  "scope": "development_photos_outside_training_and_pilot_tuning",
+  "selection": "first_two_with_predicted_masks_after_tune_prefix",
+  "candidate_confidence": 0.1,
+  "timeout_seconds": 110,
+  "checkpoint_sha256": "b9c5d1bf7cd60c59a699f37d79a4d3b8c1e429bb6a8166f6b7bdf90a52ac98f2",
+  "vlm_model": "claimlens-qwen-final",
+  "photos_screened": 3,
+  "paired_photos": 2,
+  "physical_zone_accuracy_measured": false,
+  "external_api_cost_eur": 0,
+  "arms": {
+    "vlm_only": {
+      "completed": 0,
+      "unavailable": 0,
+      "failed": 2,
+      "with_context": 0,
+      "reference_category_and_iou50": 0,
+      "latency": {
+        "n": 2,
+        "mean_ms": 100641.6283500148,
+        "p95_ms": 115208.70800002012,
+        "median_ms": 100641.6283500148
+      }
+    },
+    "yolo_guided": {
+      "completed": 0,
+      "unavailable": 0,
+      "failed": 2,
+      "with_context": 0,
+      "reference_category_and_iou50": 0,
+      "latency": {
+        "n": 2,
+        "mean_ms": 114126.43475004006,
+        "p95_ms": 131865.6331000384,
+        "median_ms": 114126.43475004006
+      }
+    }
+  }
+}

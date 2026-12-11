@@ -15,6 +15,8 @@
 **/*.gguf
 **/*.onnx
 **/*.ckpt
+**/claimlens-*.zip
+**/.claimlens-models
 **/*.sqlite
 **/*.sqlite3
 **/*.db

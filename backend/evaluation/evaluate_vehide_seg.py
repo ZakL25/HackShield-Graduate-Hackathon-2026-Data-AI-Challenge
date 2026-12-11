@@ -44,6 +44,8 @@ COLCAR_MAP = {
 }
 CLASS_MAPS = {"world": WORLD_MAP, "colcar": COLCAR_MAP}
 COLCAR_SHA256 = "8cd9bd96c22491ce5f09b7f5124259e11dd53cf52f8e8665f50d53584578042a"
+VEHIDE_TEST_SHA256 = "8b9fef1b096ea5dc56768f8fa5b7de78a7db22a7f62ce124a0ff2c21056245e2"
+VEHIDE_TUNE_SHA256 = "4168a5a2e080bac1efef51d8e69563b001c4d1c8e6cd89c3b6c5c514e9601c4d"
 
 
 class ColCarOnnx(UltralyticsYolo11Seg):
@@ -256,9 +258,9 @@ def evaluate(args):
         )
     sam = None
     if args.sam:
-        if args.model != "yolo11":
+        if args.model == "colcar":
             raise ValueError(
-                "SAM refinement here compares against the native YOLO11 mask"
+                "Evaluate the native ColCar mask with the fixed ONNX export"
             )
         sam = UltralyticsSam(approved_weights(args.sam, args.sam_sha256), args.device)
     manifest = json.loads((args.dataset / "manifest.json").read_text(encoding="utf-8"))
@@ -283,17 +285,26 @@ def evaluate(args):
         "test_selection_sha256": manifest["splits"]["test"]["selection_sha256"],
     }
     if args.split == "test":
-        if args.limit or not args.frozen_setup or len(paths) < 100:
+        if (
+            args.limit
+            or not args.frozen_setup
+            or len(paths) != 470
+            or selection != VEHIDE_TEST_SHA256
+        ):
             raise ValueError(
                 "Independent test requires a frozen setup and its full split"
             )
         locked = json.loads(args.frozen_setup.read_text(encoding="utf-8"))
         if (
             locked["split"] != "val"
+            or locked["photos"] != 128
+            or locked["split_selection_sha256"] != VEHIDE_TUNE_SHA256
             or locked["execution_errors"]
             or locked["protocol"] != protocol
         ):
-            raise ValueError("Test settings must match a successful tuning run")
+            raise ValueError(
+                "Test settings must match a successful run on all 128 tuning photos"
+            )
     args.private.mkdir(parents=True, exist_ok=False)
     images, references, predictions, times = [], [], [], []
     examples = []
@@ -373,7 +384,7 @@ def evaluate(args):
         else CLASSES
     )
     for geometry in ("bbox", "segm"):
-        if geometry == "segm" and args.model == "world":
+        if geometry == "segm" and args.model == "world" and not sam:
             continue
         for scope, taxonomy in (
             ("class_agnostic", {1: "damage"}),
@@ -394,6 +405,11 @@ def evaluate(args):
         "mode": "real",
         "split": args.split,
         "input_kind": "authorized_photo",
+        **(
+            {"training_overlap": "unknown", "comparison_only": True}
+            if args.model == "colcar" and args.split == "test"
+            else {}
+        ),
         "protocol": protocol,
         "split_selection_sha256": selection,
         "device": args.device,
@@ -436,14 +452,19 @@ def main():
     parser.add_argument("--sam", type=Path)
     parser.add_argument("--sam-sha256")
     parser.add_argument("--frozen-setup", type=Path)
+    parser.add_argument("--allow-unknown-training-overlap", action="store_true")
     args = parser.parse_args()
     if args.limit < 0 or not 0.001 <= args.operating_confidence <= 1:
         parser.error("Invalid sample size or operating confidence")
-    if args.model == "colcar" and (
-        args.split != "val" or args.image_size != 640 or args.device != "cpu"
+    if args.model == "colcar" and (args.image_size != 640 or args.device != "cpu"):
+        parser.error("ColCar uses the fixed 640 px CPU export")
+    if (
+        args.model == "colcar"
+        and args.split == "test"
+        and not args.allow_unknown_training_overlap
     ):
         parser.error(
-            "ColCar is restricted to the development split with its fixed CPU export"
+            "ColCar training overlap is unverified. Use the explicit comparison-only override."
         )
     evaluate(args)
 

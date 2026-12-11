@@ -84,6 +84,8 @@ class Context:
     category: str | None = None
     bbox: Box | None = None
     cached: bool = False
+    vehicle_part: str | None = None
+    vehicle_zone: str | None = None
 
 
 @dataclass(frozen=True)
@@ -96,6 +98,7 @@ class VisionResult:
 Detector = Callable[[object], list[Detection]]
 Segmenter = Callable[[object, Box], Mask | None]
 VLM = Callable[[object], list[Context]]
+GuidedVLM = Callable[[object, tuple[Detection, ...]], list[Context]]
 
 
 def _valid_box(box: Box, width: int, height: int) -> bool:
@@ -134,6 +137,7 @@ def fuse_vision(
     detector: Detector | None = None,
     segmenter: Segmenter | None = None,
     vlm: VLM | None = None,
+    guided_vlm: GuidedVLM | None = None,
     verified_svg_digest: str | None = None,
     max_regions: int = 8,
 ) -> VisionResult:
@@ -346,7 +350,8 @@ def fuse_vision(
         )
         evidence.extend(masks)
 
-    if vlm is None:
+    guided = detections[:2] if guided_vlm else []
+    if vlm is None and not guided:
         stages.append(
             Stage(
                 "vlm_context", "unavailable", 0, "Fournisseur contextuel non configuré"
@@ -356,20 +361,27 @@ def fuse_vision(
         started = perf_counter()
         contexts: list[Evidence] = []
         try:
-            for index, item in enumerate(vlm(image)[:30]):
+            readings = (
+                guided_vlm(image, tuple(item for item, _ in guided))
+                if guided
+                else vlm(image)
+            )
+            for index, item in enumerate(readings[:30]):
                 matches = []
                 if item.bbox is not None:
                     if not _valid_box(item.bbox, *image.size):
                         raise ValueError("Localisation VLM invalide")
                     matches = [
                         entry["evidence_id"]
-                        for detection, entry in detections
+                        for detection, entry in guided or detections
                         if _VISUAL_EQUIVALENTS.get(item.category, item.category)
                         == _VISUAL_EQUIVALENTS.get(
                             detection.category, detection.category
                         )
                         and _iou(item.bbox, detection.bbox) >= 0.5
                     ]
+                if guided and not matches:
+                    raise ValueError("Le contexte ne confirme aucune région proposée")
                 contexts.append(
                     observation(
                         source,
@@ -388,6 +400,14 @@ def fuse_vision(
                             "input_kind": input_kind,
                             "cached": item.cached,
                             "related_detection_ids": matches,
+                            **(
+                                {
+                                    "vehicle_part": item.vehicle_part,
+                                    "unverified_vehicle_zone": item.vehicle_zone,
+                                }
+                                if guided
+                                else {}
+                            ),
                             "score_type": "vlm_uncalibrated",
                         },
                     )

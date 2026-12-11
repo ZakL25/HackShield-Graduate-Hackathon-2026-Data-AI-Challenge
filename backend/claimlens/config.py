@@ -61,6 +61,7 @@ class Settings:
     yolo11_confidence: float = 0.25
     vision_regions: bool = False
     whisper_language: str | None = None
+    vision_guided: bool = False
 
     @classmethod
     def from_env(cls):
@@ -94,6 +95,8 @@ class Settings:
             yolo11_image_size=int(os.getenv("CLAIMLENS_YOLO11_IMAGE_SIZE") or 640),
             yolo11_confidence=float(os.getenv("CLAIMLENS_YOLO11_CONFIDENCE") or 0.25),
             vision_regions=os.getenv("CLAIMLENS_VISION_REGIONS", "").lower()
+            in {"true", "1"},
+            vision_guided=os.getenv("CLAIMLENS_VISION_GUIDED", "").lower()
             in {"true", "1"},
         )
 

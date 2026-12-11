@@ -8,10 +8,10 @@ from PIL import Image
 from backend.claimlens.config import Settings
 from backend.claimlens.extensions.audio import Segment, extract_facts
 from backend.claimlens.extensions.evidence import Source
-from backend.claimlens.extensions.vision import Context, Detection, fuse_vision
+from backend.claimlens.extensions.vision import Context, Detection, Mask, fuse_vision
 from backend.claimlens.pipeline import Pipeline
 from backend.claimlens.validation import CitationError, validate_citations
-from backend.claimlens.vision import VisualReading, _validate_damage_context
+from backend.claimlens.vision import VisualReading, _roi, _validate_damage_context
 
 
 @pytest.mark.parametrize(
@@ -127,3 +127,53 @@ def test_context_guard_rejects_inverted_box():
     )
     with pytest.raises(ValueError, match="Région"):
         _validate_damage_context(reading)
+
+
+@pytest.mark.parametrize(
+    ("category", "bbox", "accepted"),
+    [
+        ("dent", (0, 0, 20, 10), True),
+        ("hole", (0, 0, 20, 10), False),
+        ("dent", (25, 10, 30, 18), False),
+    ],
+)
+def test_guided_context_requires_spatial_and_category_agreement(
+    category, bbox, accepted
+):
+    target = BytesIO()
+    Image.new("RGB", (32, 20), "white").save(target, "PNG")
+    raster = target.getvalue()
+    source = Source.from_bytes("image", raster, "image/png")
+    detection = Detection("dent", 0.9, (0, 0, 20, 10), Mask(32, 20, (69, 4, 567)))
+
+    def guided(image, detections):
+        assert detections == (detection,)
+        coordinates, roi = _roi(image, detection)
+        assert coordinates == (4 / 32, 1 / 20, 10 / 32, 4 / 20)
+        with Image.open(BytesIO(roi)) as crop:
+            assert crop.size == (6, 3)
+        return [
+            Context(
+                "Bosse sur une aile.",
+                0.7,
+                "controlled",
+                category=category,
+                bbox=bbox,
+                vehicle_part="aile",
+            )
+        ]
+
+    result = fuse_vision(
+        source, raster, "photo", detector=lambda _: [detection], guided_vlm=guided
+    )
+    assert [e["attributes"]["kind"] for e in result.evidence] == (
+        ["damage_candidate", "damage_mask", "visual_context"]
+        if accepted
+        else ["damage_candidate", "damage_mask"]
+    )
+    assert result.stages[-1].status == ("completed" if accepted else "failed")
+    if accepted:
+        assert result.evidence[-1]["attributes"]["vehicle_part"] == "aile"
+        assert result.evidence[-1]["attributes"]["related_detection_ids"] == [
+            result.evidence[0]["evidence_id"]
+        ]
