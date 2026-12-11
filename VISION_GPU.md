@@ -1,8 +1,14 @@
 # ClaimLens — YOLO11-seg et qualification visuelle
 
-Le pilote spécialisé attend son lancement dans le compte Kaggle de l’équipe. Les mesures locales ci-dessous concernent YOLO-World et ColCar ONNX. La qualification du nouveau checkpoint nécessite les poids entraînés, des prédictions sur le test indépendant et un parcours FastAPI avec ce même modèle.
+Le pilote spécialisé est exécutable sur Kaggle et Google Colab. Les mesures locales ci-dessous concernent YOLO-World et ColCar ONNX. La qualification du nouveau checkpoint nécessite les poids entraînés, des prédictions sur le test indépendant et un parcours FastAPI avec ce même modèle.
 
-## Lancer le premier checkpoint GPU
+## Variante Google Colab
+
+Importer [le notebook autonome Colab](notebooks/claimlens_vehide_colab.ipynb) dans [Google Colab](https://colab.research.google.com/). Choisir **Exécution → Modifier le type d’exécution → GPU T4**, puis **Exécution → Tout exécuter**. La première cellule vérifie CUDA. Le téléchargement public de VehiDE v1 et la préparation reprennent les empreintes du pilote Kaggle. Les 470 images du test sont exclues de la vue utilisée pour l’entraînement.
+
+La dernière cellule télécharge une archive contenant `best.pt`, `last.pt`, `training-run.json`, `train-tune.csv` et le manifeste. Elle ajoute le checkpoint périodique et son empreinte lorsqu’il est disponible. Pour étendre un pilote terminé, téléverser son `best.pt` et son reçu dans le panneau Fichiers, puis renseigner `PREVIOUS_BEST`, `PILOT_RECEIPT` et `TRUSTED_SHA256` avec un nouveau `RUN_NAME`. Pour reprendre un run interrompu, récupérer son checkpoint d’époque et son reçu de progression avant la fermeture de la session. [Import et cycle de vie d’une session Colab](https://research.google.com/colaboratory/faq.html)
+
+## Lancer le premier checkpoint GPU sur Kaggle
 
 1. Créer un notebook **privé** dans [Kaggle Code](https://www.kaggle.com/code) et importer [le notebook ClaimLens](notebooks/claimlens_vehide_training.ipynb).
 2. Dans **Add Input**, ajouter **VehiDE Dataset: Automatic vehicle damage detection** de `hendrichscullen`. Utiliser la version 1. [Source VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection)
