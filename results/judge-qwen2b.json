@@ -1,0 +1,51 @@
+{
+  "model": "qwen3-vl-2b-q4",
+  "mode": "real",
+  "scope": "hand-annotated_synthetic_claim_reviews",
+  "case_count": 10,
+  "completed": 10,
+  "judging_passive": true,
+  "axes": {
+    "evidence": {
+      "true_pass": 8,
+      "true_fail": 0,
+      "false_approval": 2,
+      "false_rejection": 0,
+      "unavailable": 0,
+      "agreement": 0.8
+    },
+    "citations": {
+      "true_pass": 7,
+      "true_fail": 0,
+      "false_approval": 3,
+      "false_rejection": 0,
+      "unavailable": 0,
+      "agreement": 0.7
+    },
+    "explanation": {
+      "true_pass": 6,
+      "true_fail": 0,
+      "false_approval": 4,
+      "false_rejection": 0,
+      "unavailable": 0,
+      "agreement": 0.6
+    },
+    "conclusion": {
+      "true_pass": 6,
+      "true_fail": 0,
+      "false_approval": 4,
+      "false_rejection": 0,
+      "unavailable": 0,
+      "agreement": 0.6
+    }
+  },
+  "mean_agreement": 0.675,
+  "invalid_outputs": {},
+  "latency": {
+    "n": 10,
+    "mean_ms": 12913.879760005511,
+    "p95_ms": 25990.74409995228,
+    "median_ms": 11602.668450039346
+  },
+  "external_cost_eur": 0
+}

@@ -1,0 +1,77 @@
+{
+  "input_kind": "reference_text_only",
+  "inference": false,
+  "cases": 24,
+  "extractors": {
+    "baseline": {
+      "exact_expected_fact_accuracy": 0.32142857142857145,
+      "expected_facts": 56,
+      "correct_facts": 18,
+      "wrong_facts": 1,
+      "missing_facts": 37,
+      "absent_field_false_alerts": 0,
+      "absent_fields": 16,
+      "per_field": {
+        "incident_date": {
+          "expected_present": 19,
+          "expected_absent": 5,
+          "correct_present": 13,
+          "false_alert": 0,
+          "wrong_present": 0,
+          "missed_present": 6
+        },
+        "declared_amount_eur": {
+          "expected_present": 19,
+          "expected_absent": 5,
+          "correct_present": 5,
+          "false_alert": 0,
+          "wrong_present": 1,
+          "missed_present": 13
+        },
+        "damage_zone": {
+          "expected_present": 18,
+          "expected_absent": 6,
+          "correct_present": 0,
+          "false_alert": 0,
+          "wrong_present": 0,
+          "missed_present": 18
+        }
+      }
+    },
+    "improved": {
+      "exact_expected_fact_accuracy": 0.9821428571428571,
+      "expected_facts": 56,
+      "correct_facts": 55,
+      "wrong_facts": 0,
+      "missing_facts": 1,
+      "absent_field_false_alerts": 0,
+      "absent_fields": 16,
+      "per_field": {
+        "incident_date": {
+          "expected_present": 19,
+          "expected_absent": 5,
+          "correct_present": 19,
+          "false_alert": 0,
+          "wrong_present": 0,
+          "missed_present": 0
+        },
+        "declared_amount_eur": {
+          "expected_present": 19,
+          "expected_absent": 5,
+          "correct_present": 19,
+          "false_alert": 0,
+          "wrong_present": 0,
+          "missed_present": 0
+        },
+        "damage_zone": {
+          "expected_present": 18,
+          "expected_absent": 6,
+          "correct_present": 17,
+          "false_alert": 0,
+          "wrong_present": 0,
+          "missed_present": 1
+        }
+      }
+    }
+  }
+}

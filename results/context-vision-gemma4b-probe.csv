@@ -1,0 +1,11 @@
+scope,metric,value
+authorized_development_photo,n,1
+authorized_development_photo,failed,1
+authorized_development_photo,passes_context_guard,0
+authorized_development_photo,damage_matches_annotation,0
+authorized_development_photo,part_correct,0
+authorized_development_photo,physical_end_correct,0
+authorized_development_photo,physical_end_overclaim,0
+authorized_development_photo,false_damage_on_negative,0
+authorized_development_photo,validated_damage_contexts,0
+synthetic_negative,n,0

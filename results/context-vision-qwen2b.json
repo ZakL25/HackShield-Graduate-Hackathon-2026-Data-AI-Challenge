@@ -1,0 +1,46 @@
+{
+  "model": "qwen3-vl-2b-q4",
+  "checkpoint_sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+  "mode": "real",
+  "development_selection_sha256": "4168a5a2e080bac1efef51d8e69563b001c4d1c8e6cd89c3b6c5c514e9601c4d",
+  "schema_constrained": true,
+  "physical_zone_is_decision_evidence": false,
+  "comparison_groups": {
+    "authorized_development_photo": {
+      "n": 4,
+      "completed": 3,
+      "passes_context_guard": 1,
+      "damage_matches_annotation": 0,
+      "part_correct": 2,
+      "physical_end_correct": 1,
+      "physical_end_overclaim": 1,
+      "false_damage_on_negative": 0,
+      "validated_damage_contexts": 0,
+      "failed": 1,
+      "latency": {
+        "n": 4,
+        "mean_ms": 87100.56492500007,
+        "p95_ms": 110108.77280001296,
+        "median_ms": 83144.32079999824
+      }
+    },
+    "synthetic_negative": {
+      "n": 1,
+      "completed": 1,
+      "passes_context_guard": 0,
+      "damage_matches_annotation": 0,
+      "part_correct": 1,
+      "physical_end_correct": 1,
+      "physical_end_overclaim": 0,
+      "false_damage_on_negative": 0,
+      "validated_damage_contexts": 0,
+      "latency": {
+        "n": 1,
+        "mean_ms": 101291.36370000197,
+        "p95_ms": 101291.36370000197,
+        "median_ms": 101291.36370000197
+      }
+    }
+  },
+  "external_api_cost_eur": 0
+}

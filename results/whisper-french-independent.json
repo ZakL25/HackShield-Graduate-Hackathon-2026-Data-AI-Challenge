@@ -1,0 +1,302 @@
+{
+  "mode": "real",
+  "input_kind": "synthetic_french_audio",
+  "baseline_commit": "cc5fd5b3aea9a0c287c39a7b1b44144e6ddf6e05",
+  "separate_from_reserved_200": true,
+  "clip_count": 24,
+  "device": "cpu",
+  "compute_type": "int8",
+  "threads": 4,
+  "tts": "Piper 1.9.0 · fr_FR-gilles-low.onnx (5cd711846720e261c2a176f6924c198a7424d0a75dd4b0a5357a5fb9cb739285), fr_FR-siwis-medium.onnx (b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef)",
+  "corpus_source_sha256": "dee6e0c8c6c37407dd73bf301ddae9dc3c32690ad567c899fc54a2f7ddb52725",
+  "corpus_seconds": 201.90026303854876,
+  "versions": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "av": "19.0.2"
+  },
+  "models": {
+    "tiny": {
+      "clip_count": 24,
+      "word_error_rate": 0.29924242424242425,
+      "word_errors": 158,
+      "reference_words": 528,
+      "latency": {
+        "n": 24,
+        "mean_ms": 3093.842158334155,
+        "p95_ms": 5269.508900004439,
+        "median_ms": 3115.3841000050306,
+        "first_ms": 3088.631999969948,
+        "warm": {
+          "n": 23,
+          "mean_ms": 3094.0686869586857,
+          "p95_ms": 5269.508900004439,
+          "median_ms": 3142.136200040113
+        }
+      },
+      "checkpoint_revision": null,
+      "checkpoint_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "language_hint": "fr",
+      "extractors": {
+        "baseline": {
+          "exact_expected_fact_accuracy": 0.14285714285714285,
+          "expected_facts": 56,
+          "correct_facts": 8,
+          "wrong_facts": 4,
+          "missing_facts": 44,
+          "absent_field_false_alerts": 0,
+          "absent_fields": 16,
+          "per_field": {
+            "incident_date": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 6,
+              "false_alert": 0,
+              "wrong_present": 3,
+              "missed_present": 10
+            },
+            "declared_amount_eur": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 1,
+              "false_alert": 0,
+              "wrong_present": 1,
+              "missed_present": 17
+            },
+            "damage_zone": {
+              "expected_present": 18,
+              "expected_absent": 6,
+              "correct_present": 1,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 17
+            }
+          }
+        },
+        "improved": {
+          "exact_expected_fact_accuracy": 0.4107142857142857,
+          "expected_facts": 56,
+          "correct_facts": 23,
+          "wrong_facts": 10,
+          "missing_facts": 23,
+          "absent_field_false_alerts": 0,
+          "absent_fields": 16,
+          "per_field": {
+            "incident_date": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 10,
+              "false_alert": 0,
+              "wrong_present": 3,
+              "missed_present": 6
+            },
+            "declared_amount_eur": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 3,
+              "false_alert": 0,
+              "wrong_present": 7,
+              "missed_present": 9
+            },
+            "damage_zone": {
+              "expected_present": 18,
+              "expected_absent": 6,
+              "correct_present": 10,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 8
+            }
+          }
+        }
+      }
+    },
+    "small": {
+      "clip_count": 24,
+      "word_error_rate": 0.07954545454545454,
+      "word_errors": 42,
+      "reference_words": 528,
+      "latency": {
+        "n": 24,
+        "mean_ms": 13095.728829173217,
+        "p95_ms": 23433.757000020705,
+        "median_ms": 12104.03889999725,
+        "first_ms": 23433.757000020705,
+        "warm": {
+          "n": 23,
+          "mean_ms": 12646.249343484194,
+          "p95_ms": 19630.32299996121,
+          "median_ms": 11904.4203000376
+        }
+      },
+      "checkpoint_revision": "Systran/faster-whisper-small@536b0662742c02347bc0e980a01041f333bce120",
+      "checkpoint_sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "language_hint": "fr",
+      "extractors": {
+        "baseline": {
+          "exact_expected_fact_accuracy": 0.30357142857142855,
+          "expected_facts": 56,
+          "correct_facts": 17,
+          "wrong_facts": 0,
+          "missing_facts": 39,
+          "absent_field_false_alerts": 0,
+          "absent_fields": 16,
+          "per_field": {
+            "incident_date": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 12,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 7
+            },
+            "declared_amount_eur": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 4,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 15
+            },
+            "damage_zone": {
+              "expected_present": 18,
+              "expected_absent": 6,
+              "correct_present": 1,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 17
+            }
+          }
+        },
+        "improved": {
+          "exact_expected_fact_accuracy": 0.8392857142857143,
+          "expected_facts": 56,
+          "correct_facts": 47,
+          "wrong_facts": 1,
+          "missing_facts": 8,
+          "absent_field_false_alerts": 0,
+          "absent_fields": 16,
+          "per_field": {
+            "incident_date": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 18,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 1
+            },
+            "declared_amount_eur": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 16,
+              "false_alert": 0,
+              "wrong_present": 1,
+              "missed_present": 2
+            },
+            "damage_zone": {
+              "expected_present": 18,
+              "expected_absent": 6,
+              "correct_present": 13,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 5
+            }
+          }
+        }
+      }
+    },
+    "medium": {
+      "clip_count": 24,
+      "word_error_rate": 0.04924242424242424,
+      "word_errors": 26,
+      "reference_words": 528,
+      "latency": {
+        "n": 24,
+        "mean_ms": 23262.009325010393,
+        "p95_ms": 42204.54950002022,
+        "median_ms": 20701.02884998778,
+        "first_ms": 42204.54950002022,
+        "warm": {
+          "n": 23,
+          "mean_ms": 22438.420621749094,
+          "p95_ms": 35448.73939995887,
+          "median_ms": 20034.891399962362
+        }
+      },
+      "checkpoint_revision": "Systran/faster-whisper-medium@08e178d48790749d25932bbc082711ddcfdfbc4f",
+      "checkpoint_sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae",
+      "language_hint": "fr",
+      "extractors": {
+        "baseline": {
+          "exact_expected_fact_accuracy": 0.3392857142857143,
+          "expected_facts": 56,
+          "correct_facts": 19,
+          "wrong_facts": 1,
+          "missing_facts": 36,
+          "absent_field_false_alerts": 0,
+          "absent_fields": 16,
+          "per_field": {
+            "incident_date": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 13,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 6
+            },
+            "declared_amount_eur": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 5,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 14
+            },
+            "damage_zone": {
+              "expected_present": 18,
+              "expected_absent": 6,
+              "correct_present": 1,
+              "false_alert": 0,
+              "wrong_present": 1,
+              "missed_present": 16
+            }
+          }
+        },
+        "improved": {
+          "exact_expected_fact_accuracy": 0.9285714285714286,
+          "expected_facts": 56,
+          "correct_facts": 52,
+          "wrong_facts": 1,
+          "missing_facts": 3,
+          "absent_field_false_alerts": 0,
+          "absent_fields": 16,
+          "per_field": {
+            "incident_date": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 19,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 0
+            },
+            "declared_amount_eur": {
+              "expected_present": 19,
+              "expected_absent": 5,
+              "correct_present": 17,
+              "false_alert": 0,
+              "wrong_present": 1,
+              "missed_present": 1
+            },
+            "damage_zone": {
+              "expected_present": 18,
+              "expected_absent": 6,
+              "correct_present": 16,
+              "false_alert": 0,
+              "wrong_present": 0,
+              "missed_present": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}
