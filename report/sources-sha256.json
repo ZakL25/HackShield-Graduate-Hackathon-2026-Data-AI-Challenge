@@ -1,0 +1,162 @@
+[
+  {
+    "file": "bm25-optimization.json",
+    "sha256": "d97d0aa5df5628714c5f510153d00094d7c9ec782f32c08e5aa01951f1c55f5b"
+  },
+  {
+    "file": "claimlens-official-development.json",
+    "sha256": "aafb98f36801a3ee776c445dcb0f28cbea4fe3832ccfa686568ec1d82af718a4"
+  },
+  {
+    "file": "context-vision-gemma4b-probe.csv",
+    "sha256": "b5924daaa1deb3be1bc204bf876fca2079be05441d9026d69a48ea5a8140bc78"
+  },
+  {
+    "file": "context-vision-gemma4b-probe.json",
+    "sha256": "0cecd00896fbe746ff87b61d2c9f43e14ab9cb7b4d8aa4b8282bfadfa2492c3b"
+  },
+  {
+    "file": "context-vision-gemma4b.csv",
+    "sha256": "e1d8108f449a105b160fce124b900f8f18fc9676714af5441e764377ed020be9"
+  },
+  {
+    "file": "context-vision-gemma4b.json",
+    "sha256": "08cf28d8656fb246ea8ed42c06d7ee57b3619d14f6ca71149f7762671f6e50e4"
+  },
+  {
+    "file": "context-vision-qwen2b.csv",
+    "sha256": "3f63dcd21928d3286a9dcb1e0214365c110e96fadd7baf40ba81901edaadae34"
+  },
+  {
+    "file": "context-vision-qwen2b.json",
+    "sha256": "cf94ede643a40dd2782814b7c9b41a7f6d04bbded15872af7fc2a20e9777cd55"
+  },
+  {
+    "file": "contract-ablation.csv",
+    "sha256": "25f04772474993e58053969338f8c20fed7c36a683c606d3b9ebbb127c4cba0d"
+  },
+  {
+    "file": "contract-ablation.json",
+    "sha256": "fe94f7c8fc32907ad15cc99134a11c450dd812870acfbc4c7fc4b68abad00fd5"
+  },
+  {
+    "file": "holdout-confusion.csv",
+    "sha256": "4d2d06b33d1e7c98a8561d9745253b44f1a813e9e004865aca705c6aa7d8eaf8"
+  },
+  {
+    "file": "holdout-metrics.csv",
+    "sha256": "d9d865259658eed8111f42f54ab326b3070f6d69ce21d9d26e3028983aea5a24"
+  },
+  {
+    "file": "holdout-protocol.json",
+    "sha256": "61ba5e004dd9ad9a270cd25b3eb85e721377bd5b3382606983cdd5a27beef9fb"
+  },
+  {
+    "file": "judge-gemma4b.csv",
+    "sha256": "04cd03e1df6cd5f59623f58a04c59e56acc182da5b5e7232b3c92035fc2354ce"
+  },
+  {
+    "file": "judge-gemma4b.json",
+    "sha256": "1551db9724bcd76fc7c4a7c5415af4f7c2a0872cf04a173687956ba74b16818b"
+  },
+  {
+    "file": "judge-qwen2b.csv",
+    "sha256": "48bf56efb2cdb71d78f41500d06a5bad2b10caf3d02fbde66083f233feac8d34"
+  },
+  {
+    "file": "judge-qwen2b.json",
+    "sha256": "a920a0ebbf290e4d49f8100dd889ba750f9a51c8c8b6354aa58b345a618018c8"
+  },
+  {
+    "file": "metamorphic.json",
+    "sha256": "1ee343ed5c54abcd6a5d11c5c13ec2acfe16544a39cfbeee1410d7c685211c25"
+  },
+  {
+    "file": "metrics.json",
+    "sha256": "adf52f227e44048399fc4468062aedeefe239c4de5cd63e72d2bc6d5f835c93a"
+  },
+  {
+    "file": "qwen-vlm-fusion.csv",
+    "sha256": "18bb123580b79bfc667f7fd280a499306d5857926dac74c8980a9f9127866eae"
+  },
+  {
+    "file": "qwen-vlm-fusion.json",
+    "sha256": "338aa5cc6b49444ea5e94cf73a9fdf1bcec46c020ba55c44dc5c516900c70031"
+  },
+  {
+    "file": "vehide-colab-pilot-fastapi.json",
+    "sha256": "e195ffc606ee80ed98ee7600f1dcfb833166aeb3fd045589efa6c15ac651ef37"
+  },
+  {
+    "file": "vehide-colab-pilot-guided-vlm.json",
+    "sha256": "70c8c73d8164db35d06524968ba77ee6711ec5520da03f42a5de66b3177895b6"
+  },
+  {
+    "file": "vehide-colab-pilot.json",
+    "sha256": "4efff0aeb1242545ea2f78a85d3221e304e23f9654d0272e0b00cda7019d91ca"
+  },
+  {
+    "file": "vehide-seg-comparison.csv",
+    "sha256": "1a201e84649b9966798cc3c4203a05b29408c6f2e564ec297ddeaddd7e1646a6"
+  },
+  {
+    "file": "vehide-seg-data-audit.json",
+    "sha256": "0533e47f9a8a7b66fc8534b5f99db66f3226a9456d4220d93032a23ae45c4e97"
+  },
+  {
+    "file": "vehide-seg-tune-colcar.csv",
+    "sha256": "0a07abbb52d4a2443748078ab8a383b314441016fe7cc2361eec2b5f2d5ecbf4"
+  },
+  {
+    "file": "vehide-seg-tune-colcar.json",
+    "sha256": "349053e9a3b870e12a77038a1c1ab83c6426e3d7381158f323e7b853eed7250c"
+  },
+  {
+    "file": "vehide-seg-tune-world.csv",
+    "sha256": "de18c20e3bdfaba3b16122295570bd26edb4ec4a8c817f064cfa4366c21f6798"
+  },
+  {
+    "file": "vehide-seg-tune-world.json",
+    "sha256": "575e54b59a1454a8a5c29fb92d775475a4a88446900475d316fd32664139a659"
+  },
+  {
+    "file": "vehide-validation.csv",
+    "sha256": "b7b338dc2fb1203748f908f1abea82e2f5916163005a40d8eaf8fb5e8c3fee14"
+  },
+  {
+    "file": "vehide-validation.json",
+    "sha256": "692f245c36ef73c81a229fae79489ffdc3d17a947096f38edb7307faaff25b1d"
+  },
+  {
+    "file": "vehide-vlm-guard-replay.json",
+    "sha256": "d055c3609abbe92ab8f1097d2874b58223ca10949c9b7c0635965cc1c1627e58"
+  },
+  {
+    "file": "vericlaim-extension-smoke.json",
+    "sha256": "94e50f974d8d1cb991574d4a16ad8eefb9363215c386db898b45cd50c3962620"
+  },
+  {
+    "file": "vision-api-smoke.json",
+    "sha256": "059dd5ebe94655f012ea306bbf4cfb310f0e835bf73f7dc17ba85c8ea562d73c"
+  },
+  {
+    "file": "vlm-fusion.csv",
+    "sha256": "63d73e696401a4a111a5706e33b58d49f73454f000d425e5c0e1578703e343ad"
+  },
+  {
+    "file": "vlm-fusion.json",
+    "sha256": "d59a21a3b0be954bdc6c9597cd14e0398a72612b806db3d1f4ca28111f6fe692"
+  },
+  {
+    "file": "whisper-french-independent.csv",
+    "sha256": "cd4341cbcab1d2c5f16ff1f0669c633442b5c9b5ade5536e2d95babaa238f6a6"
+  },
+  {
+    "file": "whisper-french-independent.json",
+    "sha256": "cb26d3e39fc7540cb4b8fd17a9bc9059abd2b5f740d530bb36264af37ecd5564"
+  },
+  {
+    "file": "whisper-french-reference-text.json",
+    "sha256": "4b60332cd1cf6f70e3ea7ab18dbbc2e903b8e5251e05de7a5aa3e4f8a9eecff3"
+  }
+]

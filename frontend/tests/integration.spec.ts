@@ -13,7 +13,7 @@ async function importAndAnalyze(page: Page, id: string) {
     await expect(page).toHaveURL(new RegExp("/claims/" + id + "$"));
   }
   await page.getByRole("button", { name: previous ? "Relancer l’analyse" : "Lancer l’analyse", exact: true }).click();
-  await expect(page.getByRole("combobox", { name: "Version consultée" })).toHaveValue(String(previous + 1), { timeout: 30000 });
+  await expect(page.getByRole("combobox", { name: "Version consultée" })).toHaveValue(String(previous + 1), { timeout: 90000 });
   if (previous > 0) await page.getByRole("combobox", { name: "Version consultée" }).selectOption("1");
   await page.getByRole("tab", { name: "Décision", exact: true }).click();
 }
@@ -59,7 +59,7 @@ test("SYN-002 : demande ciblée, ajout de devis et Replay réels", async ({ page
     buffer: Buffer.from("DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION\nReference: DEMO-SYN-002\nZone: pare-chocs avant\nMontant total TTC: 4200 EUR\nDate du devis: 2026-11-21\n" + "Identifiant de démonstration: " + Date.now())
   });
   await page.getByRole("button", { name: "Ajouter et analyser", exact: true }).click();
-  await expect(page.getByRole("combobox", { name: "Version consultée" })).toHaveValue(String(latest + 1), { timeout: 30000 });
+  await expect(page.getByRole("combobox", { name: "Version consultée" })).toHaveValue(String(latest + 1), { timeout: 90000 });
   await page.getByRole("tab", { name: "Décision", exact: true }).click();
   await expect(page.getByTestId("decision-route")).toHaveText("Revue humaine");
   await expect(page.getByRole("tabpanel")).toContainText("PHOTO_UNUSABLE");

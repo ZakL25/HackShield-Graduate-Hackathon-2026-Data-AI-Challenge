@@ -25,6 +25,9 @@
 **/evaluation-privee-*
 data/raw
 data/vehide
-results/*
-!results/metrics.json
-frontend
+
+**/.next
+**/test-results
+**/playwright-report
+work
+report

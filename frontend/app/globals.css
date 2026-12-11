@@ -375,3 +375,33 @@ audio { width: 100%; margin: 18px 0; }
   .decision-letter { position: absolute; left: 0; top: 0; width: 100%; border: 0; background: white; color: black; }
   .decision-letter::before { content: "PROJET DE COURRIER — À VALIDER"; display: block; margin-bottom: 20px; color: #00008f; }
 }
+
+.image-inspector { margin-top: 20px; }
+.inspection-tools { gap: 12px; }
+.inspection-tools .checkbox-label { margin: 0; }
+.image-viewport { overflow: auto; max-height: 65vh; background: var(--surface-raised); border: 1px solid var(--border); touch-action: pan-y; cursor: grab; }
+.image-viewport:active { cursor: grabbing; }
+.image-grid { position: relative; line-height: 0; }
+.image-grid > img { display: block; width: 100%; height: auto; }
+.mask-layer, .box-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mask-layer { pointer-events: none; }
+.box-layer { pointer-events: none; }
+.box-layer [data-region] { pointer-events: all; cursor: crosshair; }
+.box-layer [data-region]:focus { outline: none; stroke: var(--axa-red); }
+.image-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.comparison-original { width: 100%; height: auto; }
+.image-comparison figcaption { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.region-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.region-selector { background: var(--surface); color: var(--foreground); border: 1px solid var(--border); text-align: left; padding: 10px; font-size: 12px; }
+.region-selector span { display: block; color: var(--muted); }
+.region-selector[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 2px 0 var(--axa-red); }
+.transcript-segments { padding: 0; list-style: none; }
+.transcript-segments button { width: 100%; background: transparent; color: var(--foreground); border: 0; border-bottom: 1px solid var(--border); text-align: left; padding: 12px; font-size: 13px; }
+.transcript-segments button span { display: block; color: var(--muted); font-size: 11px; }
+.transcript-segments button[aria-current="true"] { background: var(--surface-raised); border-left: 2px solid var(--axa-red); }
+.source-drawer:has(.image-inspector) { width: min(920px, 100vw); }
+@media (max-width: 600px) { .image-comparison { grid-template-columns: 1fr; } }
+.artifact-digest { overflow-wrap: anywhere; font-family: monospace; font-size: .75rem; color: var(--muted); }
+.artifact-downloads { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; }
+.research-lab { margin-block: 3rem; border-top: 2px solid var(--axa-blue, #00008f); padding-top: 1.5rem; }
+.mask-error { position: absolute; bottom: 0; left: 0; padding: .5rem; background: var(--surface, white); color: #a11; font-size: .8rem; }

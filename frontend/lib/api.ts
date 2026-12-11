@@ -16,7 +16,7 @@ export async function requestApi<T>(path: string, options: RequestInit = {}): Pr
   const headers = new Headers(options.headers);
   if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   let response: Response;
-  try { response = await fetch(apiBase + path, { ...options, headers, cache: "no-store", signal: options.signal ?? AbortSignal.timeout(30_000) }); }
+  try { response = await fetch((path.startsWith("/api/research") ? "" : apiBase) + path, { ...options, headers, cache: "no-store", signal: options.signal ?? AbortSignal.timeout(30_000) }); }
   catch (error) {
     if (options.signal?.aborted) throw error;
     throw new ApiError(0, "NETWORK_ERROR", "Backend inaccessible ou délai dépassé. Vérifiez le serveur et l’origine CORS.");

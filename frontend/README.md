@@ -1,131 +1,101 @@
-# ClaimLens — frontend connecté
+# ClaimLens — frontend intégré V2
 
-Next.js App Router, TypeScript et thème AXA. Le contrat partagé vient de
-contracts/claimlens-openapi.json et les types sont générés dans lib/api-types.ts.
-Le backend, ses règles et les contrats officiels ne sont pas modifiés par cette intégration.
+Application Next.js App Router / TypeScript, thème AXA, API réelle FastAPI.
+Le moteur backend et le contrat OpenAPI sont conservés. Les types sont générés
+depuis contracts/claimlens-openapi.json.
 
-## Lancement local
-
-Laisser le backend ouvert sur 127.0.0.1:8000. Depuis la racine du dépôt :
-
+## Démarrer
+Depuis frontend, backend ouvert sur 127.0.0.1:8000 :
 ```powershell
-cd frontend
-npm.cmd run dev
+npm.cmd ci
+npm.cmd run build
+npm.cmd run start
 ```
+Ouvrir http://localhost:3000. Pour développer : npm.cmd run dev.
+Le navigateur utilise /api sur Next.js : REST, multipart et SSE sont relayés.
+Aucune clé côté navigateur et aucune bascule silencieuse vers des données fictives.
 
-Ouvrir http://localhost:3000 (ou le port affiché).
-Après les modifications de routes, arrêter l’ancien serveur frontend avec Ctrl+C et le relancer.
-
-Par défaut, le navigateur appelle /api sur Next.js. Le relais serveur transmet les
-requêtes REST, multipart et SSE au backend. Aucun secret n’est exposé au navigateur.
-Aucun fichier .env.local n’est nécessaire pour cette configuration.
+Depuis la racine pour les deux conteneurs :
+```powershell
+docker compose up --build -d --wait
+docker compose ps
+```
+Interface http://localhost:3000, backend http://127.0.0.1:8000.
+Arrêter d’abord les serveurs qui occupent ces ports ou définir FRONTEND_PORT et
+BACKEND_PORT. Ne pas supprimer le volume persistant. Le Dockerfile frontend
+utilise désormais **la racine du dépôt** comme contexte pour les agrégats publics.
 
 ## Configuration
+- CLAIMLENS_BACKEND_URL : serveur FastAPI ; défaut http://127.0.0.1:8000,
+  http://backend:8000 en Compose. Variable serveur lue à chaque requête.
+- CLAIMLENS_RESULTS_DIR : répertoire serveur des agrégats publics ; défaut
+  ../results depuis frontend ; /opt/claimlens/results en Compose.
+- NEXT_PUBLIC_API_BASE_URL : vide pour le relais. URL explicite = accès navigateur
+  direct au backend avec CORS adapté. Le lecteur d’agrégats reste sur Next.js.
+- NEXT_PUBLIC_USE_FIXTURES=false : mode réel ; true refuse l’accès aux données
+  et affiche le statut de développement. Aucune réponse fictive livrée.
+Les variables NEXT_PUBLIC sont figées au build.
 
-- CLAIMLENS_BACKEND_URL : URL serveur du backend ; défaut http://127.0.0.1:8000.
-- NEXT_PUBLIC_API_BASE_URL : vide pour le relais de même origine. Une URL explicite
-  active un accès direct depuis le navigateur et exige les origines CORS correspondantes.
-- NEXT_PUBLIC_USE_FIXTURES=false : mode réel. true affiche une bannière et refuse les
-  requêtes, car aucun jeu de réponses fictives n’est intégré à la démo.
+## Parcours
+Registre et indicateurs réels, import cas officiel ou déclaration JSON et pièces,
+analyse SSE avec repli sur le run, décision citée, Evidence Graph, recherche
+contractuelle, pièces demandées, Replay/diff/chaîne, What-if sans publication,
+corrections humaines avec expected_version et justificatif, export JSON,
+courrier copiable/téléchargeable/imprimable.
 
-Les variables NEXT_PUBLIC_* sont figées au build ; une modification exige une reconstruction.
-CLAIMLENS_BACKEND_URL est lue côté serveur à chaque requête.
+Le visualiseur affiche l’original versionné, les boîtes pixel et masques RLE réels
+sur la grille EXIF, couches indépendantes, comparaison, zoom/déplacement,
+sélection de région, modèle et limites. Une géométrie invalide n’est pas dessinée.
+Le lecteur audio permet la navigation par segments Whisper. PDF natif, page source
+et texte extrait ; aucune coordonnée de champ OCR n’est exposée par le contrat.
 
-## Fonctions connectées
+## Evaluation Lab
+L’API FastAPI sert l’historique gelé de 200 dossiers synthétiques (87e8ab0).
+La route frontend /api/research sert uniquement une liste autorisée de fichiers
+publics de results/, avec SHA-256 et téléchargements JSON/CSV. Elle ne fait
+pas partie de l’OpenAPI backend, ne lance aucune inférence et ne lit pas les labels
+privés. Matrices, tableau et graphique audio utilisent les valeurs publiées.
+Audio 24 clips, RAG 20 requêtes, juge 10 mini-dossiers et réglage vision 128 photos
+restent séparés. Les nouveaux agrégats yolo11-test/tune/qualification sont
+reconnus sans refonte, sans promotion automatique du modèle. Compose monte
+results/ en lecture seule dans les deux services pour recevoir les agrégats. Voir report/DEMO.md.
 
-- Santé API et capacités configured/disabled, sans assimiler configuration et inférence réussie.
-- Registre et indicateurs issus de l’API, recherche/routage/pagination.
-- Import des quatre cas officiels ou déclaration JSON avec pièces TXT/PDF, images et audio.
-- Analyse réelle, événements SSE nommés, déduplication par séquence et contrôle du run par polling.
-- Décision avec couverture, routage, risque en points, franchise et montants nuls distincts de zéro.
-- Preuves sourcées, provenance, confiance d’extraction et erreurs visibles.
-- Aperçus originaux image/audio, texte extrait, aperçu PDF natif et téléchargement.
-- Recherche contractuelle, scores et limites réellement fournis.
-- Graphe constitué exclusivement des nœuds et relations du backend.
-- Ajout d’une pièce, attente du run et nouvelle version publiée.
-- Replay, diff et vérification serveur de la chaîne ; consultation des anciennes preuves.
-- Simulation isolée, sans publication dans l’historique officiel.
-- File de revue et correction justifiée avec expected_version et justificatif du dossier.
-- Projet de courrier, références cliquables, copie, téléchargement texte et impression/PDF.
-- Red Team : bouton relié au runner réel, filtre et résultats pass/fail/skipped.
-- Évaluation : lecture des artefacts présents, effectifs et erreurs ; not_run reste non évalué.
-- Export JSON complet du dossier.
-
-## Limites vérifiées
-
-Les capacités VLM, YOLO-World, SAM, Whisper, OCR et BGE sont désactivées dans
-l’environnement testé. Les observations de vision des cas officiels proviennent des
-annotations de leurs SVG, pas d’une inférence sur une vraie photo.
-
-Pour SYN-002, l’ajout du devis supprime QUOTE_MISSING mais la photo officielle décrit
-un pare-chocs intact. Le backend maintient human_review avec PHOTO_UNUSABLE.
-Le Replay conserve ce résultat : l’interface ne force pas l’acceptation après un upload.
-
-Les boîtes, masques, observations OCR et transcriptions retournés sont consultables
-dans Preuves & médias. La superposition graphique des masques/boîtes, le surlignage
-OCR par coordonnées et une navigation audio par segment ne sont pas encore réalisés.
-Les scores BGE individuels et les conditions contractuelles structurées ne sont pas
-exposés par ce contrat : aucune valeur de ce type n’est inventée.
-L’évaluation avancée reste not_run si aucun artefact mesuré n’a été généré.
-Les PDF sont affichés par le lecteur natif du navigateur ; aucun OCR client n’est annoncé.
-
-## Vérifications exécutées
-
-- npm run lint : réussi.
-- npm run typecheck : réussi.
-- npm run build : réussi.
-- 10 scénarios navigateur d’intégration et de design réussis.
-- 2 scénarios complémentaires réussis : Red Team réel et correction humaine/audit.
-
-Les tests ont utilisé le backend local sur 8000, sans modèle externe, et des dossiers
-synthétiques uniquement. Ils ont créé les quatre cas et ajouté des versions à SYN-002
-et SYN-003. Les résultats contrôlés du Red Team ne constituent pas des mesures de
-robustesse d’un VLM réel. Les 48 tests backend annoncés par A n’ont pas été réexécutés ici.
-Docker et les modèles avancés n’ont pas été testés par B.
-
-## Relancer les tests navigateur
-
-Construire le frontend, puis ouvrir un terminal serveur :
-
+## Vérifier
 ```powershell
+npm.cmd run api:generate
+npm.cmd run lint
+npm.cmd run typecheck
 npm.cmd run build
 npm.cmd run start -- --port 3100 --hostname 127.0.0.1
 ```
-
-Dans un autre terminal, depuis frontend :
-
+Autre terminal dans frontend, backend toujours ouvert :
 ```powershell
 npm.cmd run test:e2e
 ```
+Playwright utilise Edge localement, Chromium en CI. Pour tester Docker, définir
+CLAIMLENS_TEST_BASE_URL=http://127.0.0.1:3101 avant les tests. Pas de serveur autostart
+afin de garder le contrôle sur les processus Windows. Les tests ajoutent des
+versions aux dossiers synthétiques ; préférer une base isolée. Ils incluent les
+quatre cas, SSE/polling, upload/Replay, What-if, correction/audit, erreurs,
+géométrie RLE, agrégats/empreintes/CSV et responsive.
+Les fixtures géométriques de test ne mesurent aucune performance d’un modèle.
 
-Microsoft Edge installé est utilisé. Les captures et traces restent dans test-results/
-(ignoré par Git). Le backend doit être démarré.
-Pour un état initial vierge, définir un nouveau CLAIMLENS_STATE_DIR avant de lancer
-le backend ; conserver l’ancien audit. Les tests ajoutent des versions.
-Le test de correction suppose que le montant déclaré de SYN-003 diffère encore du devis.
+Le bilan exact de cette livraison est dans report/verification.json.
+La CI frontend réalise lint, types, build et navigateur contre un backend frais.
 
-## Régénérer les types
+## Limites
+Les modèles optionnels sont disabled dans l’environnement local de validation.
+L’image Docker minimale ne contient pas les poids privés. Les annotations SVG
+officielles ne sont pas des prédictions perceptives. SYN-002 reste en revue après
+ajout du devis si la photo demeure inexploitable. Les scores sont non calibrés,
+null reste non déterminé, zéro reste zéro. Le juge hors ligne ne décide pas.
+Qualification indépendante YOLO11 en attente tant que ses agrégats définitifs
+ne sont pas publiés. Aucune métrique V2 ne remplace l’historique 87e8ab0.
+Le service est local, sans authentification. Les originaux et l’audit sont conservés.
 
-```powershell
-npm.cmd run api:generate
-```
-
-Les erreurs HTTP 404/409/413/422/501/502 sont visibles. Une panne ne déclenche jamais
-un repli vers une fausse prédiction.
-
-## Docker : coordination avec A
-
-Le Dockerfile frontend utilise frontend/ comme contexte.
-Pour le relais, passer NEXT_PUBLIC_API_BASE_URL vide au build et
-CLAIMLENS_BACKEND_URL=http://backend:8000 au démarrage. Le navigateur reste sur
-l’URL de l’hôte. L’accès direct existant via NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-reste possible avec le CORS adapté. A reste propriétaire de Compose et de la CI.
-
-## Identité et actifs
-
-Référence : https://brand.designsystem.axa.com/brand-identity-evolution-2025/
-Source Sans 3 est hébergée localement, licence OFL incluse dans public/fonts/.
-Logo AXA original : https://www.axa.com/images/logo.png?version=4.21.21
-Le symbole ClaimLens et le favicon sont distincts du logo AXA.
-Publico Headline, commerciale, n’est pas incluse ; titres et textes utilisent Source Sans 3.
-La planche automobile interactive est une illustration SVG, pas une analyse.
+## Design et actifs
+AXA : bleu #00008F, rouge #FF1721, Source Sans 3 locale (OFL incluse).
+Logo AXA original ; symbole ClaimLens distinct. La planche automobile est une
+illustration interactive. Publico commerciale n’est pas incluse.
+Références : https://brand.designsystem.axa.com/brand-identity-evolution-2025/
+et https://www.axa.com/images/logo.png?version=4.21.21

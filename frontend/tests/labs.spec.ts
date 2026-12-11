@@ -14,6 +14,8 @@ test("Red Team : lancement réel de la suite contrôlée et statut d’évaluati
 
 test("Revue humaine : correction justifiée, nouvelle version et intervention dans le Replay", async ({ page }) => {
   const id = "CLM-SYN-003";
+  const initial = await (await page.request.post("/api/claims/" + id + "/process", { data: {} })).json();
+  await expect.poll(async () => (await (await page.request.get("/api/claims/" + id + "/runs/" + initial.run_id)).json()).status, { timeout: 30000 }).toBe("completed");
   const detail = await (await page.request.get("/api/claims/" + id)).json();
   const store = await (await page.request.get("/api/claims/" + id + "/evidence?version=" + detail.version)).json();
   const declared = store.evidences.find((item: { attributes: { kind: string } }) => item.attributes.kind === "declared_amount");

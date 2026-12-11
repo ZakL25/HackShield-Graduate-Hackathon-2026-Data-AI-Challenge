@@ -4,6 +4,18 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+## Application ClaimLens complète
+
+Depuis la racine : `docker compose up --build -d --wait`. Interface sur
+http://localhost:3000 ; API sur http://127.0.0.1:8000. Les variables FRONTEND_PORT
+et BACKEND_PORT permettent d’utiliser d’autres ports. La configuration minimale
+ne contient pas les poids optionnels. SQLite conserve son volume.
+
+Pour le lancement sans Docker et les vérifications, lire
+[le guide frontend](frontend/README.md). Le [scénario de démonstration](report/DEMO.md),
+le [rapport PDF](report/ClaimLens-rapport.pdf) et le [bilan de vérification](report/verification.json)
+décrivent les parcours et leurs limites.
+
 ## Lancer le backend ClaimLens
 
 Depuis la racine du dépôt. Sous Windows avec PowerShell et Python 3.13 accessible via `python`.
