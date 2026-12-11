@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { StatusBadge } from "@/components/ui/primitives";
+import { HealthIndicator } from "@/components/data/health";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -48,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return <Link key={href} href={href} className={cn("nav-item", selected && "nav-active")} aria-current={selected ? "page" : undefined} onClick={() => setMenuOpen(false)}><span className="nav-number" aria-hidden="true">0{index + 1}</span><span>{label}</span></Link>;
           })}
         </nav>
-        <span className="connection-status"><span className="connection-dot"/>Source de données non connectée</span>
+        <HealthIndicator/>
       </div>
     </header>
     <div className="workspace">

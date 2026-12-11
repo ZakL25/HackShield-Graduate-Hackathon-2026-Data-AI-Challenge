@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ExpertisePlate } from "@/components/vehicle/expertise-plate";
+import { BureauRegister } from "@/components/data/register";
 
 const method = [
   { number: "01", title: "Rassembler", text: "Déclaration, photographies, devis et contrat : chaque pièce garde sa source." },
@@ -22,8 +23,7 @@ export default function Home() {
     </section>
     <section className="register" aria-labelledby="register-title">
       <div className="register-heading"><div><span className="eyebrow">REGISTRE DE TRAVAIL</span><h2 id="register-title">Les dossiers sur le bureau<span className="accent">.</span></h2></div><Link href="/claims" className="text-link">Ouvrir le registre <ArrowRight size={17}/></Link></div>
-      <div className="register-columns" aria-hidden="true"><span>RÉFÉRENCE / SINISTRE</span><span>POINT À EXAMINER</span><span>DERNIÈRE ÉTAPE</span></div>
-      <div className="register-empty"><span className="register-symbol" aria-hidden="true">—</span><div><h3>Le registre attend sa première connexion.</h3><p>Les dossiers apparaîtront ici lorsque la source de données sera reliée.</p></div><span className="mono-note">AUCUN RÉSULTAT CHARGÉ</span></div>
+      <BureauRegister/>
     </section>
     <section className="method-strip" aria-label="Méthode d’examen"><div className="method-label">LE FIL<br/>DE L’EXAMEN <span aria-hidden="true">↘</span></div>{method.map(step => <div className="method-step" key={step.number}><span className="method-number">{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></div>)}</section>
   </>;

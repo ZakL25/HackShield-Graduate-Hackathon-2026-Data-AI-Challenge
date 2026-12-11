@@ -4,7 +4,7 @@ test("navigation, absence de fausses métriques et rendu 1280px", async ({ page 
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Les faits d’abord/ })).toBeVisible();
-  await expect(page.getByText("AUCUN RÉSULTAT CHARGÉ")).toBeVisible();
+  await expect(page.locator(".register-summary")).toBeVisible();
   await expect(page.locator(".metric-grid")).toHaveCount(0);
   await page.screenshot({ path: "test-results/claimlens-bureau-light-1280.png", fullPage: true });
   for (const [label, heading] of [["Dossiers", "Le registre des sinistres."], ["Revue humaine", "Les points à trancher."], ["Red Team Lab", "Mettre la méthode à l’épreuve."], ["Évaluation", "Le bilan des analyses."]]) {
@@ -25,20 +25,6 @@ test("thème clair et sombre persistants", async ({ page }) => {
   await page.getByRole("button", { name: "Activer le thème sombre" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.screenshot({ path: "test-results/claimlens-bureau-dark-1280.png", fullPage: true });
-});
-test("onglets clavier et états des modules sans backend", async ({ page }) => {
-  await page.goto("/claims/test-ui");
-  await expect(page.getByText("existence et contenu du dossier non vérifiés", { exact: false })).toBeVisible();
-  await expect(page.locator(".module-row")).toHaveCount(16);
-  const firstTab = page.getByRole("tab", { name: "Analyse en direct", exact: true });
-  await firstTab.focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("tab", { name: "Décision", exact: true })).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("Décision : en attente d’intégration");
-  await page.getByRole("tab", { name: "Et si ?", exact: true }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("Simulation — aucune modification officielle");
-  await page.getByRole("tab", { name: "Projet de courrier", exact: true }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("Projet de courrier à valider");
 });
 test("menu mobile et absence de débordement", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
